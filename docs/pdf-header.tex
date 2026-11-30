@@ -1,0 +1,34 @@
+\usepackage{etoolbox}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xurl}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{fvextra}
+
+% Allow flexible line breaking so long identifiers never overflow table columns
+\sloppy
+\emergencystretch=3em
+
+% Wrap long lines inside all code/console blocks (both Highlighting and plain verbatim)
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines=true,breakanywhere=true,commandchars=\\\{\}}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize}
+
+% Compact, readable typography inside tables
+\AtBeginEnvironment{longtable}{%
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \renewcommand{\arraystretch}{1.25}
+  \sloppy
+}
+
+% Keep figures in place
+\let\origfigure\figure
+\let\endorigfigure\endfigure
+\renewenvironment{figure}[1][H]{%
+  \origfigure[H]
+}{%
+  \endorigfigure
+}
