@@ -1,0 +1,13 @@
+{
+  "name": "integration-test-checkout-external-stubs",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "0.8.1"
+  }
+}
