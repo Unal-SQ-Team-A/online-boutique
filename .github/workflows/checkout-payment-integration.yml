@@ -1,0 +1,34 @@
+name: Checkout-Payment integration tests
+
+on:
+  push:
+    paths:
+      - "integration-test/**"
+      - "src/checkoutservice/**"
+      - "src/paymentservice/**"
+      - ".github/workflows/checkout-payment-integration.yml"
+  pull_request:
+    paths:
+      - "integration-test/**"
+      - "src/checkoutservice/**"
+      - "src/paymentservice/**"
+      - ".github/workflows/checkout-payment-integration.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checkout-payment-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build environment and run integration suite
+        run: docker compose -f integration-test/compose.yaml up --build --abort-on-container-exit --exit-code-from implementation-test
+
+      - name: Remove containers and audit volume
+        if: always()
+        run: docker compose -f integration-test/compose.yaml down --volumes --remove-orphans

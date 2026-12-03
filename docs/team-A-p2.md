@@ -96,7 +96,7 @@ Los siguientes microservicios y conectores no fueron integrados en esta entrega 
 Siguiendo la metodología de *Laboratory 2*, se aplicó una estrategia **Bottom-Up** sobre las subestructuras reales:
 
 1. **Nivel 1 — Infraestructura y Almacén de Datos (S1):** Se valida primero el conector inferior `cartservice ↔ Redis` levantando una instancia real de `redis:alpine` mediante Testcontainers, asegurando que la capa de persistencia serializa, recupera y maneja caídas antes de exponerla a capas superiores.
-2. **Nivel 2 — Conectores RPC Servicio-a-Servicio (S2 y S3):** Se verifican los conectores de red gRPC sobre sockets TCP efímeros (`checkoutservice ↔ shippingservice` con binario real de `shippingservice`) y los contratos consumidor-proveedor multilenguaje (`frontend ↔ recommendationservice`).
+2. **Nivel 2 — Conectores RPC Servicio-a-Servicio (S2 y S3):** Se verifican los conectores gRPC con procesos reales en ambos extremos de cada subestructura: `checkoutservice` y `shippingservice` para S2; `frontend` real contra un proveedor virtualizado para las pruebas del consumidor S3, y `RecommendationService` real contra un catálogo virtualizado para las pruebas del proveedor S3.
 3. **Nivel 3 — Flujo de Negocio Orquestado Multi-Componente (S4):** Una vez validados el almacén (`S1`) y el transporte gRPC, se ensambla la cadena completa `frontend (HTTP) → cartservice (gRPC) → Redis` para validar propagación de sesión, persistencia de extremo a extremo e inyección de fallas en caliente.
 
 ## 4.2. Contratos de Interacción Formales
@@ -106,8 +106,8 @@ Siguiendo la metodología de *Laboratory 2*, se aplicó una estrategia **Bottom-
 | Subestructura | Operaciones / RPCs | Esquema y Datos | Comportamiento ante Fallos | Timeout |
 | :--- | :--- | :--- | :--- | :--- |
 | **S1 (`C2`)**<br>`cartservice` ↔ `Redis` | `AddItem`, `GetCart`, `EmptyCart` (`IDistributedCache`) | Clave `userId` (`string`). Valor: Redis Hash, campo `"data"`, bytes protobuf `Cart` **(A)** (`RedisCartStore.cs`). | Ante fallo Redis, `RedisCartStore` lanza `RpcException` (`FailedPrecondition`) **(A)**. | Defaults de `StackExchange.Redis` **(A)**. |
-| **S2 (`C9`)**<br>`checkout` ↔ `shipping` | `GetQuote`, `ShipOrder` | `Address` (`street_address`, `city`, `state`, `country`, `zip_code`), `CartItem[]`, `Money` (`USD`), `tracking_id` **(Spec)**. | `GetQuote`: `$0.00` si `count == 0`, `$8.99` si `count > 0` **(A)**. Cierre TCP → `Unavailable`; timeout → `DeadlineExceeded` **(Spec)**. | Sin timeout fijo en `checkoutservice`; hereda `ctx` **(A)**. |
-| **S3 (`C3`)**<br>`frontend` ↔ `recommendation` | `ListRecommendations` | Request: `user_id`, `product_ids[]`. Response: `product_ids[]` **(Spec)**. | Proveedor retorna ≤ 5 IDs excluyendo entrada **(A)**. Consumidor tolera `[]`, rechaza vacíos/inexistentes y recorta a ≤ 4 **(A)**. | `frontend/rpc.go` hereda `ctx` HTTP sin deadline fijo **(A)**. |
+| **S2 (`C9`)**<br>`checkout` ↔ `shipping` | `GetQuote`, `ShipOrder` | `Address` (`street_address`, `city`, `state`, `country`, `zip_code`), `CartItem[]`, `Money` (`USD`), `tracking_id` **(Spec)**. | `GetQuote`: `$0.00` si `count == 0`, `$8.99` si `count > 0` **(A)**. Cierre TCP produce `Unavailable` en el conector y `Internal` en `PlaceOrder`; deadline cliente → `DeadlineExceeded` **(A)**. | Sin timeout fijo en `checkoutservice`; hereda `ctx` **(A)**. |
+| **S3 (`C3`)**<br>`frontend` ↔ `recommendation` | `ListRecommendations` | Request: `user_id`, `product_ids[]`. Response: `product_ids[]` **(Spec)**. | Proveedor retorna ≤ 5 IDs excluyendo entrada **(A)**. Consumidor tolera `[]`, hidrata IDs con catálogo y recorta la salida visible a ≤ 4 **(A)**. Si falla la hidratación, la página omite las recomendaciones **(A)**. | `frontend/rpc.go` hereda `ctx` HTTP sin deadline fijo **(A)**. |
 | **S4 (`C0→C1→C2`)**<br>`frontend` → `cart` → `Redis` | `POST /cart` → `AddItem` → `HSET` | Form: `product_id`, `quantity` (`[1, 10]`). Cookie `shop_session-id`. Payload `Cart` en Redis **(A)**. | Si `cartservice` retorna `FailedPrecondition`, `addToCartHandler` responde **HTTP 500** (`error.html`) **(A)**. | Controlado por cliente HTTP / contexto gRPC **(A)**. |
 
 ---
@@ -121,10 +121,10 @@ Siguiendo la metodología de *Laboratory 2*, se aplicó una estrategia **Bottom-
 | `TC-INT-01` | S1 `C2` | Conectividad · Smoke Test | `redis:alpine` puerto dinámico; `UserId="smoke-user"` | Puerto `> 0`, `Ping` OK, carrito vacío.<br>`TC_INT_01_SmokeConnectivity` `OnEphemeralPort` |
 | `TC-INT-02` | S1 `C2` | Persistencia · Oráculo Redis | `UserId="user-s1-persistence"`, `OLJCESPC7Z` (`Qty=2+3`) | Oráculo `StackExchange.Redis` lee hash `"data"` y valida `Qty=5`.<br>`TC_INT_02_PersistenceAnd` `ProtobufDeserialization...` |
 | `TC-INT-03` | S1 `C2` | Inyección Fallas · `StopAsync` | `AddItem` válido seguido de `redis.StopAsync()` | `RpcException` (`FailedPrecondition`).<br>`TC_INT_03_FaultInjection_` `RedisStopReturnsControlled...` |
-| `TC-INT-04` | S2 `C9` | Interfaz/Datos · Socket TCP real | `Address(Bogota, 111321)`, 2 ítems y `Items=nil` | `GetQuote` retorna `USD 8.99` / `0.00`; `ShipOrder` retorna `TrackingId`.<br>`TestTC_INT_04_QuoteAnd` `ShipOrderOverEphemeralTCP` |
-| `TC-INT-05` | S2 `C9` | Inyección Fallas · Timeout + Kill | Delay `250ms` vs deadline `50ms`; luego `Process.Kill()` | `DeadlineExceeded` y `Unavailable`.<br>`TestTC_INT_05_NetworkTimeout` `AndForcedSocketDisconnect` |
-| `TC-INT-06` | S3 `C3` | Contrato Consumidor · CDC | Catálogo 7 IDs, carrito `["OLJCESPC7Z"]`, 5 resp. | Hidrata y recorta a `<= 4` ítems sin el del carrito.<br>`TestTC_INT_06_FrontendConsumer` `HonorsRecommendationContract` |
-| `TC-INT-07` | S3 `C3` | Contrato Consumidor · Vacío | Proveedor retorna `ProductIds=[]` | Tolera lista vacía y retorna `0` productos.<br>`TestTC_INT_07_FrontendConsumer` `ToleratesEmptyRecommendations` |
+| `TC-INT-04` | S2 `C9` | Interfaz/Datos · Flujo real y límite | `PlaceOrder`, dirección Bogotá, 2 unidades y carrito vacío | El `checkoutservice` real obtiene `USD 8.99` y luego `USD 0.00`, con `TrackingId` del `shippingservice` real.<br>`TestTC_INT_04_CheckoutPlacesOrderThroughRealShippingService` |
+| `TC-INT-05` | S2 `C9` | Inyección Fallas · Deadline + desconexión | Proveedor lento (`400ms`) con deadline cliente (`150ms`); luego detener el proceso real | Deadline observado como `DeadlineExceeded`; fallo del proveedor traducido por checkout a `Internal` con `shipping quote failure`.<br>`TestTC_INT_05_DeadlineAndShippingProcessFailureThroughCheckout` |
+| `TC-INT-06` | S3 `C3` | Contrato Consumidor · CDC | HTTP `GET /product/OLJCESPC7Z`; proveedor responde 5 IDs válidos excluyendo el producto solicitado | El frontend real envía el ID de sesión y el ID del producto, hidrata resultados y renderiza exactamente 4 recomendaciones.<br>`TestTC_INT_06_FrontendConsumerHonorsRecommendationContract` |
+| `TC-INT-07` | S3 `C3` | Contrato Consumidor · Vacío | HTTP `GET /product/OLJCESPC7Z`; proveedor retorna `ProductIds=[]` | El frontend real responde `200` y muestra la página sin recomendaciones.<br>`TestTC_INT_07_FrontendConsumerToleratesEmptyRecommendations` |
 | `TC-INT-08` | S3 `C3` | Contrato Proveedor · gRPC real | Catálogo 7 IDs, `product_ids=` `["OLJCESPC7Z"]` | `RecommendationService` retorna 5 IDs únicos sin el excluido.<br>`test_tc_int_08_provider_honors_` `filtering_and_cardinality...` |
 | `TC-INT-09` | S3 `C3` | Contrato Proveedor · Vacío | Catálogo = carrito (`2` IDs) | Proveedor retorna `product_ids == []`.<br>`test_tc_int_09_provider_returns_` `empty_when_all_products...` |
 | `TC-INT-10` | S4 `C0-C2` | Flujo Principal · Oráculo Redis | `POST /cart` (`OLJCESPC7Z`, `quantity=3`) | HTTP `302`, cookie `shop_session-id`, `go-redis` valida `Qty=3`.<br>`TestTC_INT_10_FrontendToCart` `ServiceToRedisPersistenceFlow` |
@@ -133,14 +133,14 @@ Siguiendo la metodología de *Laboratory 2*, se aplicó una estrategia **Bottom-
 ## 5.2. Detalle de la Prueba de Contrato (S3)
 
 El contrato formal se define en `tests/integration/s3_contract/contract_recommendation.json` (`frontend-recommendationservice-v1`):
-- **Lado Consumidor (Go):** Levanta un servidor gRPC efímero en `127.0.0.1:0` que responde según el contrato y verifica que la lógica consumidora de `frontend` (`consumeRecommendations`, equivalente a `getRecommendations`) valide cardinalidad máxima del proveedor (`<= 5`), rechace IDs vacíos o inexistentes, recorte el resultado final a `4` ítems y tolere listas vacías (`TC-INT-06`, `TC-INT-07`).
-- **Lado Proveedor (Python):** Instancia el servicer real `RecommendationService` de `src/recommendationservice/recommendation_server.py` dentro de un `grpc.server` efímero en `127.0.0.1:0`, verificando por red gRPC real que excluya los `product_ids` ya presentes en el carrito, no devuelva duplicados y respete el tope de 5 recomendaciones (`TC-INT-08`, `TC-INT-09`).
+- **Lado Consumidor (Go):** Construye y ejecuta el binario real de `frontend`, solicita una página de producto por HTTP y conecta ese proceso a un proveedor gRPC virtualizado en un puerto efímero. El oráculo observa el request recibido por el proveedor (sesión e IDs) y el HTML entregado al usuario: hidratación de cinco IDs, recorte a cuatro y tolerancia a respuesta vacía (`TC-INT-06`, `TC-INT-07`). Catálogo, carrito, moneda y anuncios se virtualizan porque están fuera de `S3`.
+- **Lado Proveedor (Python):** Instancia el servicer real `RecommendationService` de `src/recommendationservice/recommendation_server.py` dentro de un `grpc.server` efímero, con catálogo virtualizado. Verifica por gRPC real que excluya los `product_ids` ya presentes en el carrito, no devuelva duplicados y respete el tope de 5 recomendaciones (`TC-INT-08`, `TC-INT-09`).
 
 ## 5.3. Detalle de Inyección de Fallas
 
 1. **Contenedor de Redis detenido forzosamente (`TC-INT-03` y `TC-INT-11`):** Se ejecuta `redis.StopAsync()` (.NET) o `redisContainer.Stop()` (Go) mientras `cartservice` mantiene la referencia de conexión. Se comprueba que no hay bloqueos indefinidos ni corrupción silenciosa: `cartservice` emite `RpcException(FailedPrecondition)` y `frontend` lo traduce a HTTP 500.
-2. **Latencia extrema / Timeout superado (`TC-INT-05` Parte A):** Un servidor gRPC en `127.0.0.1:0` introduce `250ms` de latencia mientras el cliente fija un `context.WithTimeout` de `50ms`, verificando la propagación de `codes.DeadlineExceeded`.
-3. **Desconexión forzada del socket TCP (`TC-INT-05` Parte B):** Tras confirmar conectividad saludable con el binario real de `shippingservice`, se termina abruptamente su proceso (`cmd.Process.Kill()`), verificando que la siguiente invocación gRPC retorne `codes.Unavailable`.
+2. **Latencia extrema / Timeout superado (`TC-INT-05` deadline):** El `checkoutservice` real invoca un servidor gRPC de envío virtualizado que tarda `400ms`; el cliente impone un deadline de `150ms`. Se verifica `codes.DeadlineExceeded` en la llamada a `PlaceOrder`.
+3. **Desconexión forzada del socket TCP (`TC-INT-05` proceso detenido):** Tras un `PlaceOrder` exitoso contra el `shippingservice` real, se termina su proceso. La siguiente interacción atraviesa el `checkoutservice` real y verifica la traducción del fallo a `codes.Internal` con el detalle `shipping quote failure`.
 
 ## 5.4. Detalle de los 2 Flujos de Negocio (S4)
 
@@ -161,7 +161,7 @@ El contrato formal se define en `tests/integration/s3_contract/contract_recommen
 ## 6.2. Diseño de Oráculos
 
 - **Oráculo en el almacén de datos (S1 y S4):** En lugar de confiar únicamente en `GetCart` del mismo servicio bajo prueba, las pruebas conectan un cliente independiente (`StackExchange.Redis` en C# y `go-redis/v9` en Go) al contenedor Redis real, leen el campo hash `"data"` de la clave `userId`/`sessionID` y deserializan los bytes protobuf con `Cart.Parser.ParseFrom` / `proto.Unmarshal`.
-- **Oráculo en el protocolo y extremo receptor (S2 y S3):** Las aserciones validan códigos de estado gRPC reales en el cable (`codes.DeadlineExceeded`, `codes.Unavailable`, `StatusCode.FailedPrecondition`), códigos HTTP reales (`302 Found`, `500 Internal Server Error`) y la respuesta directa del servicer Python sobre canal gRPC inseguro efímero.
+- **Oráculo en el protocolo y extremo receptor (S2 y S3):** S2 observa el resultado de `PlaceOrder` producido por el `checkoutservice` real, incluyendo el costo y el tracking ID entregados por `shippingservice`; también valida el deadline y la traducción del fallo de transporte. S3 verifica el request gRPC recibido por el proveedor virtualizado y las recomendaciones efectivamente renderizadas por el frontend real; los casos del proveedor validan su respuesta sobre un canal gRPC efímero.
 
 ## 6.3. Comando de Ejecución Unificado
 
@@ -176,54 +176,17 @@ El contrato formal se define en `tests/integration/s3_contract/contract_recommen
 
 ## 6.4. Evidencias de Ejecución Real
 
-Salida real capturada en consola tras ejecutar el script unificado sobre Windows con Docker Desktop `29.9.3`:
+Validación dirigida de S2 y S3 en Windows. Estos resultados no representan una ejecución completa de S1–S4:
 
-```text
-==========================================================
- Online Boutique - Integration Test Suite (Delivery 2)
-==========================================================
+| Alcance | Comando ejecutado | Resultado |
+| :--- | :--- | :--- |
+| S2: casos `TC-INT-04` y `TC-INT-05` | `go test -count=1 -timeout 120s -v ./...` desde `tests/integration/s2_checkout_shipping` | **PASS**; checkoutservice y shippingservice reales. |
+| S2: mutación `EXP-MUT-03` | `$env:MUTATE_TIMEOUT_MISMATCH='1'; go test -count=1 -timeout 120s -v -run '^TestEXP_MUT_03_TimeoutMismatchExperiment$' ./...` desde `tests/integration/s2_checkout_shipping` | **KILLED**; el deadline excedido hizo fallar la aserción esperada. |
+| S3 consumidor: `TC-INT-06`, `TC-INT-07` | `go test -timeout 120s ./...` desde `tests/integration/s3_contract/consumer` | **PASS**; ejecuta el frontend real por HTTP contra el proveedor gRPC virtualizado. |
+| S3 proveedor: `TC-INT-08`, `TC-INT-09` | `py -m pytest -v .\tests\integration\s3_contract\provider\test_recommendation_provider_contract.py` desde la raíz | **2 passed**; una advertencia deprecada de `pythonjsonlogger`. |
+| S3: mutaciones `EXP-MUT-01`, `EXP-MUT-02` | Experimentos ejecutados por el runner de integración | **2/2 KILLED**; ambas aserciones esperadas del consumidor fallaron ante las mutaciones. |
 
-[1/4] S1: cartservice (.NET) <-> Redis (Testcontainers)
-  Correctas IntegrationTests.S1CartRedis.CartRedisIntegrationTests.TC_INT_03_FaultInjection_RedisStopReturnsControlledRpcException [13 s]
-  Correctas IntegrationTests.S1CartRedis.CartRedisIntegrationTests.TC_INT_01_SmokeConnectivityOnEphemeralPort [592 ms]
-  Correctas IntegrationTests.S1CartRedis.CartRedisIntegrationTests.TC_INT_02_PersistenceAndProtobufDeserializationVerifiedByRedisOracle [624 ms]
-Pruebas totales: 3
-     Correcto: 3
-
-[2/4] S2: checkoutservice (Go) <-> shippingservice (Go)
-=== RUN   TestTC_INT_04_QuoteAndShipOrderOverEphemeralTCP
---- PASS: TestTC_INT_04_QuoteAndShipOrderOverEphemeralTCP (3.37s)
-=== RUN   TestTC_INT_05_NetworkTimeoutAndForcedSocketDisconnect
---- PASS: TestTC_INT_05_NetworkTimeoutAndForcedSocketDisconnect (0.12s)
-=== RUN   TestEXP_MUT_03_TimeoutMismatchExperiment
---- PASS: TestEXP_MUT_03_TimeoutMismatchExperiment (0.12s)
-PASS
-
-[3/4] S3: Consumer-Driven Contract (frontend <-> recommendationservice)
-=== RUN   TestTC_INT_06_FrontendConsumerHonorsRecommendationContract
---- PASS: TestTC_INT_06_FrontendConsumerHonorsRecommendationContract (0.00s)
-=== RUN   TestTC_INT_07_FrontendConsumerToleratesEmptyRecommendations
---- PASS: TestTC_INT_07_FrontendConsumerToleratesEmptyRecommendations (0.00s)
-=== RUN   TestEXP_MUT_01_InterfaceDriftExperiment
---- PASS: TestEXP_MUT_01_InterfaceDriftExperiment (0.00s)
-=== RUN   TestEXP_MUT_02_DataBoundaryExperiment
---- PASS: TestEXP_MUT_02_DataBoundaryExperiment (0.00s)
-PASS
-
-tests/integration/s3_contract/provider/test_recommendation_provider_contract.py
-  ::test_tc_int_08_provider_honors_filtering_and_cardinality_contract PASSED [ 50%]
-tests/integration/s3_contract/provider/test_recommendation_provider_contract.py
-  ::test_tc_int_09_provider_returns_empty_when_all_products_filtered PASSED [100%]
-======================== 2 passed, 1 warning in 0.21s =========================
-
-[4/4] S4: Business Flow (frontend -> cartservice -> Redis)
-=== RUN   TestTC_INT_10_FrontendToCartServiceToRedisPersistenceFlow
---- PASS: TestTC_INT_10_FrontendToCartServiceToRedisPersistenceFlow (4.18s)
-=== RUN   TestTC_INT_11_FaultInjection_RedisStopReturnsControlledHTTP500
---- PASS: TestTC_INT_11_FaultInjection_RedisStopReturnsControlledHTTP500 (7.12s)
-PASS
-ok  	github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s4_flow	15.074s
-```
+El runner unificado **no pudo validar S1 ni S4** en esta ejecución porque requiere el .NET SDK, que no está disponible en el entorno. Por tanto, no se afirma aquí que los cuatro grupos S1–S4 hayan pasado juntos. Para ejecutar la suite completa cuando estén instalados Docker y el .NET SDK, usar el comando de PowerShell de la sección 6.3. No se verificó en esta ejecución un workflow de GitHub Actions que ejecute `tests/integration`.
 
 ---
 
@@ -236,15 +199,15 @@ ok  	github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s4_flow
 | **Conectores principales** | 5 (`C0`, `C1`, `C2`, `C3`, `C9`) | 16 (`C0`–`C15`) | **31.25%** (4 subestructuras críticas) |
 | **Operaciones gRPC** | 5 (`AddItem`, `GetCart`, `GetQuote`, `ShipOrder`, `ListRecommendations`) | 12 RPCs en `demo.proto` | **41.67%** |
 | **Flujos multi-componente** | 2 flujos (`TC-INT-10` éxito, `TC-INT-11` error) | Flujo carrito y checkout | **100%** flujo carrito (`frontend→cart→Redis`) |
-| **Pruebas de integración** | 11 casos (`TC-INT-01`..`11`) + 3 experimentos | 14 ejecuciones automatizadas | **100% PASS** nominal |
+| **Pruebas de integración** | 11 casos (`TC-INT-01`..`11`) + 3 experimentos | 14 ejecuciones automatizadas | S2 y S3 verificados; S1 y S4 pendientes de ejecutar en el entorno actual |
 
 ## 7.2. Experimentos de Detección de Defectos (Fault Detection — Sección 3.5)
 
 | Exp. | Tipo de Defecto | Mutación Introducida | Prueba que Falla (`FAILED`) | Error Obtenido y Reversión |
 | :--- | :--- | :--- | :--- | :--- |
-| `EXP-MUT-01` | **Interface Drift** | Variable `MUTATE_INTERFACE_` `DRIFT=1`: proveedor retorna `["DRIFT-UNKNOWN-999", ""]`. | `TestEXP_MUT_01_` `InterfaceDriftExperiment` | `rpc error: code = NotFound desc = product "DRIFT-UNKNOWN-999" not in catalog`. Al revertir: **`PASS`**. |
-| `EXP-MUT-02` | **Data Boundary** | Variable `MUTATE_DATA_` `BOUNDARY=1`: consumidor estrecha límite a `3` mientras proveedor envía `5`. | `TestEXP_MUT_02_` `DataBoundaryExperiment` | `rpc error: code = InvalidArgument desc = data boundary violated: received 5 > max 3`. Al revertir: **`PASS`**. |
-| `EXP-MUT-03` | **Timeout Mismatch** | Variable `MUTATE_TIMEOUT_` `MISMATCH=1`: timeout del cliente reducido a `30ms` (< `120ms` del servidor). | `TestEXP_MUT_03_` `TimeoutMismatchExperiment` | `rpc error: code = DeadlineExceeded desc = context deadline exceeded`. Al revertir: **`PASS`**. |
+| `EXP-MUT-01` | **Interface Drift** | Variable `MUTATE_INTERFACE_DRIFT=1`: proveedor virtualizado retorna `DRIFT-UNKNOWN-999`, ausente del catálogo. | `TestEXP_MUT_01_InterfaceDriftExperiment` | La hidratación falla y la aserción del HTML del frontend real detecta que desaparecieron las recomendaciones esperadas. Al retirar la mutación: **`PASS`**. |
+| `EXP-MUT-02` | **Duplicate Data** | Variable `MUTATE_DUPLICATE_RECOMMENDATION=1`: proveedor virtualizado repite un ID entre las primeras cuatro recomendaciones. | `TestEXP_MUT_02_` `DuplicateDataExperiment` | El frontend real renderiza el ID repetido; la aserción de unicidad falla. Al retirar la mutación: **`PASS`**. |
+| `EXP-MUT-03` | **Timeout Mismatch** | Variable `MUTATE_TIMEOUT_MISMATCH=1`: deadline del cliente `30ms` frente al proveedor virtualizado que tarda `120ms`; la llamada atraviesa `checkoutservice` real. | `TestEXP_MUT_03_TimeoutMismatchExperiment` | La aserción de éxito falla con deadline excedido en `PlaceOrder`. Al retirar la mutación: **`PASS`**. |
 
 Resultado consolidado del script con `-RunMutationExperiments`: **3/3 mutantes detectados (`[KILLED]`)**.
 
