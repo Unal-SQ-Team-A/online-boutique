@@ -1,0 +1,39 @@
+{
+  "contract_name": "frontend-recommendationservice-v1",
+  "service": "hipstershop.RecommendationService",
+  "rpc": "ListRecommendations",
+  "request_schema": {
+    "user_id": "string",
+    "product_ids": ["string"]
+  },
+  "response_schema": {
+    "product_ids": ["string"]
+  },
+  "invariants": {
+    "max_provider_recommendations": 5,
+    "max_consumer_display": 4,
+    "exclude_input_ids": true,
+    "tolerate_empty_response": true,
+    "no_duplicates": true
+  },
+  "interactions": [
+    {
+      "id": "TC-INT-06",
+      "description": "Catalog has >= 6 products and user has 1 product in cart; provider returns <= 5 distinct IDs excluding cart ID, consumer hydrates and caps at 4.",
+      "catalog_product_ids": ["OLJCESPC7Z", "66VCHSJNUP", "1YMWWN1N4O", "L9ECAV7KIM", "2ZYFJ3GM2N", "0PUK6V6EV0", "LS4PSXUNUM"],
+      "request": {
+        "user_id": "user-contract-1",
+        "product_ids": ["OLJCESPC7Z"]
+      }
+    },
+    {
+      "id": "TC-INT-07",
+      "description": "All catalog products are already in cart; provider returns empty product_ids list and consumer tolerates empty response without error.",
+      "catalog_product_ids": ["OLJCESPC7Z", "66VCHSJNUP"],
+      "request": {
+        "user_id": "user-contract-empty",
+        "product_ids": ["OLJCESPC7Z", "66VCHSJNUP"]
+      }
+    }
+  ]
+}

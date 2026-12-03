@@ -1,0 +1,27 @@
+flowchart LR
+    User(["Usuario / Cliente HTTP"]) -->|"C0: HTTP/HTML"| FE["frontend (Go)"]
+
+    FE -->|"C1: gRPC/TCP (CartService)"| CART["cartservice (.NET 10)"]
+    CART -->|"C2: Redis TCP (IDistributedCache)"| REDIS[("Redis (redis:alpine)")]
+
+    FE -->|"C3: gRPC/TCP (RecommendationService)"| REC["recommendationservice (Python)"]
+    FE -->|"C4: gRPC/TCP (ProductCatalogService)"| CAT["productcatalogservice (Go)"]
+    FE -->|"C5: gRPC/TCP (CurrencyService)"| CUR["currencyservice (Node.js)"]
+    FE -->|"C6: gRPC/TCP (ShippingService)"| SHIP["shippingservice (Go)"]
+    FE -->|"C7: gRPC/TCP (CheckoutService)"| CHK["checkoutservice (Go)"]
+    FE -->|"C8: gRPC/TCP (AdService)"| AD["adservice (Java)"]
+
+    CHK -->|"C9: gRPC/TCP (ShippingService)"| SHIP
+    CHK -->|"C10: gRPC/TCP (CartService)"| CART
+    CHK -->|"C11: gRPC/TCP (ProductCatalogService)"| CAT
+    CHK -->|"C12: gRPC/TCP (CurrencyService)"| CUR
+    CHK -->|"C13: gRPC/TCP (PaymentService)"| PAY["paymentservice (Node.js)"]
+    CHK -->|"C14: gRPC/TCP (EmailService)"| MAIL["emailservice (Python)"]
+    REC -->|"C15: gRPC/TCP (ProductCatalogService)"| CAT
+
+    style FE fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px
+    style CART fill:#dcfce7,stroke:#15803d,stroke-width:2px
+    style REDIS fill:#fef3c7,stroke:#b45309,stroke-width:2px
+    style CHK fill:#dbeafe,stroke:#1d4ed8,stroke-width:2px
+    style SHIP fill:#dcfce7,stroke:#15803d,stroke-width:2px
+    style REC fill:#dcfce7,stroke:#15803d,stroke-width:2px
