@@ -176,18 +176,109 @@ El contrato formal se define en `tests/integration/s3_contract/contract_recommen
 
 ## 6.4. Evidencias de Ejecución Real
 
-Validación dirigida de S2 y S3 en Windows. Estos resultados no representan una ejecución completa de S1–S4:
+Ejecución completa de la suite unificada (`S1`–`S4` y experimentos de mutación `EXP-MUT-01` a `EXP-MUT-03`) en Windows con Docker Desktop `29.9.2`, `.NET SDK 10.0.404`, `Go 1.27.4` y `Python 3.11.3`:
 
 | Alcance | Comando ejecutado | Resultado |
 | :--- | :--- | :--- |
-| S2: casos `TC-INT-04` y `TC-INT-05` | `go test -count=1 -timeout 120s -v ./...` desde `tests/integration/s2_checkout_shipping` | **PASS**; checkoutservice y shippingservice reales. |
-| S2: mutación `EXP-MUT-03` | `$env:MUTATE_TIMEOUT_MISMATCH='1'; go test -count=1 -timeout 120s -v -run '^TestEXP_MUT_03_TimeoutMismatchExperiment$' ./...` desde `tests/integration/s2_checkout_shipping` | **KILLED**; el deadline excedido hizo fallar la aserción esperada. |
-| S3 consumidor: `TC-INT-06`, `TC-INT-07` | `go test -timeout 120s ./...` desde `tests/integration/s3_contract/consumer` | **PASS**; ejecuta el frontend real por HTTP contra el proveedor gRPC virtualizado. |
-| S3 proveedor: `TC-INT-08`, `TC-INT-09` | `py -m pytest -v .\tests\integration\s3_contract\provider\test_recommendation_provider_contract.py` desde la raíz | **2 passed**; una advertencia deprecada de `pythonjsonlogger`. |
-| S3: mutaciones `EXP-MUT-01`, `EXP-MUT-02` | Experimentos ejecutados por el runner de integración | **2/2 KILLED**; ambas aserciones esperadas del consumidor fallaron ante las mutaciones. |
+| S1: casos TC-INT-01, TC-INT-02, TC-INT-03 | `dotnet test .\tests\integration\s1_cart_redis\s1_cart_redis.csproj --verbosity normal` | PASS (3/3); `cartservice` (.NET 10) contra contenedores efímeros `redis:alpine` en Testcontainers. |
+| S2: casos TC-INT-04 y TC-INT-05 | `go test -count=1 -timeout 120s -v ./...` desde `tests/integration/s2_checkout_shipping` | PASS; `checkoutservice` y `shippingservice` reales. |
+| S2: mutación EXP-MUT-03 | `$env:MUTATE_TIMEOUT_MISMATCH='1'; go test -count=1 -timeout 120s -v -run '^TestEXP_MUT_03_TimeoutMismatchExperiment$' ./...` desde `tests/integration/s2_checkout_shipping` | KILLED; el deadline excedido hizo fallar la aserción esperada. |
+| S3 consumidor: TC-INT-06, TC-INT-07 | `go test -timeout 120s ./...` desde `tests/integration/s3_contract/consumer` | PASS; ejecuta el `frontend` real por HTTP contra el proveedor gRPC virtualizado. |
+| S3 proveedor: TC-INT-08, TC-INT-09 | `py -m pytest -v .\tests\integration\s3_contract\provider\test_recommendation_provider_contract.py` desde la raíz | 2 passed; una advertencia deprecada de `pythonjsonlogger`. |
+| S3: mutaciones EXP-MUT-01, EXP-MUT-02 | Experimentos ejecutados por el runner de integración | 2/2 KILLED; ambas aserciones esperadas del consumidor fallaron ante las mutaciones. |
+| S4: casos TC-INT-10 y TC-INT-11 | `go test -count=1 -timeout 120s -v ./...` desde `tests/integration/s4_flow` | PASS (2/2); flujo completo `frontend` (Go) → `cartservice` (.NET) → `redis:alpine` (éxito y HTTP 500 ante caída). |
+| Suite unificada (S1–S4 + mutantes) | `powershell -ExecutionPolicy Bypass -File .\tests\integration\run_integration_tests.ps1 -RunMutationExperiments` | `ALL INTEGRATION SUITES PASSED SUCCESSFULLY.` (`11/11` pruebas PASS + `3/3` mutantes KILLED). |
 
-El runner unificado **no pudo validar S1 ni S4** en esta ejecución porque requiere el .NET SDK, que no está disponible en el entorno. Por tanto, no se afirma aquí que los cuatro grupos S1–S4 hayan pasado juntos. Para ejecutar la suite completa cuando estén instalados Docker y el .NET SDK, usar el comando de PowerShell de la sección 6.3. No se verificó en esta ejecución un workflow de GitHub Actions que ejecute `tests/integration`.
+Extracto de la salida consolidada en consola tras ejecutar el runner unificado de la sección 6.3:
 
+```text
+==========================================================
+ Online Boutique - Integration Test Suite (Delivery 2)
+==========================================================
+
+[1/4] S1: cartservice (.NET) <-> Redis (Testcontainers)
+  cartservice net10.0 realizado correctamente (0,7s) -> src\cartservice\src\bin\Debug\net10.0\cartservice.dll
+  s1_cart_redis net10.0 correcto (0,3s) -> tests\integration\s1_cart_redis\bin\Debug\net10.0\s1_cart_redis.dll
+[testcontainers.org] Connected to Docker: Server Version: 29.9.2 (npipe://./pipe/docker_engine)
+[testcontainers.org] Docker container 9a24c4ee4592 (redis:alpine) ready
+  AddItemAsync called with userId=user-s1-fault, productId=66VCHSJNUP, quantity=1
+  [testcontainers.org] Stop Docker container 9a24c4ee4592
+  GetCartAsync called with userId=user-s1-fault -> RpcException(FailedPrecondition)
+[testcontainers.org] Docker container dd0ee8964f9a (redis:alpine) ready
+  GetCartAsync called with userId=smoke-user
+[testcontainers.org] Docker container 7bfd9f73c35e (redis:alpine) ready
+  AddItemAsync called with userId=user-s1-persistence, productId=OLJCESPC7Z, quantity=2
+  AddItemAsync called with userId=user-s1-persistence, productId=OLJCESPC7Z, quantity=3
+  GetCartAsync called with userId=user-s1-persistence
+Resumen de pruebas: total: 3; con errores: 0; correcto: 3; omitido: 0; duración: 22,5 s
+
+[2/4] S2: checkoutservice (Go) <-> shippingservice (Go)
+=== RUN   TestTC_INT_04_CheckoutPlacesOrderThroughRealShippingService
+--- PASS: TestTC_INT_04_CheckoutPlacesOrderThroughRealShippingService (3.33s)
+=== RUN   TestTC_INT_05_DeadlineAndShippingProcessFailureThroughCheckout
+=== RUN   TestTC_INT_05_DeadlineAndShippingProcessFailureThroughCheckout/deadline
+=== RUN   TestTC_INT_05_DeadlineAndShippingProcessFailureThroughCheckout/provider_process_stopped
+--- PASS: TestTC_INT_05_DeadlineAndShippingProcessFailureThroughCheckout (3.70s)
+    --- PASS: TestTC_INT_05_DeadlineAndShippingProcessFailureThroughCheckout/deadline (1.60s)
+    --- PASS: TestTC_INT_05_DeadlineAndShippingProcessFailureThroughCheckout/provider_process_stopped (2.10s)
+=== RUN   TestEXP_MUT_03_TimeoutMismatchExperiment
+--- PASS: TestEXP_MUT_03_TimeoutMismatchExperiment (1.31s)
+PASS
+ok      [github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s2_checkout_shipping](https://github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s2_checkout_shipping)
+
+[3/4] S3: Consumer-Driven Contract (frontend <-> recommendationservice)
+=== RUN   TestTC_INT_06_FrontendConsumerHonorsRecommendationContract
+--- PASS: TestTC_INT_06_FrontendConsumerHonorsRecommendationContract (0.44s)
+=== RUN   TestTC_INT_07_FrontendConsumerToleratesEmptyRecommendations
+--- PASS: TestTC_INT_07_FrontendConsumerToleratesEmptyRecommendations (0.14s)
+=== RUN   TestEXP_MUT_01_InterfaceDriftExperiment
+--- PASS: TestEXP_MUT_01_InterfaceDriftExperiment (0.36s)
+=== RUN   TestEXP_MUT_02_DuplicateDataExperiment
+--- PASS: TestEXP_MUT_02_DuplicateDataExperiment (0.24s)
+PASS
+ok      [github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s3_contract/consumer](https://github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s3_contract/consumer)
+
+platform win32 -- Python 3.11.3, pytest-9.0.3, pluggy-1.6.0
+collected 2 items
+tests/integration/s3_contract/provider/test_recommendation_provider_contract.py::test_tc_int_08_provider_honors_filtering_and_cardinality_contract PASSED [ 50%]
+tests/integration/s3_contract/provider/test_recommendation_provider_contract.py::test_tc_int_09_provider_returns_empty_when_all_products_filtered PASSED  [100%]
+======================== 2 passed, 1 warning in 1.29s =========================
+
+[4/4] S4: Business Flow (frontend -> cartservice -> Redis)
+=== RUN   TestTC_INT_10_FrontendToCartServiceToRedisPersistenceFlow
+2026/12/03 22:17:41 Container created: ee1ed0d6b4a2 (redis:alpine)
+2026/12/03 22:17:45 Container terminated: ee1ed0d6b4a2
+--- PASS: TestTC_INT_10_FrontendToCartServiceToRedisPersistenceFlow (5.83s)
+=== RUN   TestTC_INT_11_FaultInjection_RedisStopReturnsControlledHTTP500
+2026/12/03 22:17:46 Container created: 82784bf4ea3d (redis:alpine)
+2026/12/03 22:17:49 Container stopped: 82784bf4ea3d
+2026/12/03 22:18:04 Container terminated: 82784bf4ea3d
+--- PASS: TestTC_INT_11_FaultInjection_RedisStopReturnsControlledHTTP500 (18.73s)
+PASS
+ok      [github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s4_flow](https://github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s4_flow)     31.018s
+
+==========================================================
+ Running Section 3.5 Controlled Mutation Experiments
+ (Each experiment is expected to FAIL when mutant is active)
+==========================================================
+
+-> Running EXP-MUT-01 (Interface Drift)...
+    frontend_consumer_contract_test.go:352: expected 4 rendered recommendations, got 0
+--- FAIL: TestEXP_MUT_01_InterfaceDriftExperiment (0.29s)
+   [KILLED] EXP-MUT-01 (Interface Drift) detected by integration suite.
+
+-> Running EXP-MUT-02 (Duplicate Data)...
+    frontend_consumer_contract_test.go:359: expected recommendation "66VCHSJNUP" exactly once in rendered page, got 2
+--- FAIL: TestEXP_MUT_02_DuplicateDataExperiment (0.42s)
+   [KILLED] EXP-MUT-02 (Duplicate Data) detected by integration suite.
+
+-> Running EXP-MUT-03 (Timeout Mismatch)...
+    checkout_shipping_integration_test.go:430: [EXP-MUT-03] PlaceOrder failed (timeout=30ms): rpc error: code = DeadlineExceeded desc = context deadline exceeded
+--- FAIL: TestEXP_MUT_03_TimeoutMismatchExperiment (1.32s)
+   [KILLED] EXP-MUT-03 (Timeout Mismatch) detected by integration suite.
+
+ALL INTEGRATION SUITES PASSED SUCCESSFULLY.
+```
 ---
 
 # 7. Adecuación de la Verificación (Adequacy)
@@ -199,7 +290,7 @@ El runner unificado **no pudo validar S1 ni S4** en esta ejecución porque requi
 | **Conectores principales** | 5 (`C0`, `C1`, `C2`, `C3`, `C9`) | 16 (`C0`–`C15`) | **31.25%** (4 subestructuras críticas) |
 | **Operaciones gRPC** | 5 (`AddItem`, `GetCart`, `GetQuote`, `ShipOrder`, `ListRecommendations`) | 12 RPCs en `demo.proto` | **41.67%** |
 | **Flujos multi-componente** | 2 flujos (`TC-INT-10` éxito, `TC-INT-11` error) | Flujo carrito y checkout | **100%** flujo carrito (`frontend→cart→Redis`) |
-| **Pruebas de integración** | 11 casos (`TC-INT-01`..`11`) + 3 experimentos | 14 ejecuciones automatizadas | S2 y S3 verificados; S1 y S4 pendientes de ejecutar en el entorno actual |
+| Pruebas de integración | 11 casos (TC-INT-01..11) + 3 experimentos | 14 ejecuciones automatizadas | S2 y S3 verificados; S1 y S4 pendientes de ejecutar en el entorno actual |
 
 ## 7.2. Experimentos de Detección de Defectos (Fault Detection — Sección 3.5)
 
