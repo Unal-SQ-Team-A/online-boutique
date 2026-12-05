@@ -10,6 +10,27 @@ echo "=========================================================="
 
 docker info --format "{{.ServerVersion}}" >/dev/null
 
+expect_mutation_failure() {
+  local name="$1"
+  local directory="$2"
+  local environment="$3"
+  local test_name="$4"
+  local output
+
+  if output="$(cd "${directory}" && env "${environment}=1" go test -v -run "${test_name}" ./... 2>&1)"; then
+    printf '%s\n' "${output}"
+    echo "ERROR: ${name} was not detected" >&2
+    exit 1
+  fi
+
+  printf '%s\n' "${output}"
+  if ! grep -Fq -- "--- FAIL: ${test_name}" <<<"${output}"; then
+    echo "ERROR: ${name} failed for a reason other than the expected test assertion" >&2
+    exit 1
+  fi
+  echo "   [KILLED] ${name} detected."
+}
+
 echo ""
 echo "[1/4] S1: cartservice (.NET) <-> Redis (Testcontainers)"
 dotnet test "${SCRIPT_DIR}/s1_cart_redis/s1_cart_redis.csproj" --verbosity normal
@@ -34,25 +55,22 @@ if [[ "${RUN_MUTATIONS}" == "--run-mutation-experiments" ]]; then
   echo "=========================================================="
 
   echo "-> EXP-MUT-01 (Interface Drift)..."
-  if (cd "${SCRIPT_DIR}/s3_contract/consumer" && MUTATE_INTERFACE_DRIFT=1 go test -v -run TestEXP_MUT_01_InterfaceDriftExperiment ./...); then
-    echo "ERROR: EXP-MUT-01 was not detected" >&2
-    exit 1
-  fi
-  echo "   [KILLED] EXP-MUT-01 detected."
+  expect_mutation_failure "EXP-MUT-01" \
+    "${SCRIPT_DIR}/s3_contract/consumer" \
+    MUTATE_INTERFACE_DRIFT \
+    TestEXP_MUT_01_InterfaceDriftExperiment
 
-  echo "-> EXP-MUT-02 (Data Boundary)..."
-  if (cd "${SCRIPT_DIR}/s3_contract/consumer" && MUTATE_DATA_BOUNDARY=1 go test -v -run TestEXP_MUT_02_DataBoundaryExperiment ./...); then
-    echo "ERROR: EXP-MUT-02 was not detected" >&2
-    exit 1
-  fi
-  echo "   [KILLED] EXP-MUT-02 detected."
+  echo "-> EXP-MUT-02 (Duplicate Data)..."
+  expect_mutation_failure "EXP-MUT-02" \
+    "${SCRIPT_DIR}/s3_contract/consumer" \
+    MUTATE_DUPLICATE_RECOMMENDATION \
+    TestEXP_MUT_02_DuplicateDataExperiment
 
   echo "-> EXP-MUT-03 (Timeout Mismatch)..."
-  if (cd "${SCRIPT_DIR}/s2_checkout_shipping" && MUTATE_TIMEOUT_MISMATCH=1 go test -v -run TestEXP_MUT_03_TimeoutMismatchExperiment ./...); then
-    echo "ERROR: EXP-MUT-03 was not detected" >&2
-    exit 1
-  fi
-  echo "   [KILLED] EXP-MUT-03 detected."
+  expect_mutation_failure "EXP-MUT-03" \
+    "${SCRIPT_DIR}/s2_checkout_shipping" \
+    MUTATE_TIMEOUT_MISMATCH \
+    TestEXP_MUT_03_TimeoutMismatchExperiment
 fi
 
 echo ""

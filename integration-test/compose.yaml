@@ -1,0 +1,141 @@
+name: checkout-integration
+
+services:
+  checkout-stubs:
+    build:
+      context: ..
+      dockerfile: integration-test/stubs/Dockerfile
+    environment:
+      PORT: "50052"
+      CONTROL_PORT: "8081"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:8081/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  paymentservice:
+    build:
+      context: ../src/paymentservice
+    environment:
+      PORT: "50051"
+      DISABLE_PROFILER: "1"
+    volumes:
+      - payment-audit:/integration-audit
+    entrypoint:
+      - /bin/sh
+      - -c
+    command:
+      - node index.js > /integration-audit/payment.log 2>&1
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "const s = require('net').connect(50051, '127.0.0.1', () => { s.end(); process.exit(0); }); s.on('error', () => process.exit(1));"
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  payment-proxy:
+    build:
+      context: ..
+      dockerfile: integration-test/runner/Dockerfile
+    command:
+      - node
+      - payment-proxy.js
+    environment:
+      PAYMENT_UPSTREAM_HOST: paymentservice
+      PAYMENT_UPSTREAM_PORT: "50051"
+      PAYMENT_PROXY_PORT: "50053"
+      CONTROL_PORT: "8082"
+    depends_on:
+      paymentservice:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:8082/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  payment-mutation-proxy:
+    build:
+      context: ..
+      dockerfile: integration-test/runner/Dockerfile
+    command:
+      - node
+      - payment-mutation-proxy.js
+    environment:
+      PAYMENT_UPSTREAM_ADDR: payment-proxy:50053
+      GRPC_PORT: "50054"
+      CONTROL_PORT: "8083"
+    depends_on:
+      payment-proxy:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:8083/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 2s
+      timeout: 2s
+      retries: 20
+
+  checkoutservice:
+    build:
+      context: ../src/checkoutservice
+    environment:
+      PORT: "5050"
+      CART_SERVICE_ADDR: checkout-stubs:50052
+      PRODUCT_CATALOG_SERVICE_ADDR: checkout-stubs:50052
+      CURRENCY_SERVICE_ADDR: checkout-stubs:50052
+      SHIPPING_SERVICE_ADDR: checkout-stubs:50052
+      EMAIL_SERVICE_ADDR: checkout-stubs:50052
+      PAYMENT_SERVICE_ADDR: payment-mutation-proxy:50054
+    depends_on:
+      checkout-stubs:
+        condition: service_healthy
+      payment-mutation-proxy:
+        condition: service_healthy
+
+  implementation-test:
+    container_name: implementation-test
+    build:
+      context: ..
+      dockerfile: integration-test/runner/Dockerfile
+    command:
+      - node
+      - run.js
+    environment:
+      CHECKOUT_SERVICE_ADDR: checkoutservice:5050
+      PAYMENT_SERVICE_ADDR: paymentservice:50051
+      PAYMENT_MUTATION_ADDR: payment-mutation-proxy:50054
+      PAYMENT_PROXY_CONTROL_URL: http://payment-proxy:8082
+      PAYMENT_MUTATION_CONTROL_URL: http://payment-mutation-proxy:8083
+      STUBS_CONTROL_URL: http://checkout-stubs:8081
+      PAYMENT_AUDIT_PATH: /integration-audit/payment.log
+    volumes:
+      - payment-audit:/integration-audit:ro
+    depends_on:
+      checkout-stubs:
+        condition: service_healthy
+      paymentservice:
+        condition: service_healthy
+      payment-proxy:
+        condition: service_healthy
+      payment-mutation-proxy:
+        condition: service_healthy
+      checkoutservice:
+        condition: service_started
+
+volumes:
+  payment-audit:

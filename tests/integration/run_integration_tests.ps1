@@ -58,22 +58,33 @@ if ($RunMutationExperiments) {
 
     $experiments = @(
         @{ Name = "EXP-MUT-01 (Interface Drift)"; Dir = (Join-Path $PSScriptRoot "s3_contract\consumer"); Env = "MUTATE_INTERFACE_DRIFT"; Test = "TestEXP_MUT_01_InterfaceDriftExperiment" },
-        @{ Name = "EXP-MUT-02 (Data Boundary)";   Dir = (Join-Path $PSScriptRoot "s3_contract\consumer"); Env = "MUTATE_DATA_BOUNDARY";   Test = "TestEXP_MUT_02_DataBoundaryExperiment" },
+        @{ Name = "EXP-MUT-02 (Duplicate Data)";  Dir = (Join-Path $PSScriptRoot "s3_contract\consumer"); Env = "MUTATE_DUPLICATE_RECOMMENDATION"; Test = "TestEXP_MUT_02_DuplicateDataExperiment" },
         @{ Name = "EXP-MUT-03 (Timeout Mismatch)"; Dir = (Join-Path $PSScriptRoot "s2_checkout_shipping"); Env = "MUTATE_TIMEOUT_MISMATCH"; Test = "TestEXP_MUT_03_TimeoutMismatchExperiment" }
     )
 
     foreach ($exp in $experiments) {
         Write-Host "`n-> Running $($exp.Name)..." -ForegroundColor Yellow
         Push-Location $exp.Dir
+        $previousValue = [Environment]::GetEnvironmentVariable($exp.Env)
         try {
             Set-Item -Path ("Env:" + $exp.Env) -Value "1"
-            go test -v -run $exp.Test ./...
-            if ($LASTEXITCODE -eq 0) {
+            $testOutput = & go test -v -run $exp.Test ./... 2>&1
+            $testExitCode = $LASTEXITCODE
+            $testOutput | ForEach-Object { Write-Host $_ }
+            if ($testExitCode -eq 0) {
                 throw "Mutation experiment $($exp.Name) was NOT detected (unexpected PASS)."
+            }
+            $joinedOutput = $testOutput -join [Environment]::NewLine
+            if ($joinedOutput -notmatch [regex]::Escape("--- FAIL: $($exp.Test)")) {
+                throw "Mutation experiment $($exp.Name) failed for a reason other than the expected test assertion."
             }
             Write-Host "   [KILLED] $($exp.Name) detected by integration suite." -ForegroundColor Green
         } finally {
-            Remove-Item -Path ("Env:" + $exp.Env) -ErrorAction SilentlyContinue
+            if ($null -eq $previousValue) {
+                Remove-Item -Path ("Env:" + $exp.Env) -ErrorAction SilentlyContinue
+            } else {
+                Set-Item -Path ("Env:" + $exp.Env) -Value $previousValue
+            }
             Pop-Location
         }
     }
