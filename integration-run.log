@@ -1,0 +1,265 @@
+==========================================================
+ Online Boutique - Integration Test Suite (Delivery 2)
+==========================================================
+
+[1/4] S1: cartservice (.NET) <-> Redis (Testcontainers)
+Build started 12/4/2026 9:01:33 PM.
+     1>Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" on node 1 (Restore target(s)).
+     1>_GetAllRestoreProjectPathItems:
+         Determining projects to restore...
+     1>Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (1) is building "/home/julian/Projects/sq-team-a/online-boutique/src/cartservice/src/cartservice.csproj" (2:4) on node 1 (_GenerateProjectRestoreGraph target(s)).
+     2>AddPrunePackageReferences:
+         Loading prune package data from PrunePackageData folder
+         Failed to load prune package data from PrunePackageData folder, loading from targeting packs instead
+         Looking for targeting packs in /usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref
+         Pack directories found: /usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref/10.0.15
+         Found package overrides file /usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref/10.0.15/data/PackageOverrides.txt
+         Loading prune package data from PrunePackageData folder
+         Failed to load prune package data from PrunePackageData folder, loading from targeting packs instead
+         Looking for targeting packs in /usr/lib/dotnet/packs/Microsoft.AspNetCore.App.Ref
+         Pack directories found: /usr/lib/dotnet/packs/Microsoft.AspNetCore.App.Ref/10.0.15
+         Found package overrides file /usr/lib/dotnet/packs/Microsoft.AspNetCore.App.Ref/10.0.15/data/PackageOverrides.txt
+     2>Done Building Project "/home/julian/Projects/sq-team-a/online-boutique/src/cartservice/src/cartservice.csproj" (_GenerateProjectRestoreGraph target(s)).
+     1>Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (1) is building "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (1:6) on node 1 (_GenerateProjectRestoreGraph target(s)).
+     1>AddPrunePackageReferences:
+         Loading prune package data from PrunePackageData folder
+         Failed to load prune package data from PrunePackageData folder, loading from targeting packs instead
+         Looking for targeting packs in /usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref
+         Pack directories found: /usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref/10.0.15
+         Found package overrides file /usr/lib/dotnet/packs/Microsoft.NETCore.App.Ref/10.0.15/data/PackageOverrides.txt
+     1>Done Building Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (_GenerateProjectRestoreGraph target(s)).
+     1>Restore:
+         X.509 certificate chain validation will use the fallback certificate bundle at '/usr/lib/dotnet/sdk/10.0.115/trustedroots/codesignctl.pem'.
+         X.509 certificate chain validation will use the fallback certificate bundle at '/usr/lib/dotnet/sdk/10.0.115/trustedroots/timestampctl.pem'.
+         Assets file has not changed. Skipping assets file writing. Path: /home/julian/Projects/sq-team-a/online-boutique/src/cartservice/src/obj/project.assets.json
+         Restored /home/julian/Projects/sq-team-a/online-boutique/src/cartservice/src/cartservice.csproj (in 52 ms).
+     1>/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj : warning NU1903: Package 'SSH.NET' 2024.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-mggc-4xg6-vcxf
+     1>/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj : warning NU1903: Package 'SSH.NET' 2024.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-q939-rpr3-3284
+         Assets file has not changed. Skipping assets file writing. Path: /home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/obj/project.assets.json
+         Restored /home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj (in 74 ms).
+         
+         NuGet Config files used:
+             /home/julian/.nuget/NuGet/NuGet.Config
+         
+         Feeds used:
+             https://api.nuget.org/v3/index.json
+             /usr/lib/dotnet/library-packs
+         All projects are up-to-date for restore.
+     1>Done Building Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (Restore target(s)).
+   1:7>Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" on node 1 (VSTest target(s)).
+     1>BuildProject:
+         Build started, please wait...
+   1:7>Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (1:7) is building "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (1:8) on node 1 (default targets).
+     1>/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj : warning NU1903: Package 'SSH.NET' 2024.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-mggc-4xg6-vcxf
+     1>/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj : warning NU1903: Package 'SSH.NET' 2024.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-q939-rpr3-3284
+   1:8>Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (1:8) is building "/home/julian/Projects/sq-team-a/online-boutique/src/cartservice/src/cartservice.csproj" (2:6) on node 1 (default targets).
+     2>GenerateTargetFrameworkMonikerAttribute:
+       Skipping target "GenerateTargetFrameworkMonikerAttribute" because all output files are up-to-date with respect to the input files.
+       _Protobuf_GatherStaleBatched:
+       Skipping target "_Protobuf_GatherStaleBatched" because all output files are up-to-date with respect to the input files.
+       CoreGenerateAssemblyInfo:
+       Skipping target "CoreGenerateAssemblyInfo" because all output files are up-to-date with respect to the input files.
+       _DiscoverMvcApplicationParts:
+       Skipping target "_DiscoverMvcApplicationParts" because all output files are up-to-date with respect to the input files.
+       _GenerateSourceLinkFile:
+         Source Link file 'obj/Debug/net10.0/cartservice.sourcelink.json' is up-to-date.
+       CoreCompile:
+       Skipping target "CoreCompile" because all output files are up-to-date with respect to the input files.
+       _CreateAppHost:
+       Skipping target "_CreateAppHost" because all output files are up-to-date with respect to the input files.
+       _ProcessScopedCssFiles:
+       Skipping target "_ProcessScopedCssFiles" because it has no outputs.
+       _ProcessScopedCssFiles:
+       Skipping target "_ProcessScopedCssFiles" because it has no outputs.
+       _BuildCopyStaticWebAssetsPreserveNewest:
+       Skipping target "_BuildCopyStaticWebAssetsPreserveNewest" because it has no outputs.
+       _CopyOutOfDateSourceItemsToOutputDirectory:
+       Skipping target "_CopyOutOfDateSourceItemsToOutputDirectory" because all output files are up-to-date with respect to the input files.
+       GenerateBuildDependencyFile:
+       Skipping target "GenerateBuildDependencyFile" because all output files are up-to-date with respect to the input files.
+       GenerateBuildRuntimeConfigurationFiles:
+       Skipping target "GenerateBuildRuntimeConfigurationFiles" because all output files are up-to-date with respect to the input files.
+       CopyFilesToOutputDirectory:
+         cartservice -> /home/julian/Projects/sq-team-a/online-boutique/src/cartservice/src/bin/Debug/net10.0/cartservice.dll
+     2>Done Building Project "/home/julian/Projects/sq-team-a/online-boutique/src/cartservice/src/cartservice.csproj" (default targets).
+     1>GenerateTargetFrameworkMonikerAttribute:
+       Skipping target "GenerateTargetFrameworkMonikerAttribute" because all output files are up-to-date with respect to the input files.
+       CoreGenerateAssemblyInfo:
+       Skipping target "CoreGenerateAssemblyInfo" because all output files are up-to-date with respect to the input files.
+       _GenerateSourceLinkFile:
+         Source Link file 'obj/Debug/net10.0/s1_cart_redis.sourcelink.json' is up-to-date.
+       CoreCompile:
+       Skipping target "CoreCompile" because all output files are up-to-date with respect to the input files.
+       _CopyOutOfDateSourceItemsToOutputDirectory:
+       Skipping target "_CopyOutOfDateSourceItemsToOutputDirectory" because all output files are up-to-date with respect to the input files.
+       GenerateBuildDependencyFile:
+       Skipping target "GenerateBuildDependencyFile" because all output files are up-to-date with respect to the input files.
+       GenerateBuildRuntimeConfigurationFiles:
+       Skipping target "GenerateBuildRuntimeConfigurationFiles" because all output files are up-to-date with respect to the input files.
+       CopyFilesToOutputDirectory:
+         s1_cart_redis -> /home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/bin/Debug/net10.0/s1_cart_redis.dll
+     1>Done Building Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (default targets).
+     1>BuildProject:
+         Build completed.
+         
+Test run for /home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/bin/Debug/net10.0/s1_cart_redis.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.2 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.07]   Discovering: s1_cart_redis
+[xUnit.net 00:00:00.11]   Discovered:  s1_cart_redis
+[xUnit.net 00:00:00.14]   Starting:    s1_cart_redis
+[testcontainers.org 00:00:00.06] Connected to Docker:
+  Host: unix:///var/run/docker.sock
+  Server Version: 29.9.3
+  Kernel Version: 7.0.0-44-generic
+  API Version: 1.56
+  Operating System: Ubuntu 26.04.1 LTS
+  Total Memory: 37.85 GB
+[testcontainers.org 00:00:00.24] Docker container 0ca9daa2fb6a created
+[testcontainers.org 00:00:00.27] Start Docker container 0ca9daa2fb6a
+[testcontainers.org 00:00:00.42] Wait for Docker container 0ca9daa2fb6a to complete readiness checks
+[testcontainers.org 00:00:00.42] Docker container 0ca9daa2fb6a ready
+[testcontainers.org 00:00:00.52] Docker container d392c64ceff2 created
+[testcontainers.org 00:00:00.52] Start Docker container d392c64ceff2
+[testcontainers.org 00:00:00.66] Wait for Docker container d392c64ceff2 to complete readiness checks
+[testcontainers.org 00:00:00.66] Execute "redis-cli ping" at Docker container d392c64ceff2
+[testcontainers.org 00:00:01.70] Execute "redis-cli ping" at Docker container d392c64ceff2
+[testcontainers.org 00:00:01.73] Docker container d392c64ceff2 ready
+AddItemAsync called with userId=user-s1-fault, productId=66VCHSJNUP, quantity=1
+[testcontainers.org 00:00:01.83] Stop Docker container d392c64ceff2
+AddItemAsync called with userId=user-s1-fault, productId=66VCHSJNUP, quantity=1
+GetCartAsync called with userId=user-s1-fault
+[testcontainers.org 00:00:13.81] Delete Docker container d392c64ceff2
+  Passed IntegrationTests.S1CartRedis.CartRedisIntegrationTests.TC_INT_03_FaultInjection_RedisStopReturnsControlledRpcException [13 s]
+[testcontainers.org 00:00:13.97] Docker container b247b4c3fd0c created
+[testcontainers.org 00:00:13.97] Start Docker container b247b4c3fd0c
+[testcontainers.org 00:00:14.11] Wait for Docker container b247b4c3fd0c to complete readiness checks
+[testcontainers.org 00:00:14.11] Execute "redis-cli ping" at Docker container b247b4c3fd0c
+[testcontainers.org 00:00:15.14] Execute "redis-cli ping" at Docker container b247b4c3fd0c
+[testcontainers.org 00:00:15.17] Docker container b247b4c3fd0c ready
+GetCartAsync called with userId=smoke-user
+[testcontainers.org 00:00:15.18] Delete Docker container b247b4c3fd0c
+  Passed IntegrationTests.S1CartRedis.CartRedisIntegrationTests.TC_INT_01_SmokeConnectivityOnEphemeralPort [1 s]
+[testcontainers.org 00:00:15.48] Docker container 4c83869fc5e3 created
+[testcontainers.org 00:00:15.48] Start Docker container 4c83869fc5e3
+[testcontainers.org 00:00:15.63] Wait for Docker container 4c83869fc5e3 to complete readiness checks
+[testcontainers.org 00:00:15.63] Execute "redis-cli ping" at Docker container 4c83869fc5e3
+[testcontainers.org 00:00:16.66] Execute "redis-cli ping" at Docker container 4c83869fc5e3
+[testcontainers.org 00:00:16.69] Docker container 4c83869fc5e3 ready
+AddItemAsync called with userId=user-s1-persistence, productId=OLJCESPC7Z, quantity=2
+AddItemAsync called with userId=user-s1-persistence, productId=OLJCESPC7Z, quantity=3
+GetCartAsync called with userId=user-s1-persistence
+[testcontainers.org 00:00:16.70] Delete Docker container 4c83869fc5e3
+[xUnit.net 00:00:17.14]   Finished:    s1_cart_redis
+  Passed IntegrationTests.S1CartRedis.CartRedisIntegrationTests.TC_INT_02_PersistenceAndProtobufDeserializationVerifiedByRedisOracle [1 s]
+
+Test Run Successful.
+Total tests: 3
+     Passed: 3
+ Total time: 17.4608 Seconds
+     1>Done Building Project "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (VSTest target(s)).
+
+Build succeeded.
+
+       "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (Restore target) (1) ->
+       (Restore target) -> 
+         /home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj : warning NU1903: Package 'SSH.NET' 2024.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-mggc-4xg6-vcxf
+         /home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj : warning NU1903: Package 'SSH.NET' 2024.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-q939-rpr3-3284
+
+
+       "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (VSTest target) (1:7) ->
+       "/home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj" (default target) (1:8) ->
+       (ResolvePackageAssets target) -> 
+         /home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj : warning NU1903: Package 'SSH.NET' 2024.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-mggc-4xg6-vcxf
+         /home/julian/Projects/sq-team-a/online-boutique/tests/integration/s1_cart_redis/s1_cart_redis.csproj : warning NU1903: Package 'SSH.NET' 2024.2.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-q939-rpr3-3284
+
+    4 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:18.74
+
+[2/4] S2: checkoutservice (Go) <-> shippingservice (Go)
+=== RUN   TestTC_INT_04_QuoteAndShipOrderOverEphemeralTCP
+--- PASS: TestTC_INT_04_QuoteAndShipOrderOverEphemeralTCP (0.05s)
+=== RUN   TestTC_INT_05_NetworkTimeoutAndForcedSocketDisconnect
+--- PASS: TestTC_INT_05_NetworkTimeoutAndForcedSocketDisconnect (0.10s)
+=== RUN   TestEXP_MUT_03_TimeoutMismatchExperiment
+--- PASS: TestEXP_MUT_03_TimeoutMismatchExperiment (0.12s)
+PASS
+ok  	github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s2_checkout_shipping	(cached)
+
+[3/4] S3: Consumer-Driven Contract (frontend <-> recommendationservice)
+=== RUN   TestTC_INT_06_FrontendConsumerHonorsRecommendationContract
+--- PASS: TestTC_INT_06_FrontendConsumerHonorsRecommendationContract (0.00s)
+=== RUN   TestTC_INT_07_FrontendConsumerToleratesEmptyRecommendations
+--- PASS: TestTC_INT_07_FrontendConsumerToleratesEmptyRecommendations (0.00s)
+=== RUN   TestEXP_MUT_01_InterfaceDriftExperiment
+--- PASS: TestEXP_MUT_01_InterfaceDriftExperiment (0.00s)
+=== RUN   TestEXP_MUT_02_DataBoundaryExperiment
+--- PASS: TestEXP_MUT_02_DataBoundaryExperiment (0.00s)
+PASS
+ok  	github.com/GoogleCloudPlatform/microservices-demo/tests/integration/s3_contract/consumer	(cached)
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/julian/Projects/sq-team-a/online-boutique/.venv-it/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/julian/Projects/sq-team-a/online-boutique
+collecting ... collected 2 items
+
+tests/integration/s3_contract/provider/test_recommendation_provider_contract.py::test_tc_int_08_provider_honors_filtering_and_cardinality_contract PASSED [ 50%]
+tests/integration/s3_contract/provider/test_recommendation_provider_contract.py::test_tc_int_09_provider_returns_empty_when_all_products_filtered PASSED [100%]
+
+=============================== warnings summary ===============================
+.venv-it/lib/python3.14/site-packages/pythonjsonlogger/jsonlogger.py:11
+  /home/julian/Projects/sq-team-a/online-boutique/.venv-it/lib/python3.14/site-packages/pythonjsonlogger/jsonlogger.py:11: DeprecationWarning: pythonjsonlogger.jsonlogger has been moved to pythonjsonlogger.json
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 2 passed, 1 warning in 0.11s =========================
+
+[4/4] S4: Business Flow (frontend -> cartservice -> Redis)
+=== RUN   TestTC_INT_10_FrontendToCartServiceToRedisPersistenceFlow
+2026/12/04 21:01:55 github.com/testcontainers/testcontainers-go - Connected to docker: 
+  Server Version: 29.9.3
+  API Version: 1.48
+  Operating System: Ubuntu 26.04.1 LTS
+  Total Memory: 38759 MB
+  Testcontainers for Go Version: v0.37.0
+  Resolved Docker Host: unix:///var/run/docker.sock
+  Resolved Docker Socket Path: /var/run/docker.sock
+  Test SessionID: 480a6768f4d4f1811c754d019b9db4824354324ad9fed457ca8bb14acd83715a
+  Test ProcessID: ad2f18a8-f0ed-44d7-b98e-ab3cd1225088
+2026/12/04 21:01:55 🐳 Creating container for image redis:alpine
+2026/12/04 21:01:56 🐳 Creating container for image testcontainers/ryuk:0.11.0
+2026/12/04 21:01:56 ✅ Container created: d14d368ede0b
+2026/12/04 21:01:56 🐳 Starting container: d14d368ede0b
+2026/12/04 21:01:56 ✅ Container started: d14d368ede0b
+2026/12/04 21:01:56 ⏳ Waiting for container id d14d368ede0b image: testcontainers/ryuk:0.11.0. Waiting for: &{Port:8080/tcp timeout:<nil> PollInterval:100ms skipInternalCheck:false}
+2026/12/04 21:01:56 🔔 Container is ready: d14d368ede0b
+2026/12/04 21:01:56 ✅ Container created: 6ef724e38b79
+2026/12/04 21:01:56 🐳 Starting container: 6ef724e38b79
+2026/12/04 21:01:56 ✅ Container started: 6ef724e38b79
+2026/12/04 21:01:56 ⏳ Waiting for container id 6ef724e38b79 image: redis:alpine. Waiting for: &{timeout:<nil> deadline:0x35c5dee46950 Strategies:[0x35c5ded49770 0x35c5ded361e0]}
+2026/12/04 21:01:56 🔔 Container is ready: 6ef724e38b79
+2026/12/04 21:01:57 🐳 Stopping container: 6ef724e38b79
+2026/12/04 21:01:57 ✅ Container stopped: 6ef724e38b79
+2026/12/04 21:01:57 🐳 Terminating container: 6ef724e38b79
+2026/12/04 21:01:57 🚫 Container terminated: 6ef724e38b79
+--- PASS: TestTC_INT_10_FrontendToCartServiceToRedisPersistenceFlow (1.93s)
+=== RUN   TestTC_INT_11_FaultInjection_RedisStopReturnsControlledHTTP500
+2026/12/04 21:01:57 🐳 Creating container for image redis:alpine
+2026/12/04 21:01:57 ✅ Container created: b02b0bd3cffe
+2026/12/04 21:01:57 🐳 Starting container: b02b0bd3cffe
+2026/12/04 21:01:58 ✅ Container started: b02b0bd3cffe
+2026/12/04 21:01:58 ⏳ Waiting for container id b02b0bd3cffe image: redis:alpine. Waiting for: &{timeout:<nil> deadline:0x35c5df00b3e0 Strategies:[0x35c5df152450 0x35c5ded37020]}
+2026/12/04 21:01:58 🔔 Container is ready: b02b0bd3cffe
+2026/12/04 21:01:59 🐳 Stopping container: b02b0bd3cffe
+2026/12/04 21:01:59 ✅ Container stopped: b02b0bd3cffe
+2026/12/04 21:02:05 🐳 Stopping container: b02b0bd3cffe
+2026/12/04 21:02:05 ✅ Container stopped: b02b0bd3cffe
+2026/12/04 21:02:05 🐳 Terminating container: b02b0bd3cffe
+2026/12/04 21:02:05 🚫 Container terminated: b02b0bd3cffe
+--- PASS: TestTC_INT_11_FaultInjection_RedisStopReturnsControlledHTTP500 (7.53s)
+PASS

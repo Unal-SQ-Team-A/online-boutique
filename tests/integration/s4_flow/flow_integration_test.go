@@ -139,7 +139,12 @@ func bootEphemeralStack(t *testing.T) *ephemeralStack {
 	})
 
 	// 3. Real cartservice (.NET) on ephemeral Kestrel port connected to Testcontainer Redis
-	cartCmd := exec.Command("dotnet", "run", "--no-build", "-c", "Release", "--project", cartProjPath)
+	// Run the built dll directly: `dotnet run` spawns a child process that survives Process.Kill()
+	// and keeps the test's stdout/stderr open ("Test I/O incomplete").
+	cartDir := filepath.Dir(cartProjPath)
+	cartDll := filepath.Join(cartDir, "bin", "Release", "net10.0", "cartservice.dll")
+	cartCmd := exec.Command("dotnet", cartDll)
+	cartCmd.Dir = cartDir
 	cartCmd.Env = append(os.Environ(),
 		"ASPNETCORE_URLS=http://127.0.0.1:0",
 		"REDIS_ADDR="+redisEndpoint,
