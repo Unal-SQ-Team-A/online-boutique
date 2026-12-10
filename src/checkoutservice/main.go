@@ -227,6 +227,9 @@ func (cs *checkoutService) Watch(req *healthpb.HealthCheckRequest, ws healthpb.H
 	return status.Errorf(codes.Unimplemented, "health check via Watch not implemented")
 }
 
+// S2 (TC-INT-04/05): tests/integration/s2_checkout_shipping ejercita PlaceOrder
+// con checkoutservice y shippingservice reales. TC-INT-04 comprueba cotización
+// y tracking; TC-INT-05, deadline y falla de GetQuote con el proveedor detenido.
 func (cs *checkoutService) PlaceOrder(ctx context.Context, req *pb.PlaceOrderRequest) (*pb.PlaceOrderResponse, error) {
 	log.Infof("[PlaceOrder] user_id=%q user_currency=%q", req.UserId, req.UserCurrency)
 

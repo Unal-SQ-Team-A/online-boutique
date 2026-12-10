@@ -174,7 +174,9 @@ func (fe *frontendServer) productHandler(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	// ignores the error retrieving recommendations since it is not critical
+	// S3 (TC-INT-06/07) verifica la respuesta del frontend con recomendaciones y vacía.
+	// Un error de transporte del proveedor se registra sin bloquear la página,
+	// pero ese error no está cubierto por esos dos casos de integración.
 	recommendations, err := fe.getRecommendations(r.Context(), sessionID(r), []string{id})
 	if err != nil {
 		log.WithField("error", err).Warn("failed to get product recommendations")
@@ -208,6 +210,8 @@ func (fe *frontendServer) productHandler(w http.ResponseWriter, r *http.Request)
 	}
 }
 
+// S4 (TC-INT-10/11) recorre HTTP -> cartservice -> Redis: aquí se valida la entrada,
+// se resuelve el producto y se informa el resultado de insertar el ítem en el carrito.
 func (fe *frontendServer) addToCartHandler(w http.ResponseWriter, r *http.Request) {
 	log := r.Context().Value(ctxKeyLog{}).(logrus.FieldLogger)
 	quantity, _ := strconv.ParseUint(r.FormValue("quantity"), 10, 32)
@@ -217,6 +221,8 @@ func (fe *frontendServer) addToCartHandler(w http.ResponseWriter, r *http.Reques
 		ProductID: productID,
 	}
 	if err := payload.Validate(); err != nil {
+		// S4: el payload inválido se rechaza antes de llamar al catálogo o al carrito.
+		// TC-INT-10/11 no cubren estos límites HTTP; no hay caso de integración para ellos.
 		renderHTTPError(log, r, w, validator.ValidationErrorResponse(err), http.StatusUnprocessableEntity)
 		return
 	}
@@ -229,9 +235,12 @@ func (fe *frontendServer) addToCartHandler(w http.ResponseWriter, r *http.Reques
 	}
 
 	if err := fe.insertCart(r.Context(), sessionID(r), p.GetId(), int32(payload.Quantity)); err != nil {
+		// S4 (TC-INT-11) comprueba que la falla de cartservice/Redis se exponga como HTTP 500.
 		renderHTTPError(log, r, w, errors.Wrap(err, "failed to add to cart"), http.StatusInternalServerError)
 		return
 	}
+	// S4 (TC-INT-10) comprueba el 302 y luego lee Redis con un oráculo independiente
+	// para confirmar que la sesión y la cantidad quedaron persistidas.
 	w.Header().Set("location", baseUrl + "/cart")
 	w.WriteHeader(http.StatusFound)
 }

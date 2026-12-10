@@ -67,20 +67,27 @@ def initStackdriverProfiling():
   return
 
 class RecommendationService(demo_pb2_grpc.RecommendationServiceServicer):
+    # S3, lado proveedor (TC-INT-08/09): ejercita este servicio real por gRPC.
+    # S3, lado consumidor (TC-INT-06/07): prueba el frontend con un proveedor
+    # simulado, no esta implementación. Para repetir TC-INT-08/09 desde la raíz:
+    # py -m pytest -v .\tests\integration\s3_contract\provider\test_recommendation_provider_contract.py
     def ListRecommendations(self, request, context):
         max_responses = 5
-        # fetch list of products from product catalog stub
+        # S3 / TC-INT-08 verifica que se excluyan los productos de entrada y no se
+        # repitan IDs; TC-INT-09 verifica el resultado vacío cuando todos se excluyen.
         cat_response = product_catalog_stub.ListProducts(demo_pb2.Empty())
         product_ids = [x.id for x in cat_response.products]
+        # S3: la diferencia de conjuntos elimina IDs solicitados y duplicados del
+        # catálogo; el proveedor limita la respuesta a cinco.
         filtered_products = list(set(product_ids)-set(request.product_ids))
         num_products = len(filtered_products)
         num_return = min(max_responses, num_products)
-        # sample list of indicies to return
+        # S3 / TC-INT-09: si no quedan productos, num_return es cero y la respuesta
+        # gRPC contiene una lista vacía.
         indices = random.sample(range(num_products), num_return)
-        # fetch product ids from indices
         prod_list = [filtered_products[i] for i in indices]
         logger.info("[Recv ListRecommendations] product_ids={}".format(prod_list))
-        # build and return response
+        # S3 / TC-INT-08 valida la cardinalidad y el contenido de esta respuesta.
         response = demo_pb2.ListRecommendationsResponse()
         response.product_ids.extend(prod_list)
         return response
