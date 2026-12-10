@@ -32,7 +32,6 @@ Equipo A (`Unal-SQ-Team-A`)
   - Repositorio base: `https://github.com/googlecloudplatform/microservices-demo`
   - Fork Equipo A: `https://github.com/Unal-SQ-Team-A/online-boutique.git`
   - Rama bajo prueba: `test/project-delivery-3`
-  - Commit verificado (`git rev-parse --short HEAD`): `6ed8dc8c` (sin tag asignado en `HEAD`)
 - **Frontera del sistema bajo prueba (caja negra):**
   - **Punto de entrada único:** `http://localhost:8080` (interfaz web HTML y endpoints HTTP de formulario).
   - **Puntos de observación:** Códigos de estado HTTP, encabezados de redirección, respuestas HTML y efectos visibles en el DOM del navegador.
@@ -85,20 +84,20 @@ La verificación de amplitud se realiza sobre el punto de entrada HTTP (`test_ca
 
 | ID | Func. | Req. | Técnica | Entradas exactas | Resultado esperado |
 | :--- | :--- | :--- | :--- | :------------------ | :------------------ |
-| `TC-SYS-01` | `F1` | `FR-01` | Partición (válida) | `GET /` en sesión limpia | HTTP `200`; tarjetas `.hot-product-card` con nombre, precio y enlace `/product/<id>`. |
+| `TC-SYS-01` | `F1` | `FR-01` | Partición (válida) | `GET /` en sesión limpia | HTTP `200`; exactamente `9` tarjetas `.hot-product-card` con nombre, precio y enlace `/product/<id>`. |
 | `TC-SYS-02` | `F1` | `FR-01` | Partición (válida) | `GET /product/<id>` (`valid_product_id` descubierto en `/`) | HTTP `200`; título, precio, descripción y formulario `POST /cart`. |
 | `TC-SYS-03` | `F1` | `FR-02` | Partición (inválida) | `GET /product/` + `ID_INEXISTENTE_999` | Error controlado `404` / `4xx` sin respuesta `5xx` ni caída. |
 | `TC-SYS-04` | `F2` | `FR-03` | Partición (válida) | `POST /setCurrency` con `currency_code` $\in$ `{EUR, JPY, GBP, CAD, USD}` | Respuesta `200`/`302`/`303`; en `GET /` persiste la selección y los precios inician con `€`, `¥`, `£` o `$`. |
 | `TC-SYS-05` | `F2` | `FR-03` | Partición (inválida) | `POST /setCurrency` con `currency_code="XYZ"` | Rechazo `4xx` sin `500`; `GET /` posterior retorna `200` manteniendo `USD`. |
 | `TC-SYS-16` | `F2` | `FR-03` | Partición (válida `TRY` e inválidas `""`, `AUD`) | (1) `POST /setCurrency` con `TRY` y revisar `/` y `/cart`; (2) `POST /setCurrency` con `""` y `"AUD"` | (1) Precios en `/` y total en `/cart` con símbolo de lira turca (`TRY`); (2) rechazo `4xx` para `""` y `"AUD"`. |
-| `TC-SYS-06` | `F3` | `FR-04` | BVA (límite inferior válido) | `POST /cart` con `product_id` válido y `quantity="1"` | Respuesta `200`/`302`/`303`; en `GET /cart` el contador marca `1` y aparece `Quantity: 1`. |
+| `TC-SYS-06` | `F3` | `FR-04` | BVA (límite inferior válido) + persistencia | `POST /cart` con `product_id` válido y `quantity="1"`, luego `GET /` y `GET /cart` | Respuesta `200`/`302`/`303`; el badge `1` persiste en `GET /` y en `GET /cart` aparece `Quantity: 1`. |
 | `TC-SYS-07` | `F3` | `FR-04` | BVA (límite superior UI válido) | `POST /cart` con `product_id` válido y `quantity="10"` | Respuesta `200`/`302`/`303`; en `GET /cart` el contador marca `10` y aparece `Quantity: 10`. |
-| `TC-SYS-08` | `F3` | `FR-05` | BVA (límites inferiores inválidos) | `POST /cart` con `quantity="0"` y `quantity="-1"` | Rechazo `4xx`; `GET /cart` permanece vacío (`Your shopping cart is empty!`). |
+| `TC-SYS-08` | `F3` | `FR-05` | BVA / EP (entradas inválidas) | `POST /cart` con `quantity="0"`, `"-1"` y `"abc"` | Rechazo `4xx`; `GET /cart` permanece vacío (`Your shopping cart is empty!`). |
 | `TC-SYS-14` | `F3` | `FR-04`, `FR-05` | BVA (límite superior inválido) | `POST /cart` con `product_id` válido y `quantity="11"` | Rechazo `4xx` por encima del máximo `10`; `GET /cart` permanece vacío. |
 | `TC-SYS-17` | `F3` | `FR-04` | Transición de estados (acumulación) | Agregar mismo producto: `2` + `3`, y `10` + `10` | Una sola fila `.cart-summary-item-row` con `Quantity: 5` y `Quantity: 20` respectivamente. |
 | `TC-SYS-18` | `F3` | `FR-04` | Partición (aislamiento de sesión) | Dos sesiones `session_a` y `session_b`; solo `session_a` agrega 1 ítem | `session_a` ve el producto en `/cart`; `session_b` ve carrito vacío. |
 | `TC-SYS-09` | `F3` | `FR-05` | Transición (`Con Ítems -> Vacío`) | Agregar `quantity="2"`, luego `POST /cart/empty` | `GET /cart` muestra `Your shopping cart is empty!` y desaparece el badge. |
-| `TC-SYS-19` | `F3` | `FR-05` | Transición (`Vacío -> Vacío`) | `POST /cart/empty` sobre carrito ya vacío | Respuesta `200`/`302`/`303` sin error; `/cart` sigue vacío. |
+| `TC-SYS-19` | `F3` | `FR-05` | Transición (`Vacío -> Vacío`) | `POST /cart/empty` sobre carrito ya vacío | Respuesta `200`/`302`/`303` sin error; `/cart` sigue vacío y no renderiza `form[action$='/cart/checkout']`. |
 | `TC-SYS-20` | `F3` | `FR-04`, `FR-06` | Regla aritmética (envío y total) | Agregar `quantity="2"` y consultar `/cart` en `USD` | `subtotal = unit_price × 2`, `shipping = 8.99` y `total = subtotal + shipping` (`±0.01`). |
 | `TC-SYS-10` | `F4` | `FR-06` | Transición (`Con Ítems -> Orden Confirmada`) | `quantity="1"`; `POST /cart/checkout` con `qa.tester@example.com`, `1600 Amphitheatre Parkway`, `94043`, `Mountain View`, `CA`, `United States`, Visa `4432801561520454`, mes `12`, año `año_actual + 1`, CVV `672` | HTTP `200` con `Your order is complete!`, `Confirmation #`, `Tracking #`, `Total Paid`; `/cart` posterior vacío. |
 | `TC-SYS-11` | `F4` | `FR-07` | Transición inválida (`Vacío -> Orden`) | `POST /cart/checkout` en sesión vacía con el payload válido de `TC-SYS-10` | Rechazo (`status >= 400`) y ausencia de `Your order is complete!`. |
@@ -106,7 +105,7 @@ La verificación de amplitud se realiza sobre el punto de entrada HTTP (`test_ca
 | `TC-SYS-21` | `F4` | `FR-06` | Tabla de decisión (marca válida) | Carrito con `quantity="1"` + MasterCard `5500000000000004` vigente | HTTP `200` con `Your order is complete!`. |
 | `TC-SYS-22` | `F4` | `FR-07` | Tabla de decisión (marcas rechazadas) | Carrito con `quantity="1"` + AmEx `378282246310005` y Discover `6011111111111117` | Error (`status >= 400`) sin confirmación; `/cart` conserva el ítem. |
 | `TC-SYS-23` | `F4` | `FR-06`, `FR-07` | Tabla de decisión + BVA (vigencia mensual) | Checkout con mes/año actual vs. mes anterior | Mes actual: HTTP `200` (`Your order is complete!`); mes anterior: error `>= 400`. |
-| `TC-SYS-24` | `F4` | `FR-06`, `FR-07` | BVA / Partición por campo de formulario | Inválidos: `zip_code="123"`, `CVV="12"`, `mes="13"`. Válidos: `mes="12"`, `CVV="000"` | Inválidos rechazados (`>= 400`) conservando carrito; válidos aceptados (`200`). |
+| `TC-SYS-24` | `F4` | `FR-06`, `FR-07` | BVA / Partición por campo de formulario | Inválidos: `zip_code="123"`, `CVV="12"`, `mes="13"`, `street_address=""`, `exp_year=""`. Válidos: `mes="12"`, `CVV="000"` | Inválidos rechazados (`>= 400`) conservando carrito; válidos aceptados (`200`). |
 | `TC-SYS-13` | `F5` | `FR-08` | Partición (válida) | `GET /product/<id>` (`valid_product_id`) | HTTP `200`; `section.recommendations` visible con al menos un enlace `/product/...`. |
 | `TC-SYS-15` | `F5` | `FR-08` | Partición (curso de excepción) | `GET /product/` + `ID_INEXISTENTE_999` | Respuesta HTML sin `section.recommendations` renderizada. |
 | `U1` | `F1–F5` | `FR-01, FR-03, FR-04, FR-06, FR-08` | Escenario E2E (curso principal multi-moneda) | UI: `EUR` -> abrir producto -> `You May Also Like` -> `quantity=2` -> checkout válido (`u1.buyer@example.com`, Visa, `año_actual + 1`) | Confirmación `Your order is complete!` + `Confirmation #` y contador en `0`. |
@@ -193,7 +192,7 @@ SKIPPED [1] test_cart_checkout.py:38: INCONCLUSIVE: the system is not available 
 
 ### Evidencia B — Sistema desplegado (`docker compose up -d --build`, suite completa actual)
 
-Los 11 contenedores se compilaron y levantaron en **3m 04s**. Al ejecutar la suite completa actual (**40 ítems recolectados**, cubriendo `TC-SYS-01` a `TC-SYS-24` y `U1`–`U3`) contra `http://localhost:8080`, se obtuvieron **34 passed y 6 failed en 29.65s** (con `U1`, `U2` y `U3` en estado `PASSED`):
+Los 11 contenedores se compilaron y levantaron en **3m 04s**. Al ejecutar la suite completa actual (**43 ítems recolectados**, cubriendo `TC-SYS-01` a `TC-SYS-24` y `U1`–`U3`) contra `http://localhost:8080`, se obtuvieron **37 passed y 6 failed en 18.29s** (con `U1`, `U2` y `U3` en estado `PASSED`):
 
 ```text
 ============================= test session starts =============================
@@ -202,45 +201,48 @@ cachedir: .pytest_cache
 rootdir: C:\Users\GAMEZONE\Documents\JRCR\Diplomado\Calidad Software\Proyecto Piloto\online-boutique\system-tests
 configfile: pytest.ini
 plugins: anyio-4.14.2, platformdirs-4.14.0, cov-7.1.0
-collecting ... collected 40 items
+collecting ... collected 43 items
 
 test_cart_checkout.py::test_tc_sys_06_add_quantity_1_lower_boundary PASSED [  2%]
-test_cart_checkout.py::test_tc_sys_07_add_quantity_10_upper_ui_boundary PASSED [  5%]
-test_cart_checkout.py::test_tc_sys_08_invalid_quantities_are_rejected[qty_0] PASSED [  7%]
-test_cart_checkout.py::test_tc_sys_08_invalid_quantities_are_rejected[qty_-1] PASSED [ 10%]
-test_cart_checkout.py::test_tc_sys_14_add_quantity_11_above_upper_boundary PASSED [ 12%]
-test_cart_checkout.py::test_tc_sys_09_empty_cart_transitions_to_empty_state PASSED [ 15%]
-test_cart_checkout.py::test_tc_sys_10_valid_checkout_confirms_order_and_empties_cart PASSED [ 17%]
+test_cart_checkout.py::test_tc_sys_07_add_quantity_10_upper_ui_boundary PASSED [  4%]
+test_cart_checkout.py::test_tc_sys_08_invalid_quantities_are_rejected[qty_0] PASSED [  6%]
+test_cart_checkout.py::test_tc_sys_08_invalid_quantities_are_rejected[qty_-1] PASSED [  9%]
+test_cart_checkout.py::test_tc_sys_08_invalid_quantities_are_rejected[qty_abc] PASSED [ 11%]
+test_cart_checkout.py::test_tc_sys_14_add_quantity_11_above_upper_boundary PASSED [ 13%]
+test_cart_checkout.py::test_tc_sys_09_empty_cart_transitions_to_empty_state PASSED [ 16%]
+test_cart_checkout.py::test_tc_sys_10_valid_checkout_confirms_order_and_empties_cart PASSED [ 18%]
 test_cart_checkout.py::test_tc_sys_11_checkout_with_empty_cart_is_rejected FAILED [ 20%]
-test_cart_checkout.py::test_tc_sys_12_checkout_with_invalid_payment_or_fields_preserves_cart[expired_card] PASSED [ 22%]
+test_cart_checkout.py::test_tc_sys_12_checkout_with_invalid_payment_or_fields_preserves_cart[expired_card] PASSED [ 23%]
 test_cart_checkout.py::test_tc_sys_12_checkout_with_invalid_payment_or_fields_preserves_cart[empty_email] PASSED [ 25%]
 test_cart_checkout.py::test_tc_sys_17_adding_same_product_accumulates_quantity[2+3] PASSED [ 27%]
 test_cart_checkout.py::test_tc_sys_17_adding_same_product_accumulates_quantity[10+10] PASSED [ 30%]
 test_cart_checkout.py::test_tc_sys_18_two_sessions_have_isolated_carts PASSED [ 32%]
-test_cart_checkout.py::test_tc_sys_19_empty_already_empty_cart_remains_empty PASSED [ 35%]
+test_cart_checkout.py::test_tc_sys_19_empty_already_empty_cart_remains_empty PASSED [ 34%]
 test_cart_checkout.py::test_tc_sys_20_cart_shipping_and_total_arithmetic PASSED [ 37%]
-test_cart_checkout.py::test_tc_sys_21_valid_mastercard_confirms_order PASSED [ 40%]
-test_cart_checkout.py::test_tc_sys_22_unsupported_card_brands_rejected_preserving_cart[AmEx] PASSED [ 42%]
-test_cart_checkout.py::test_tc_sys_22_unsupported_card_brands_rejected_preserving_cart[Discover] PASSED [ 45%]
-test_cart_checkout.py::test_tc_sys_23_expiration_month_boundary_current_vs_previous PASSED [ 47%]
-test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejected[zip_123] FAILED [ 50%]
-test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejected[cvv_12] FAILED [ 52%]
-test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejected[month_13] PASSED [ 55%]
-test_cart_checkout.py::test_tc_sys_24_valid_checkout_field_bounds_accepted FAILED [ 57%]
-test_catalog_currency.py::test_tc_sys_01_home_catalog_returns_200_with_products PASSED [ 60%]
-test_catalog_currency.py::test_tc_sys_02_valid_product_page_returns_200_with_details PASSED [ 62%]
-test_catalog_currency.py::test_tc_sys_03_nonexistent_product_returns_controlled_4xx FAILED [ 65%]
-test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[EUR] PASSED [ 67%]
-test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[JPY] PASSED [ 70%]
-test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[GBP] PASSED [ 72%]
-test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[CAD] PASSED [ 75%]
-test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[USD] PASSED [ 77%]
-test_catalog_currency.py::test_tc_sys_05_invalid_currency_does_not_break_session PASSED [ 80%]
-test_catalog_currency.py::test_tc_sys_13_product_page_shows_recommendations PASSED [ 82%]
-test_catalog_currency.py::test_tc_sys_15_recommendations_absent_for_nonexistent_product PASSED [ 85%]
-test_catalog_currency.py::test_tc_sys_16_try_currency_converts_home_and_cart PASSED [ 87%]
+test_cart_checkout.py::test_tc_sys_21_valid_mastercard_confirms_order PASSED [ 39%]
+test_cart_checkout.py::test_tc_sys_22_unsupported_card_brands_rejected_preserving_cart[AmEx] PASSED [ 41%]
+test_cart_checkout.py::test_tc_sys_22_unsupported_card_brands_rejected_preserving_cart[Discover] PASSED [ 44%]
+test_cart_checkout.py::test_tc_sys_23_expiration_month_boundary_current_vs_previous PASSED [ 46%]
+test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejected[zip_123] FAILED [ 48%]
+test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejected[cvv_12] FAILED [ 51%]
+test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejected[month_13] PASSED [ 53%]
+test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejected[empty_street] PASSED [ 55%]
+test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejected[empty_exp_year] PASSED [ 58%]
+test_cart_checkout.py::test_tc_sys_24_valid_checkout_field_bounds_accepted FAILED [ 60%]
+test_catalog_currency.py::test_tc_sys_01_home_catalog_returns_200_with_products PASSED [ 62%]
+test_catalog_currency.py::test_tc_sys_02_valid_product_page_returns_200_with_details PASSED [ 65%]
+test_catalog_currency.py::test_tc_sys_03_nonexistent_product_returns_controlled_4xx FAILED [ 67%]
+test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[EUR] PASSED [ 69%]
+test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[JPY] PASSED [ 72%]
+test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[GBP] PASSED [ 74%]
+test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[CAD] PASSED [ 76%]
+test_catalog_currency.py::test_tc_sys_04_supported_currency_persists_and_converts[USD] PASSED [ 79%]
+test_catalog_currency.py::test_tc_sys_05_invalid_currency_does_not_break_session PASSED [ 81%]
+test_catalog_currency.py::test_tc_sys_13_product_page_shows_recommendations PASSED [ 83%]
+test_catalog_currency.py::test_tc_sys_15_recommendations_absent_for_nonexistent_product PASSED [ 86%]
+test_catalog_currency.py::test_tc_sys_16_try_currency_converts_home_and_cart PASSED [ 88%]
 test_catalog_currency.py::test_tc_sys_16_unlisted_or_empty_currency_rejected[empty] PASSED [ 90%]
-test_catalog_currency.py::test_tc_sys_16_unlisted_or_empty_currency_rejected[unsupported_AUD] FAILED [ 92%]
+test_catalog_currency.py::test_tc_sys_16_unlisted_or_empty_currency_rejected[unsupported_AUD] FAILED [ 93%]
 test_ui_scenarios.py::test_u1_multi_currency_checkout_main_course PASSED [ 95%]
 test_ui_scenarios.py::test_u2_invalid_checkout_and_empty_cart_exception_course PASSED [ 97%]
 test_ui_scenarios.py::test_u3_unsupported_card_brand_shows_error_in_ui PASSED [100%]
@@ -250,9 +252,9 @@ FR-01   5 tests  5 passed
 FR-02   1 tests  1 failed
 FR-03  10 tests  9 passed, 1 failed
 FR-04  10 tests  10 passed
-FR-05   6 tests  6 passed
+FR-05   7 tests  7 passed
 FR-06   6 tests  5 passed, 1 failed
-FR-07  11 tests  8 passed, 3 failed
+FR-07  13 tests  10 passed, 3 failed
 FR-08   3 tests  3 passed
 =========================== short test summary info ===========================
 FAILED test_cart_checkout.py::test_tc_sys_11_checkout_with_empty_cart_is_rejected
@@ -261,7 +263,7 @@ FAILED test_cart_checkout.py::test_tc_sys_24_invalid_checkout_field_bounds_rejec
 FAILED test_cart_checkout.py::test_tc_sys_24_valid_checkout_field_bounds_accepted
 FAILED test_catalog_currency.py::test_tc_sys_03_nonexistent_product_returns_controlled_4xx
 FAILED test_catalog_currency.py::test_tc_sys_16_unlisted_or_empty_currency_rejected[unsupported_AUD]
-======================== 6 failed, 34 passed in 29.65s ========================
+======================== 6 failed, 37 passed in 18.29s ========================
 ```
 
 ## 5.5. Diferencias entre el Entorno de Pruebas y Producción
@@ -281,16 +283,16 @@ FAILED test_catalog_currency.py::test_tc_sys_16_unlisted_or_empty_currency_rejec
 | `FR-02` | `TC-SYS-03` | 1 | 0 | 1 | 0 | Fallo detectado (defecto) |
 | `FR-03` | `TC-SYS-04` (×5), `TC-SYS-05`, `TC-SYS-16` (×3), `U1` | 10 | 9 | 1 | 0 | Fallo detectado (`AUD`) |
 | `FR-04` | `TC-SYS-06`, `TC-SYS-07`, `TC-SYS-14`, `TC-SYS-17` (×2), `TC-SYS-18`, `TC-SYS-20`, `U1`, `U2`, `U3` | 10 | 10 | 0 | 0 | Verificado (100 % pass) |
-| `FR-05` | `TC-SYS-08` (×2), `TC-SYS-14`, `TC-SYS-09`, `TC-SYS-19`, `U2` | 6 | 6 | 0 | 0 | Verificado (100 % pass) |
+| `FR-05` | `TC-SYS-08` (×3), `TC-SYS-14`, `TC-SYS-09`, `TC-SYS-19`, `U2` | 7 | 7 | 0 | 0 | Verificado (100 % pass) |
 | `FR-06` | `TC-SYS-10`, `TC-SYS-20`, `TC-SYS-21`, `TC-SYS-23`, `TC-SYS-24` (válido), `U1` | 6 | 5 | 1 | 0 | Fallo detectado (`CVV=000`) |
-| `FR-07` | `TC-SYS-11`, `TC-SYS-12` (×2), `TC-SYS-22` (×2), `TC-SYS-23`, `TC-SYS-24` (×3), `U2`, `U3` | 11 | 8 | 3 | 0 | Fallos detectados (vacío, `zip`, `cvv`) |
+| `FR-07` | `TC-SYS-11`, `TC-SYS-12` (×2), `TC-SYS-22` (×2), `TC-SYS-23`, `TC-SYS-24` (×5), `U2`, `U3` | 13 | 10 | 3 | 0 | Fallos detectados (vacío, `zip`, `cvv`) |
 | `FR-08` | `TC-SYS-13`, `TC-SYS-15`, `U1` | 3 | 3 | 0 | 0 | Verificado (100 % pass) |
 
 ## 6.2. Análisis de Extensión vs. Profundidad y Aspectos Sin Verificar
 
 Alcanzar **8/8 requisitos cubiertos (`100 %`)** mide únicamente la **extensión** de la cobertura (cada requisito cuenta con al menos una prueba), pero **no la profundidad** ni la exhaustividad por requisito:
 
-- **Desbalance de profundidad entre requisitos:** `FR-07` acumula 11 evaluaciones (carrito vacío, tarjetas expiradas, marcas AmEx/Discover, campos inválidos y dos escenarios UI), `FR-03` cuenta con 10 evaluaciones (todas las 6 divisas soportadas más 3 códigos inválidos y UI) y `FR-04` cuenta con 10 evaluaciones (límites, acumulación, aislamiento, aritmética y 3 escenarios UI). En contraste, `FR-02` tiene 1 sola evaluación (`ID_INEXISTENTE_999`) y `FR-08` tiene 3 evaluaciones.
+- **Desbalance de profundidad entre requisitos:** `FR-07` acumula 13 evaluaciones (carrito vacío, tarjetas expiradas, marcas AmEx/Discover, 5 casos de campos inválidos y dos escenarios UI), `FR-03` cuenta con 10 evaluaciones (todas las 6 divisas soportadas más 3 códigos inválidos y UI), `FR-04` cuenta con 10 evaluaciones (límites, persistencia entre navegaciones, acumulación, aislamiento, aritmética y 3 escenarios UI) y `FR-05` cuenta con 7 evaluaciones (`0`, `-1`, `"abc"`, `11`, vaciado e idempotencia sin formulario de pago). En contraste, `FR-02` tiene 1 sola evaluación (`ID_INEXISTENTE_999`) y `FR-08` tiene 3 evaluaciones.
 - **Aspectos que permanecen sin verificar:**
   1. **Confirmación externa de correo (`emailservice`):** Al operar como caja negra sin un servidor SMTP externo observable como punto de observación, se verifica el mensaje visible en UI (`We've sent you a confirmation email.`), pero no la entrega efectiva del correo.
   2. **Combinaciones en `POST /cart` y múltiples SKU en UI:** No se probó `product_id` vacío/inexistente directamente en `POST /cart` ni escenarios UI en `/cart` que combinen múltiples SKU distintos simultáneamente.

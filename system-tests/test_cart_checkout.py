@@ -37,9 +37,15 @@ def _add_item(http_session, product_id: str, quantity):
 
 @pytest.mark.fr("FR-04")
 def test_tc_sys_06_add_quantity_1_lower_boundary(http_session, valid_product_id):
-    """[TC-SYS-06] BVA lower valid boundary: quantity=1 updates cart counter and /cart."""
+    """[TC-SYS-06] BVA lower valid boundary: quantity=1 updates cart counter and persists across navigations."""
     response = _add_item(http_session, valid_product_id, 1)
     assert response.status_code in (200, 302, 303)
+
+    home = http_session.get(url_for("/"), timeout=10)
+    assert home.status_code == 200
+    home_soup = BeautifulSoup(home.text, "html.parser")
+    home_badge = home_soup.select_one("a.cart-link span.cart-size-circle")
+    assert home_badge is not None and home_badge.get_text(strip=True) == "1"
 
     cart = http_session.get(url_for("/cart"), timeout=10)
     assert cart.status_code == 200
@@ -66,9 +72,9 @@ def test_tc_sys_07_add_quantity_10_upper_ui_boundary(http_session, valid_product
 
 
 @pytest.mark.fr("FR-05")
-@pytest.mark.parametrize("invalid_qty", [0, -1], ids=["qty_0", "qty_-1"])
+@pytest.mark.parametrize("invalid_qty", [0, -1, "abc"], ids=["qty_0", "qty_-1", "qty_abc"])
 def test_tc_sys_08_invalid_quantities_are_rejected(http_session, valid_product_id, invalid_qty):
-    """[TC-SYS-08] BVA invalid boundaries: quantity=0 and -1 are rejected and leave cart empty."""
+    """[TC-SYS-08] BVA/EP invalid quantities: 0, -1, and 'abc' are rejected and leave cart empty."""
     response = _add_item(http_session, valid_product_id, invalid_qty)
     assert 400 <= response.status_code < 500, (
         f"Expected 4xx for quantity={invalid_qty}, got {response.status_code}"
@@ -77,6 +83,8 @@ def test_tc_sys_08_invalid_quantities_are_rejected(http_session, valid_product_i
     cart = http_session.get(url_for("/cart"), timeout=10)
     assert cart.status_code == 200
     assert "Your shopping cart is empty!" in cart.text
+    soup = BeautifulSoup(cart.text, "html.parser")
+    assert soup.select_one("form[action$='/cart/checkout']") is None
 
 
 @pytest.mark.fr("FR-04", "FR-05")
@@ -90,6 +98,8 @@ def test_tc_sys_14_add_quantity_11_above_upper_boundary(http_session, valid_prod
     cart = http_session.get(url_for("/cart"), timeout=10)
     assert cart.status_code == 200
     assert "Your shopping cart is empty!" in cart.text
+    soup = BeautifulSoup(cart.text, "html.parser")
+    assert soup.select_one("form[action$='/cart/checkout']") is None
 
 
 @pytest.mark.fr("FR-05")
@@ -104,6 +114,8 @@ def test_tc_sys_09_empty_cart_transitions_to_empty_state(http_session, valid_pro
     cart = http_session.get(url_for("/cart"), timeout=10)
     assert cart.status_code == 200
     assert "Your shopping cart is empty!" in cart.text
+    soup = BeautifulSoup(cart.text, "html.parser")
+    assert soup.select_one("form[action$='/cart/checkout']") is None
     soup = BeautifulSoup(cart.text, "html.parser")
     assert soup.select_one("a.cart-link span.cart-size-circle") is None
 
@@ -225,6 +237,8 @@ def test_tc_sys_19_empty_already_empty_cart_remains_empty(http_session):
     cart = http_session.get(url_for("/cart"), timeout=10)
     assert cart.status_code == 200
     assert "Your shopping cart is empty!" in cart.text
+    soup = BeautifulSoup(cart.text, "html.parser")
+    assert soup.select_one("form[action$='/cart/checkout']") is None
 
 
 @pytest.mark.fr("FR-04", "FR-06")
@@ -314,8 +328,10 @@ def test_tc_sys_23_expiration_month_boundary_current_vs_previous(http_session, v
         ("invalid_zip_123", {"zip_code": "123"}),
         ("invalid_cvv_12", {"credit_card_cvv": "12"}),
         ("invalid_month_13", {"credit_card_expiration_month": "13"}),
+        ("empty_street", {"street_address": ""}),
+        ("empty_exp_year", {"credit_card_expiration_year": ""}),
     ],
-    ids=["zip_123", "cvv_12", "month_13"],
+    ids=["zip_123", "cvv_12", "month_13", "empty_street", "empty_exp_year"],
 )
 def test_tc_sys_24_invalid_checkout_field_bounds_rejected(
     http_session, valid_product_id, field_case, overrides

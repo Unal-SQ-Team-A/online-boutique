@@ -14,7 +14,7 @@ def test_tc_sys_01_home_catalog_returns_200_with_products(http_session):
 
     soup = BeautifulSoup(response.text, "html.parser")
     cards = soup.select(".hot-product-card")
-    assert len(cards) > 0, "Expected at least one product card on the catalog page"
+    assert len(cards) == 9, f"Expected exactly 9 catalog products on /, got {len(cards)}"
     for card in cards:
         assert card.select_one(".hot-product-card-name").get_text(strip=True)
         assert card.select_one(".hot-product-card-price").get_text(strip=True)
