@@ -1,0 +1,12 @@
+flowchart LR
+    ST["<b>system-tests (pytest)</b><br/>requests (HTTP) + Selenium Chrome (UI)"]
+    ENTRY["<b>Punto de entrada único</b><br/>http://localhost:8080"]
+    SUT["<b>Online Boutique</b><br/>Sistema Desplegado (Caja Negra)"]
+
+    ST -->|"Estímulos HTTP/UI<br/>GET / POST formularios"| ENTRY
+    ENTRY --> SUT
+    SUT -->|"Observaciones en la frontera<br/>Códigos HTTP, HTML, Redirecciones, DOM"| ST
+
+    style ST fill:#e8f1fa,stroke:#2b6cb0,stroke-width:2px,color:#1a202c
+    style ENTRY fill:#fefcbf,stroke:#b7791f,stroke-width:2px,color:#1a202c
+    style SUT fill:#edf2f7,stroke:#2d3748,stroke-width:2px,color:#1a202c
