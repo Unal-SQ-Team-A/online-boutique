@@ -1,0 +1,109 @@
+# Online Boutique desplegado como sistema completo (caja negra) para la Entrega 3.
+# Un solo comando:  docker compose -f system-test/docker-compose.yml up -d --build
+# Punto de entrada y de observación: http://localhost:8080 (frontend).
+# Se construye desde el código del fork (versión bajo prueba), no desde imágenes publicadas.
+# Se omiten loadgenerator (ruido de datos) y shoppingassistantservice (requiere GCP/AlloyDB, fuera de alcance).
+name: sq-system-test
+
+services:
+  redis-cart:
+    image: redis:alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  cartservice:
+    build: ../src/cartservice/src
+    environment:
+      REDIS_ADDR: redis-cart:6379
+    depends_on:
+      redis-cart:
+        condition: service_healthy
+
+  productcatalogservice:
+    build: ../src/productcatalogservice
+    environment:
+      PORT: "3550"
+      DISABLE_PROFILER: "1"
+
+  currencyservice:
+    build: ../src/currencyservice
+    environment:
+      PORT: "7000"
+      DISABLE_PROFILER: "1"
+
+  shippingservice:
+    build: ../src/shippingservice
+    environment:
+      PORT: "50051"
+      DISABLE_PROFILER: "1"
+
+  paymentservice:
+    build: ../src/paymentservice
+    environment:
+      PORT: "50051"
+      DISABLE_PROFILER: "1"
+
+  emailservice:
+    build: ../src/emailservice
+    environment:
+      PORT: "8080"
+      DISABLE_PROFILER: "1"
+
+  recommendationservice:
+    build: ../src/recommendationservice
+    environment:
+      PORT: "8080"
+      PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550
+      DISABLE_PROFILER: "1"
+    depends_on:
+      - productcatalogservice
+
+  adservice:
+    build: ../src/adservice
+    environment:
+      PORT: "9555"
+
+  checkoutservice:
+    build: ../src/checkoutservice
+    environment:
+      PORT: "5050"
+      PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550
+      SHIPPING_SERVICE_ADDR: shippingservice:50051
+      PAYMENT_SERVICE_ADDR: paymentservice:50051
+      EMAIL_SERVICE_ADDR: emailservice:8080
+      CURRENCY_SERVICE_ADDR: currencyservice:7000
+      CART_SERVICE_ADDR: cartservice:7070
+    depends_on:
+      - productcatalogservice
+      - shippingservice
+      - paymentservice
+      - emailservice
+      - currencyservice
+      - cartservice
+
+  frontend:
+    build: ../src/frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"   # único punto de entrada del sistema
+    environment:
+      PORT: "8080"
+      PRODUCT_CATALOG_SERVICE_ADDR: productcatalogservice:3550
+      CURRENCY_SERVICE_ADDR: currencyservice:7000
+      CART_SERVICE_ADDR: cartservice:7070
+      RECOMMENDATION_SERVICE_ADDR: recommendationservice:8080
+      SHIPPING_SERVICE_ADDR: shippingservice:50051
+      CHECKOUT_SERVICE_ADDR: checkoutservice:5050
+      AD_SERVICE_ADDR: adservice:9555
+      SHOPPING_ASSISTANT_SERVICE_ADDR: shoppingassistantservice:80   # no desplegado (asistente deshabilitado)
+      ENABLE_PROFILER: "0"
+    depends_on:
+      - productcatalogservice
+      - currencyservice
+      - cartservice
+      - recommendationservice
+      - shippingservice
+      - checkoutservice
+      - adservice
