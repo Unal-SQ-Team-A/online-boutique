@@ -23,7 +23,7 @@ lang: es
 
 **Descripción.** Tienda en línea de referencia compuesta por once microservicios y un almacén Redis (Go, C#, Node.js, Python y Java), comunicados por gRPC. Para esta entrega el sistema se trata como una **caja negra desplegada**: el estímulo entra por el frontend (HTTP, `http://localhost:8080`) y los resultados se observan en su frontera (páginas, códigos HTTP y mensajes al sistema externo de correo).
 
-**Repositorio y versión bajo prueba.** Repositorio original: <https://github.com/googlecloudplatform/microservices-demo>. Fork del Equipo A: <https://github.com/Unal-SQ-Team-A/online-boutique>, rama `test/project-delivery-3` (parte de `test/project-delivery-2`, commit `27fac83`). El código de los servicios no se modifica respecto del original; el manifiesto de release del fork referencia la versión v0.10.7.
+**Repositorio y versión bajo prueba.** Repositorio original: <https://github.com/googlecloudplatform/microservices-demo>. Fork del Equipo A: <https://github.com/Unal-SQ-Team-A/online-boutique>, rama `test/project-delivery-3-v1` (parte de `test/project-delivery-2`, commit base `27fac83`). El código de los servicios no se modifica respecto del original; el manifiesto de release del fork referencia la versión v0.10.7.
 
 **Alcance del despliegue.** Se despliegan los diez servicios necesarios para el flujo de compra y Redis. Se omiten `loadgenerator` (introduciría datos no controlados) y `shoppingassistantservice` (requiere GCP/AlloyDB; el asistente está deshabilitado por defecto). Esta diferencia con producción es un riesgo registrado en la sección 5.3.
 
@@ -200,7 +200,7 @@ Equivale a: `docker compose -f system-test/docker-compose.yml up -d --build`, `p
 
 ## 5.3. Entorno y control de los datos de prueba
 
-- **Criterio de entrada.** Antes de cualquier prueba se espera, por condición observable y con tope de 120 s, a que el frontend responda 200. Si no responde, todas las pruebas se reportan **INCONCLUSAS** (no como fallos del sistema). La corrida en seco sin el sistema desplegado produjo 46 pruebas inconclusas y la matriz de trazabilidad completa.
+- **Criterio de entrada.** Antes de cualquier prueba se espera, por condición observable y con tope de 120 s, a que el frontend responda 200. Si no responde, todas las pruebas se reportan **INCONCLUSAS** (no como fallos del sistema). La corrida en seco sin el sistema desplegado produjo todas las pruebas inconclusas (47 en la suite actual, tras esperar los 120 s) y la matriz de trazabilidad completa.
 - **Aislamiento.** Cada prueba usa una sesión nueva (cookie `shop_session-id` propia) y por tanto un carrito propio en Redis; ninguna prueba depende de los datos de otra y pueden ejecutarse en cualquier orden.
 - **Datos fijos.** Catálogo (9 productos) y tasas de cambio vienen empaquetados en las imágenes; los oráculos de precio los calculan de forma independiente (`conftest.py`), no los leen del sistema. El redondeo no está especificado: se tolera ±0.01 por operación.
 - **Datos variables.** Las vigencias de tarjeta se calculan respecto de la fecha UTC actual (zona del contenedor de pago); los correos de pedido son únicos por prueba (UUID), de modo que el registro del servicio de correo se consulta por dirección.
@@ -214,17 +214,18 @@ Equivale a: `docker compose -f system-test/docker-compose.yml up -d --build`, `p
 Comando: `FRONTEND_PORT=18080 BASE_URL=http://localhost:18080 ./system-test/run_system_tests.sh --deploy --install-deps`. Entorno: Docker 29.10.1 (Compose v5.1.3), Python 3.14.4, Google Chrome 158.0.8127.107, Linux 7.0. Resultado final de pytest:
 
 ```
-======================== 7 failed, 40 passed in 33.65s =========================
+======================== 7 failed, 40 passed in 29.09s =========================
 ```
 
-Evidencia cruda en `system-test/reports/`: `run.log` (despliegue y pruebas), `junit.xml`, `traceability.csv`, `system-logs.txt`.
+Evidencia cruda en `system-test/reports/`: `run.log` (despliegue y pruebas), `junit.xml`, `traceability.csv`, `system-logs.txt`. Todos corresponden a esta última ejecución (47 pruebas recolectadas, sin cambios de código entre ella y el commit que la contiene); las corridas 1 a 3 descritas abajo son previas y su log no se conserva, solo su descripción.
 
 **Corridas realizadas (todas con el mismo código de `src/`).**
 
 1. *Corrida inválida (descartada): 1 PASS, 46 FAIL.* El puerto 8080 del equipo anfitrión estaba ocupado por otra aplicación ajena (nginx, «RentaCol»). Compose no pudo publicar el frontend (`bind: address already in use`) y las pruebas golpearon esa aplicación (405 en todos los POST). El criterio de entrada la dio por disponible porque respondía 200. Es un problema del **entorno y del criterio de entrada**, no del sistema.
 2. *Correcciones de entorno:* el puerto publicado es ahora configurable (`FRONTEND_PORT`, por defecto 8080) y la sonda de entrada exige además que la página contenga «Online Boutique», de modo que una aplicación ajena produce INCONCLUSO y no fallos.
 3. *Corrida 2: 39 PASS, 8 FAIL.* Un fallo adicional (TC-SYS-45/U2) era un defecto de la prueba: `HomePage.price_of` subía dos niveles en el DOM (`../..`), llegaba a la fila de productos y devolvía el precio del primero (Sunglasses) en vez del del producto pedido. Se corrigió con `ancestor::div[contains(@class,'hot-product-card')]`. TC-SYS-44 pasaba antes solo porque consulta el primer producto.
-4. *Corrida 3 (final): 40 PASS, 7 FAIL*, los siete por defectos del sistema (sección 7).
+4. *Corrida 3: 40 PASS, 7 FAIL* (33.65 s), los siete por defectos del sistema (sección 7).
+5. *Corrida 4 (final, la que documenta `reports/`): 40 PASS, 7 FAIL* (29.09 s), idéntica a la corrida 3 en veredictos y en las pruebas que fallan.
 
 **Cambios de las pruebas en esta entrega.** `conftest.py`: espera hasta `READY_TIMEOUT` (120 s) sondeando `GET /` y marca INCONCLUSO solo si nunca responde (la espera ya existía con tope de 180 s; se redujo a 120 s y se endureció la sonda). `test_currency.py` (EUR, TC-SYS-20): el precio no puede ser igual al de USD. Nueva prueba Selenium TC-SYS-47 (mes 12 = «December»). `run_system_tests.sh`: acepta `--deploy` y `--install-deps` (ya eran el comportamiento por omisión) y registra todo en `reports/run.log`.
 
