@@ -217,7 +217,7 @@ Comando: `FRONTEND_PORT=18080 BASE_URL=http://localhost:18080 ./system-test/run_
 ======================== 7 failed, 40 passed in 29.09s =========================
 ```
 
-Evidencia cruda en `system-test/reports/`: `run.log` (despliegue y pruebas), `junit.xml`, `traceability.csv`, `system-logs.txt`. Todos corresponden a esta última ejecución (47 pruebas recolectadas, sin cambios de código entre ella y el commit que la contiene); las corridas 1 a 3 descritas abajo son previas y su log no se conserva, solo su descripción.
+Evidencia cruda en `system-test/reports/`: `run.log` (despliegue y pruebas), `junit.xml`, `traceability.csv`, `system-logs.txt`. `run.log`, `junit.xml` y `system-logs.txt` son de esa última ejecución (47 pruebas recolectadas, sin cambios de código entre ella y el commit que la contiene; `system-logs.txt` se verificó contra el `run.log`: mismo intervalo de tiempo y mismos números de confirmación). `traceability.csv` fue sobrescrito después por una corrida en seco sin sistema (todo INCONCLUSIVE) y se **reconstruyó desde `junit.xml`** y los marcadores `fr` del código; coincide con la sección `traceability` del `run.log` en los 23 requisitos (72 PASS, 7 FAIL); las corridas 1 a 3 descritas abajo son previas y su log no se conserva, solo su descripción.
 
 **Corridas realizadas (todas con el mismo código de `src/`).**
 
