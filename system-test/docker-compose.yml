@@ -7,6 +7,7 @@ name: sq-system-test
 
 services:
   redis-cart:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     image: redis:alpine
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -15,6 +16,7 @@ services:
       retries: 20
 
   cartservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/cartservice/src
     environment:
       REDIS_ADDR: redis-cart:6379
@@ -23,36 +25,42 @@ services:
         condition: service_healthy
 
   productcatalogservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/productcatalogservice
     environment:
       PORT: "3550"
       DISABLE_PROFILER: "1"
 
   currencyservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/currencyservice
     environment:
       PORT: "7000"
       DISABLE_PROFILER: "1"
 
   shippingservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/shippingservice
     environment:
       PORT: "50051"
       DISABLE_PROFILER: "1"
 
   paymentservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/paymentservice
     environment:
       PORT: "50051"
       DISABLE_PROFILER: "1"
 
   emailservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/emailservice
     environment:
       PORT: "8080"
       DISABLE_PROFILER: "1"
 
   recommendationservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/recommendationservice
     environment:
       PORT: "8080"
@@ -62,11 +70,13 @@ services:
       - productcatalogservice
 
   adservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/adservice
     environment:
       PORT: "9555"
 
   checkoutservice:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/checkoutservice
     environment:
       PORT: "5050"
@@ -85,6 +95,7 @@ services:
       - cartservice
 
   frontend:
+    restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/frontend
     ports:
       - "${FRONTEND_PORT:-8080}:8080"   # único punto de entrada del sistema
