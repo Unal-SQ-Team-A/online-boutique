@@ -26,6 +26,7 @@ import (
 	"os"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gorilla/mux"
@@ -51,7 +52,8 @@ var (
 			"renderMoney":        renderMoney,
 			"renderCurrencyLogo": renderCurrencyLogo,
 		}).ParseGlob("templates/*.html"))
-	plat platformDetails
+	plat     platformDetails
+	platOnce sync.Once
 )
 
 var validEnvs = []string{"local", "gcp", "azure", "aws", "onprem", "alibaba"}
@@ -90,22 +92,27 @@ func (fe *frontendServer) homeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Set ENV_PLATFORM (default to local if not set; use env var if set; otherwise detect GCP, which overrides env)_
-	var env = os.Getenv("ENV_PLATFORM")
-	// Only override from env variable if set + valid env
-	if env == "" || stringinSlice(validEnvs, env) == false {
-		fmt.Println("env platform is either empty or invalid")
-		env = "local"
-	}
-	// Autodetect GCP
-	addrs, err := net.LookupHost("metadata.google.internal.")
-	if err == nil && len(addrs) >= 0 {
-		log.Debugf("Detected Google metadata server: %v, setting ENV_PLATFORM to GCP.", addrs)
-		env = "gcp"
-	}
+	// Tactic (QS-1/QS-2): the platform is detected once, not on every request. The DNS lookup
+	// of the metadata server stalled requests under concurrency, and writing the shared
+	// variable plat on every request was not synchronized.
+	platOnce.Do(func() {
+		var env = os.Getenv("ENV_PLATFORM")
+		// Only override from env variable if set + valid env
+		if env == "" || stringinSlice(validEnvs, env) == false {
+			fmt.Println("env platform is either empty or invalid")
+			env = "local"
+		}
+		// Autodetect GCP
+		addrs, err := net.LookupHost("metadata.google.internal.")
+		if err == nil && len(addrs) >= 0 {
+			log.Debugf("Detected Google metadata server: %v, setting ENV_PLATFORM to GCP.", addrs)
+			env = "gcp"
+		}
 
-	log.Debugf("ENV_PLATFORM is: %s", env)
-	plat = platformDetails{}
-	plat.setPlatformDetails(strings.ToLower(env))
+		log.Debugf("ENV_PLATFORM is: %s", env)
+		plat = platformDetails{}
+		plat.setPlatformDetails(strings.ToLower(env))
+	})
 
 	if err := templates.ExecuteTemplate(w, "home", injectCommonTemplateData(r, map[string]interface{}{
 		"show_currency": true,
