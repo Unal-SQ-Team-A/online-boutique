@@ -14,6 +14,11 @@ prepare_reports
 STATUS=0
 note() { echo; echo "=== $* ==="; }
 run() { "$@" || STATUS=1; }                           # un fallo de veredicto no detiene las demás corridas
+run_tee() {                                           # run_tee <archivo> <comando...>: guarda la salida y conserva el estado del comando
+  local out="$1"; shift
+  "$@" 2>&1 | tee "$out"
+  [ "${PIPESTATUS[0]}" -eq 0 ] || STATUS=1
+}
 
 k6_run() {                                            # $1 usuarios  $2 duración  $3 nombre del reporte
   docker run --rm --network "$NETWORK" \
@@ -48,7 +53,7 @@ qs3() {
   for mode in redis redis-kill redis-recreate cart; do
     for r in $(seq 1 "$REPS"); do
       reset_state || continue
-      run python3 quality/reliability/fault.py "$mode" | tee "$REPORTS/qs3_${mode}_run$r.txt"
+      run_tee "$REPORTS/qs3_${mode}_run$r.txt" python3 quality/reliability/fault.py "$mode"
     done
   done
   reset_state
@@ -57,7 +62,7 @@ qs3() {
 qs4() {
   note "QS-4 seguridad: explotación de debilidades"
   reset_state
-  for r in $(seq 1 3); do run bash quality/security/exploits.sh | tee "$REPORTS/qs4_exploits_run$r.txt"; done
+  for r in $(seq 1 3); do run_tee "$REPORTS/qs4_exploits_run$r.txt" bash quality/security/exploits.sh; done
   note "QS-4 candidatos: SAST (Semgrep, sobre src/)"
   docker run --rm -v "$PWD:/repo" semgrep/semgrep semgrep scan --config p/default --metrics=off \
     --json -o /repo/$REPORTS/semgrep.json /repo/src
@@ -75,14 +80,13 @@ qs4() {
 
 qs5() {
   note "QS-5 modificabilidad (medición del cambio ya hecho)"
-  run bash quality/change/measure_change.sh "${BASE_BRANCH:?defina BASE_BRANCH (rama o commit anterior al cambio)}" \
-    | tee "$REPORTS/qs5_measure.txt"
+  run_tee "$REPORTS/qs5_measure.txt" bash quality/change/measure_change.sh "${BASE_BRANCH:?defina BASE_BRANCH (rama o commit anterior al cambio)}"
   echo "Después ejecute la suite de la Entrega 3:  ./system-test/run_system_tests.sh"
 }
 
 qs6() {
   note "QS-6 desplegabilidad"
-  for r in $(seq 1 "$REPS"); do reset_state && run python3 quality/change/redeploy.py | tee "$REPORTS/qs6_run$r.txt"; done
+  for r in $(seq 1 "$REPS"); do reset_state && run_tee "$REPORTS/qs6_run$r.txt" python3 quality/change/redeploy.py; done
 }
 
 [ "$DEPLOY" -eq 1 ] && { deploy || exit 1; }
