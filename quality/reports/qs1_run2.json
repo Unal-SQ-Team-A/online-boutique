@@ -1,0 +1,153 @@
+{
+    "metrics": {
+        "http_req_connecting": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.003269487219209915,
+            "min": 0,
+            "med": 0,
+            "max": 0.397318
+        },
+        "vus": {
+            "max": 20,
+            "value": 5,
+            "min": 5
+        },
+        "http_req_duration{scenario:load}": {
+            "p(95)": 256.467962,
+            "avg": 117.8122142940699,
+            "min": 0.805107,
+            "med": 7.978569,
+            "max": 5273.166216,
+            "p(90)": 136.326206,
+            "thresholds": {
+                "p(95)<300": false
+            }
+        },
+        "http_req_failed": {
+            "fails": 1291,
+            "passes": 0,
+            "value": 0
+        },
+        "iteration_duration": {
+            "avg": 1134.762019069891,
+            "min": 1004.900584,
+            "med": 1064.9940625,
+            "max": 6273.445844,
+            "p(90)": 1156.8626375,
+            "p(95)": 1292.419183
+        },
+        "http_req_tls_handshaking": {
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0
+        },
+        "http_req_sending": {
+            "min": 0.00372,
+            "med": 0.012851,
+            "max": 0.924097,
+            "p(90)": 0.023614,
+            "p(95)": 0.0297645,
+            "avg": 0.016883986057319927
+        },
+        "http_req_receiving": {
+            "avg": 0.1859942432223084,
+            "min": 0.019405,
+            "med": 0.164395,
+            "max": 1.965013,
+            "p(90)": 0.279687,
+            "p(95)": 0.331793
+        },
+        "iterations": {
+            "count": 1116,
+            "rate": 15.69428713329879
+        },
+        "vus_max": {
+            "value": 25,
+            "min": 25,
+            "max": 25
+        },
+        "http_reqs{scenario:load}": {
+            "count": 1231,
+            "rate": 17.311529983056282,
+            "thresholds": {
+                "count>0": false
+            }
+        },
+        "http_req_blocked": {
+            "p(95)": 0.0093775,
+            "avg": 0.011444534469403545,
+            "min": 0.001245,
+            "med": 0.004648,
+            "max": 0.805691,
+            "p(90)": 0.006858
+        },
+        "data_received": {
+            "count": 11930911,
+            "rate": 167784.17831167832
+        },
+        "http_req_duration": {
+            "avg": 115.71340951587919,
+            "min": 0.805107,
+            "med": 7.951549,
+            "max": 5273.166216,
+            "p(90)": 137.738854,
+            "p(95)": 270.06537449999996
+        },
+        "http_req_failed{scenario:load}": {
+            "passes": 0,
+            "fails": 1231,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_waiting": {
+            "avg": 115.51053128659933,
+            "min": 0.763591,
+            "med": 7.742264,
+            "max": 5271.183994,
+            "p(90)": 137.534978,
+            "p(95)": 269.897468
+        },
+        "http_reqs": {
+            "count": 1291,
+            "rate": 18.155308861190626
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 270.06537449999996,
+            "avg": 115.71340951587919,
+            "min": 0.805107,
+            "med": 7.951549,
+            "max": 5273.166216,
+            "p(90)": 137.738854
+        },
+        "checks": {
+            "passes": 1116,
+            "fails": 0,
+            "value": 1
+        },
+        "data_sent": {
+            "count": 152016,
+            "rate": 2137.798165641173
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "200": {
+                    "id": "4230b0c1b1cb609da348fcf04ffd96f4",
+                    "passes": 1116,
+                    "fails": 0,
+                    "name": "200",
+                    "path": "::200"
+                }
+            }
+    }
+}
