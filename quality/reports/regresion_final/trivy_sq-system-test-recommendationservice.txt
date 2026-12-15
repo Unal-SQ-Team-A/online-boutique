@@ -1,0 +1,212 @@
+2026-12-15T04:57:38Z	INFO	[vulndb] Need to update DB
+2026-12-15T04:57:38Z	INFO	[vulndb] Downloading vulnerability DB...
+2026-12-15T04:57:38Z	INFO	[vulndb] Downloading artifact...	repo="mirror.gcr.io/aquasec/trivy-db:2"
+175.23 KiB / 147.85 MiB [>___________________________________________________________] 0.12% ? p/s ?977.93 KiB / 147.85 MiB [>___________________________________________________________] 0.65% ? p/s ?1.85 MiB / 147.85 MiB [>_____________________________________________________________] 1.25% ? p/s ?4.88 MiB / 147.85 MiB [->_______________________________________________] 3.30% 7.87 MiB p/s ETA 18s7.00 MiB / 147.85 MiB [-->______________________________________________] 4.73% 7.87 MiB p/s ETA 17s9.10 MiB / 147.85 MiB [--->_____________________________________________] 6.15% 7.87 MiB p/s ETA 17s11.21 MiB / 147.85 MiB [--->____________________________________________] 7.58% 8.04 MiB p/s ETA 16s12.30 MiB / 147.85 MiB [--->____________________________________________] 8.32% 8.04 MiB p/s ETA 16s15.13 MiB / 147.85 MiB [---->__________________________________________] 10.23% 8.04 MiB p/s ETA 16s17.29 MiB / 147.85 MiB [----->_________________________________________] 11.70% 8.18 MiB p/s ETA 15s19.38 MiB / 147.85 MiB [------>________________________________________] 13.11% 8.18 MiB p/s ETA 15s21.49 MiB / 147.85 MiB [------>________________________________________] 14.54% 8.18 MiB p/s ETA 15s23.61 MiB / 147.85 MiB [------->_______________________________________] 15.97% 8.33 MiB p/s ETA 14s25.24 MiB / 147.85 MiB [-------->______________________________________] 17.07% 8.33 MiB p/s ETA 14s27.51 MiB / 147.85 MiB [-------->______________________________________] 18.61% 8.33 MiB p/s ETA 14s29.46 MiB / 147.85 MiB [--------->_____________________________________] 19.92% 8.42 MiB p/s ETA 14s31.85 MiB / 147.85 MiB [---------->____________________________________] 21.55% 8.42 MiB p/s ETA 13s33.89 MiB / 147.85 MiB [---------->____________________________________] 22.92% 8.42 MiB p/s ETA 13s35.95 MiB / 147.85 MiB [----------->___________________________________] 24.31% 8.58 MiB p/s ETA 13s37.86 MiB / 147.85 MiB [------------>__________________________________] 25.61% 8.58 MiB p/s ETA 12s39.60 MiB / 147.85 MiB [------------>__________________________________] 26.78% 8.58 MiB p/s ETA 12s41.28 MiB / 147.85 MiB [------------->_________________________________] 27.92% 8.60 MiB p/s ETA 12s42.91 MiB / 147.85 MiB [------------->_________________________________] 29.02% 8.60 MiB p/s ETA 12s44.55 MiB / 147.85 MiB [-------------->________________________________] 30.13% 8.60 MiB p/s ETA 12s46.27 MiB / 147.85 MiB [-------------->________________________________] 31.30% 8.58 MiB p/s ETA 11s47.97 MiB / 147.85 MiB [--------------->_______________________________] 32.44% 8.58 MiB p/s ETA 11s49.02 MiB / 147.85 MiB [--------------->_______________________________] 33.15% 8.58 MiB p/s ETA 11s51.18 MiB / 147.85 MiB [---------------->______________________________] 34.62% 8.55 MiB p/s ETA 11s53.42 MiB / 147.85 MiB [---------------->______________________________] 36.13% 8.55 MiB p/s ETA 11s54.55 MiB / 147.85 MiB [----------------->_____________________________] 36.90% 8.55 MiB p/s ETA 10s57.75 MiB / 147.85 MiB [------------------>____________________________] 39.06% 8.71 MiB p/s ETA 10s59.85 MiB / 147.85 MiB [------------------->___________________________] 40.48% 8.71 MiB p/s ETA 10s61.95 MiB / 147.85 MiB [-------------------->___________________________] 41.90% 8.71 MiB p/s ETA 9s63.72 MiB / 147.85 MiB [-------------------->___________________________] 43.10% 8.79 MiB p/s ETA 9s65.77 MiB / 147.85 MiB [--------------------->__________________________] 44.48% 8.79 MiB p/s ETA 9s67.77 MiB / 147.85 MiB [---------------------->_________________________] 45.84% 8.79 MiB p/s ETA 9s69.86 MiB / 147.85 MiB [---------------------->_________________________] 47.25% 8.88 MiB p/s ETA 8s71.97 MiB / 147.85 MiB [----------------------->________________________] 48.68% 8.88 MiB p/s ETA 8s74.04 MiB / 147.85 MiB [------------------------>_______________________] 50.08% 8.88 MiB p/s ETA 8s75.86 MiB / 147.85 MiB [------------------------>_______________________] 51.31% 8.95 MiB p/s ETA 8s77.93 MiB / 147.85 MiB [------------------------->______________________] 52.71% 8.95 MiB p/s ETA 7s79.81 MiB / 147.85 MiB [------------------------->______________________] 53.98% 8.95 MiB p/s ETA 7s81.77 MiB / 147.85 MiB [-------------------------->_____________________] 55.30% 9.01 MiB p/s ETA 7s83.81 MiB / 147.85 MiB [--------------------------->____________________] 56.69% 9.01 MiB p/s ETA 7s86.73 MiB / 147.85 MiB [---------------------------->___________________] 58.66% 9.01 MiB p/s ETA 6s87.59 MiB / 147.85 MiB [---------------------------->___________________] 59.25% 9.05 MiB p/s ETA 6s89.46 MiB / 147.85 MiB [----------------------------->__________________] 60.51% 9.05 MiB p/s ETA 6s91.56 MiB / 147.85 MiB [----------------------------->__________________] 61.93% 9.05 MiB p/s ETA 6s93.63 MiB / 147.85 MiB [------------------------------>_________________] 63.33% 9.12 MiB p/s ETA 5s95.72 MiB / 147.85 MiB [------------------------------->________________] 64.74% 9.12 MiB p/s ETA 5s97.80 MiB / 147.85 MiB [------------------------------->________________] 66.15% 9.12 MiB p/s ETA 5s99.92 MiB / 147.85 MiB [-------------------------------->_______________] 67.59% 9.21 MiB p/s ETA 5s101.73 MiB / 147.85 MiB [-------------------------------->______________] 68.81% 9.21 MiB p/s ETA 5s103.78 MiB / 147.85 MiB [-------------------------------->______________] 70.20% 9.21 MiB p/s ETA 4s105.87 MiB / 147.85 MiB [--------------------------------->_____________] 71.61% 9.25 MiB p/s ETA 4s107.95 MiB / 147.85 MiB [---------------------------------->____________] 73.02% 9.25 MiB p/s ETA 4s110.04 MiB / 147.85 MiB [---------------------------------->____________] 74.43% 9.25 MiB p/s ETA 4s112.10 MiB / 147.85 MiB [----------------------------------->___________] 75.82% 9.33 MiB p/s ETA 3s113.12 MiB / 147.85 MiB [----------------------------------->___________] 76.51% 9.33 MiB p/s ETA 3s115.77 MiB / 147.85 MiB [------------------------------------>__________] 78.31% 9.33 MiB p/s ETA 3s117.59 MiB / 147.85 MiB [------------------------------------->_________] 79.54% 9.32 MiB p/s ETA 3s119.50 MiB / 147.85 MiB [------------------------------------->_________] 80.83% 9.32 MiB p/s ETA 3s121.35 MiB / 147.85 MiB [-------------------------------------->________] 82.08% 9.32 MiB p/s ETA 2s123.21 MiB / 147.85 MiB [--------------------------------------->_______] 83.34% 9.32 MiB p/s ETA 2s125.09 MiB / 147.85 MiB [--------------------------------------->_______] 84.61% 9.32 MiB p/s ETA 2s126.73 MiB / 147.85 MiB [---------------------------------------->______] 85.71% 9.32 MiB p/s ETA 2s128.50 MiB / 147.85 MiB [---------------------------------------->______] 86.91% 9.29 MiB p/s ETA 2s130.31 MiB / 147.85 MiB [----------------------------------------->_____] 88.14% 9.29 MiB p/s ETA 1s132.16 MiB / 147.85 MiB [------------------------------------------>____] 89.39% 9.29 MiB p/s ETA 1s134.03 MiB / 147.85 MiB [------------------------------------------>____] 90.66% 9.28 MiB p/s ETA 1s136.07 MiB / 147.85 MiB [------------------------------------------->___] 92.04% 9.28 MiB p/s ETA 1s137.89 MiB / 147.85 MiB [------------------------------------------->___] 93.27% 9.28 MiB p/s ETA 1s139.63 MiB / 147.85 MiB [-------------------------------------------->__] 94.44% 9.29 MiB p/s ETA 0s141.41 MiB / 147.85 MiB [-------------------------------------------->__] 95.64% 9.29 MiB p/s ETA 0s143.24 MiB / 147.85 MiB [--------------------------------------------->_] 96.88% 9.29 MiB p/s ETA 0s145.01 MiB / 147.85 MiB [---------------------------------------------->] 98.08% 9.26 MiB p/s ETA 0s146.78 MiB / 147.85 MiB [---------------------------------------------->] 99.28% 9.26 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 9.26 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 8.97 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 8.97 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 8.97 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 8.39 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 8.39 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 8.39 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 7.85 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 7.85 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 7.85 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 7.35 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 7.35 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 7.35 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 6.87 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 6.87 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 6.87 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [--------------------------------------------->] 100.00% 6.43 MiB p/s ETA 0s147.85 MiB / 147.85 MiB [-------------------------------------------------] 100.00% 7.93 MiB p/s 19s2026-12-15T04:57:59Z	INFO	[vulndb] Artifact successfully downloaded	repo="mirror.gcr.io/aquasec/trivy-db:2"
+2026-12-15T04:57:59Z	INFO	[vuln] Vulnerability scanning is enabled
+2026-12-15T04:57:59Z	INFO	[secret] Secret scanning is enabled
+2026-12-15T04:57:59Z	INFO	[secret] If your scanning is slow, please try '--scanners vuln' to disable secret scanning
+2026-12-15T04:57:59Z	INFO	[secret] Please see also https://aquasecurity.github.io/trivy/v0.58/docs/scanner/secret#recommendation for faster secret detection
+2026-12-15T04:58:00Z	WARN	Third-party SBOM may lead to inaccurate vulnerability detection
+2026-12-15T04:58:00Z	WARN	Recommend using Trivy to generate SBOMs
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="cachetools" version="5.3.2"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="certifi" version="2024.7.4"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="charset-normalizer" version="3.3.2"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="google-api-core" version="2.28.1"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="google-auth" version="2.23.4"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="googleapis-common-protos" version="1.72.0"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="grpcio" version="1.76.0"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="grpcio-health-checking" version="1.76.0"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="proto-plus" version="1.27.0"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="pyasn1" version="0.5.0"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="pyasn1-modules" version="0.3.0"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="python-json-logger" version="4.0.0"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="requests" version="2.32.5"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="rsa" version="4.9.1"
+2026-12-15T04:58:00Z	INFO	[python] License acquired from METADATA classifiers may be subject to additional terms	name="wrapt" version="1.16.0"
+2026-12-15T04:58:00Z	INFO	Detected OS	family="alpine" version="3.24.1"
+2026-12-15T04:58:00Z	WARN	This OS version is not on the EOL list	family="alpine" version="3.24"
+2026-12-15T04:58:00Z	INFO	[alpine] Detecting vulnerabilities...	os_version="3.24" repository="3.24" pkg_num=32
+2026-12-15T04:58:00Z	INFO	Number of language-specific files	num=1
+2026-12-15T04:58:00Z	INFO	[python-pkg] Detecting vulnerabilities...
+2026-12-15T04:58:00Z	WARN	Using severities from other vendors for some vulnerabilities. Read https://aquasecurity.github.io/trivy/v0.58/docs/scanner/vulnerability#severity-selection for details.
+2026-12-15T04:58:00Z	INFO	Table result includes only package filenames. Use '--format json' option to get the full path to the package file.
+
+sq-system-test-recommendationservice (alpine 3.24.1)
+====================================================
+Total: 22 (HIGH: 22, CRITICAL: 0)
+
+┌───────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│    Library    │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├───────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ busybox       │ CVE-2026-140044 │ HIGH     │ fixed  │ 1.37.0-r31        │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044                  │
+├───────────────┤                 │          │        │                   │               │                                                              │
+│ busybox-binsh │                 │          │        │                   │               │                                                              │
+│               │                 │          │        │                   │               │                                                              │
+│               │                 │          │        │                   │               │                                                              │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libcrypto3    │ CVE-2026-107494 │          │        │ 3.5.7-r0          │ 3.5.10-r0     │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│               │                 │          │        │                   │               │ queueing                                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-124709 │          │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│               │                 │          │        │                   │               │ stream handling...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-14456  │          │        │                   │ 3.5.8-r0      │ openssl: OpenSSL: Denial of Service via unbounded memory     │
+│               │                 │          │        │                   │               │ growth in QUIC server...                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-14456                   │
+├───────────────┼─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│ libssl3       │ CVE-2026-107494 │          │        │                   │ 3.5.10-r0     │ openssl: OpenSSL: Denial of Service via unbounded QUIC frame │
+│               │                 │          │        │                   │               │ queueing                                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107494                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-124709 │          │        │                   │ 3.5.9-r2      │ openssl: openssl: Denial of Service via memory leak in QUIC  │
+│               │                 │          │        │                   │               │ stream handling...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124709                  │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-14456  │          │        │                   │ 3.5.8-r0      │ openssl: OpenSSL: Denial of Service via unbounded memory     │
+│               │                 │          │        │                   │               │ growth in QUIC server...                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-14456                   │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ libuuid       │ CVE-2026-53612  │          │        │ 2.42.1-r0         │ 2.42.3-r0     │ util-linux: util-linux: TOCTOU in the mount program when     │
+│               │                 │          │        │                   │               │ applying post-mount ownership/mode changes...                │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-53612                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-53613  │          │        │                   │               │ util-linux: TOCTOU in the mount program via ancestor         │
+│               │                 │          │        │                   │               │ directory swap on target...                                  │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-53613                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-53614  │          │        │                   │               │ util-linux: util-linux: SUID mount(8) allows nosuid/noexec   │
+│               │                 │          │        │                   │               │ bypass via LIBMOUNT_FORCE_MOUNT2                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-53614                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-76642  │          │        │                   │               │ util-linux: util-linux: failed external mount helper still   │
+│               │                 │          │        │                   │               │ runs privileged X-mount post-hooks                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-78408  │          │        │                   │ 2.42.3-r1     │ util-linux: util-linux: nsenter --join-cgroup leaks root     │
+│               │                 │          │        │                   │               │ cgroup migration authority                                   │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-78408                   │
+│               ├─────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-78409  │          │        │                   │ 2.42.3-r0     │ util-linux: util-linux: X-mount.subdir detached-tree         │
+│               │                 │          │        │                   │               │ resolution can escape via intermediate symlinks              │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-78409                   │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-78410  │          │        │                   │               │ util-linux: util-linux: restricted bind mounts do not pin    │
+│               │                 │          │        │                   │               │ the source, allowing X-mount.owner/group/mode...             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-78410                   │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ musl          │ CVE-2026-107891 │          │        │ 1.2.6-r2          │ 1.2.6-r3      │ musl: musl: Arbitrary code execution via integer overflow in │
+│               │                 │          │        │                   │               │ regcomp                                                      │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-107891                  │
+├───────────────┤                 │          │        │                   │               │                                                              │
+│ musl-utils    │                 │          │        │                   │               │                                                              │
+│               │                 │          │        │                   │               │                                                              │
+│               │                 │          │        │                   │               │                                                              │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ sqlite-libs   │ CVE-2026-119373 │          │        │ 3.53.2-r0         │ 3.54.1-r0     │ sqlite: sqlite: Denial of service via heap-based buffer      │
+│               │                 │          │        │                   │               │ overflow in FTS5                                             │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119373                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119374 │          │        │                   │               │ sqlite: sqlite: Arbitrary code execution via corrupted FTS5  │
+│               │                 │          │        │                   │               │ index                                                        │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119374                  │
+│               ├─────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-119379 │          │        │                   │               │ sqlite: sqlite: Arbitrary code execution via crafted session │
+│               │                 │          │        │                   │               │ changesets                                                   │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119379                  │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ ssl_client    │ CVE-2026-140044 │          │        │ 1.37.0-r31        │ 1.37.0-r32    │ busybox: BusyBox: Information disclosure via unconfigured    │
+│               │                 │          │        │                   │               │ HTTP daemon document root                                    │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-140044                  │
+├───────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ zlib          │ CVE-2026-85091  │          │        │ 1.3.2-r0          │ 1.3.2-r1      │ zlib: zlib: Heap buffer overflow in gz_vacate() allows       │
+│               │                 │          │        │                   │               │ arbitrary code execution                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-85091                   │
+└───────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
+
+Python (python-pkg)
+===================
+Total: 19 (HIGH: 17, CRITICAL: 2)
+
+┌────────────────────┬─────────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│      Library       │    Vulnerability    │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├────────────────────┼─────────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ certifi (METADATA) │ CVE-2026-144304     │ CRITICAL │ fixed  │ 2024.7.4          │ 2026.10.18    │ python-certifi: Certifi: Distrust eMudhra intermediate CA    │
+│                    │                     │          │        │                   │               │ certificates due to security concerns                        │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-144304                  │
+├────────────────────┤                     │          │        ├───────────────────┤               │                                                              │
+│ certifi            │                     │          │        │ 2026.6.17         │               │                                                              │
+│                    │                     │          │        │                   │               │                                                              │
+│                    │                     │          │        │                   │               │                                                              │
+├────────────────────┼─────────────────────┼──────────┤        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ msgpack            │ CVE-2026-114613     │ HIGH     │        │ 1.1.2             │ 1.2.3         │ msgpack: msgpack: Denial of Service via memory leak during   │
+│                    │                     │          │        │                   │               │ map deserialization                                          │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-114613                  │
+│                    ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                    │ GHSA-6v7p-g79w-8964 │          │        │                   │ 1.2.1         │ MessagePack for Python: Out-of-bounds read / crash on        │
+│                    │                     │          │        │                   │               │ Unpacker reuse after a...                                    │
+│                    │                     │          │        │                   │               │ https://github.com/advisories/GHSA-6v7p-g79w-8964            │
+├────────────────────┼─────────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ pyasn1 (METADATA)  │ CVE-2026-119194     │          │        │ 0.5.0             │ 0.6.5         │ pyasn1: pyasn1: Denial of Service via hash collisions in     │
+│                    │                     │          │        │                   │               │ schemaless decoding                                          │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119194                  │
+│                    ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-119195     │          │        │                   │               │ pyasn1: pyasn1: Denial of Service via quadratic processing   │
+│                    │                     │          │        │                   │               │ of fragmented ASN.1 data...                                  │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119195                  │
+│                    ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-119196     │          │        │                   │               │ pyasn1: pyasn1: Denial of Service via constructed bit string │
+│                    │                     │          │        │                   │               │ decoding                                                     │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119196                  │
+│                    ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-119197     │          │        │                   │               │ pyasn1: pyasn1: Denial of Service via quadratic complexity   │
+│                    │                     │          │        │                   │               │ in binary REAL decoding...                                   │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-119197                  │
+│                    ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-30922      │          │        │                   │ 0.6.3         │ pyasn1: pyasn1 Vulnerable to Denial of Service via Unbounded │
+│                    │                     │          │        │                   │               │ Recursion                                                    │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-30922                   │
+│                    ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-59884      │          │        │                   │ 0.6.4         │ python-pyasn1: pyasn1: Denial of Service via crafted BER     │
+│                    │                     │          │        │                   │               │ input                                                        │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-59884                   │
+│                    ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-59885      │          │        │                   │               │ pyasn1: python-pyasn1: pyasn1: Denial of Service via crafted │
+│                    │                     │          │        │                   │               │ ASN.1 OBJECT IDENTIFIER                                      │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-59885                   │
+│                    ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-59886      │          │        │                   │               │ pyasn1: pyasn1: Denial of Service via crafted ASN.1 REAL     │
+│                    │                     │          │        │                   │               │ values                                                       │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-59886                   │
+├────────────────────┼─────────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ setuptools         │ CVE-2025-47273      │          │        │ 70.3.0            │ 78.1.1        │ setuptools: Path Traversal Vulnerability in setuptools       │
+│                    │                     │          │        │                   │               │ PackageIndex                                                 │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-47273                   │
+├────────────────────┼─────────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ urllib3 (METADATA) │ CVE-2026-44431      │          │        │ 2.6.3             │ 2.7.0         │ urllib3: urllib3: Information disclosure via cross-origin    │
+│                    │                     │          │        │                   │               │ redirects forwarding sensitive headers                       │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-44431                   │
+│                    ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-44432      │          │        │                   │               │ urllib3: urllib3: Denial of Service due to excessive HTTP    │
+│                    │                     │          │        │                   │               │ response decompression                                       │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-44432                   │
+│                    ├─────────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-97687      │          │        │                   │ 2.8.0         │ urllib3: urllib3: Traffic interception via HTTPS proxy TLS   │
+│                    │                     │          │        │                   │               │ configuration override                                       │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97687                   │
+│                    ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-97689      │          │        │                   │               │ urllib3: urllib3: Denial of Service via unbounded memory     │
+│                    │                     │          │        │                   │               │ allocation in chunk parser...                                │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97689                   │
+├────────────────────┼─────────────────────┤          │        ├───────────────────┤               ├──────────────────────────────────────────────────────────────┤
+│ urllib3            │ CVE-2026-97687      │          │        │ 2.7.0             │               │ urllib3: urllib3: Traffic interception via HTTPS proxy TLS   │
+│                    │                     │          │        │                   │               │ configuration override                                       │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97687                   │
+│                    ├─────────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                    │ CVE-2026-97689      │          │        │                   │               │ urllib3: urllib3: Denial of Service via unbounded memory     │
+│                    │                     │          │        │                   │               │ allocation in chunk parser...                                │
+│                    │                     │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97689                   │
+└────────────────────┴─────────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘

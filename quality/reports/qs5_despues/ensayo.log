@@ -807,3 +807,19 @@ currencyservice
 
 QS-5: PASS
 Después ejecute la suite de la Entrega 3:  ./system-test/run_system_tests.sh
+warning: in the working copy of 'quality/reports/qs5_despues/system-logs.txt', CRLF will be replaced by LF the next time Git touches it
+
+================ RESUMEN DEL ENSAYO ================
+grep PEN: base=0, tras el cambio=1
+npm test (currencyservice): rc=0
+suite entrega 3: rc=1
+tiempo total: 36 s
+veredicto qs5: rc=0
+líneas de src:
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+archivos cambiados:
+src/currencyservice/data/currency_conversion.json
+src/currencyservice/data/offered_currencies.json
+archivos de prueba cambiados:
+  ninguno
+Rama actual: qs5/despues
