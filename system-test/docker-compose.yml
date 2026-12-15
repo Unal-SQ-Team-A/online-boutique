@@ -9,6 +9,9 @@ services:
   redis-cart:
     restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     image: redis:alpine
+    command: ["redis-server", "--appendonly", "yes"]   # táctica QS-3: persistencia (AOF) en un volumen con nombre
+    volumes:
+      - redis-data:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 3s
@@ -19,7 +22,7 @@ services:
     restart: unless-stopped   # táctica QS-3: recuperar de fallos por reinicio (watchdog del motor de Docker)
     build: ../src/cartservice/src
     environment:
-      REDIS_ADDR: redis-cart:6379
+      REDIS_ADDR: redis-cart:6379,syncTimeout=1000,asyncTimeout=1000,connectTimeout=1000   # táctica QS-3: tope de 1 s a la espera de Redis
     depends_on:
       redis-cart:
         condition: service_healthy
@@ -118,3 +121,6 @@ services:
       - shippingservice
       - checkoutservice
       - adservice
+
+volumes:
+  redis-data:
