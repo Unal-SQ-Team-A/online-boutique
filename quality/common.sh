@@ -4,7 +4,7 @@ COMPOSE_FILE="${COMPOSE_FILE:-system-test/docker-compose.yml}"
 PROJECT="sq-system-test"                    # "name:" del compose
 NETWORK="${PROJECT}_default"                # red a la que se conectan k6 y ZAP
 BASE_PUBLIC="http://localhost:${FRONTEND_PORT:-8080}"
-REPORTS="quality/reports"
+REPORTS="${REPORTS:-quality/reports}"      # se puede cambiar para no sobrescribir reportes previos
 
 dc() { docker compose -f "$COMPOSE_FILE" "$@"; }
 

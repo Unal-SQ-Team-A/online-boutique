@@ -1,0 +1,4 @@
+2026-12-15T04:58:25Z	INFO	[misconfig] Misconfiguration scanning is enabled
+2026-12-15T04:58:25Z	INFO	[misconfig] Need to update the built-in checks
+2026-12-15T04:58:25Z	INFO	[misconfig] Downloading the built-in checks...
+165.46 KiB / 165.46 KiB [--------------------------------------------------------->] 100.00% ? p/s ?165.46 KiB / 165.46 KiB [-----------------------------------------------] 100.00% 6.86 MiB p/s 200ms2026-12-15T04:58:27Z	INFO	Detected config files	num=0

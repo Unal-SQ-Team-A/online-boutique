@@ -1,0 +1,6 @@
+peticiones del cliente: 105, fallidas: 12, respuesta más lenta: 0.23 s
+contenedores recreados: 1 ['shippingservice']
+duración del despliegue: 14.3 s (umbral 180.0 s)
+interrupción más larga del cliente: 2.7 s (umbral 5.0 s)
+QS-6: PASS
+Nota: la imagen desplegada contiene el comentario; para volver a la fuente original: docker compose up -d --build shippingservice

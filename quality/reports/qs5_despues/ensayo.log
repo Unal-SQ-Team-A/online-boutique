@@ -1,0 +1,825 @@
+== 0. Comprobaciones ==
+Switched to a new branch 'qs5/despues'
+== 1. Estado base (con la táctica desplegada) ==
+ Image redis:alpine Pulling 
+ Image redis:alpine Pulled 
+ Image sq-system-test-shippingservice Building 
+ Image sq-system-test-paymentservice Building 
+ Image sq-system-test-checkoutservice Building 
+ Image sq-system-test-adservice Building 
+ Image sq-system-test-currencyservice Building 
+ Image sq-system-test-cartservice Building 
+ Image sq-system-test-recommendationservice Building 
+ Image sq-system-test-productcatalogservice Building 
+ Image sq-system-test-frontend Building 
+ Image sq-system-test-emailservice Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.53kB done
+#1 DONE 0.0s
+
+#2 [recommendationservice internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.54kB done
+#2 DONE 0.2s
+
+#3 [emailservice internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.51kB done
+#3 DONE 0.1s
+
+#4 [adservice internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.62kB done
+#4 DONE 0.1s
+
+#5 [checkoutservice internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.58kB done
+#5 DONE 0.2s
+
+#6 [cartservice internal] load build definition from Dockerfile
+#6 transferring dockerfile: 1.63kB done
+#6 DONE 0.2s
+
+#7 [cartservice internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.100-noble@sha256:c7445f141c04f1a6b454181bd098dcfa606c61ba0bd213d0a702489e5bd4cd71
+#7 ...
+
+#8 [productcatalogservice internal] load build definition from Dockerfile
+#8 transferring dockerfile: 1.59kB done
+#8 DONE 0.2s
+
+#9 [currencyservice internal] load build definition from Dockerfile
+#9 transferring dockerfile: 1.37kB done
+#9 DONE 0.2s
+
+#10 [frontend internal] load build definition from Dockerfile
+#10 transferring dockerfile: 1.61kB done
+#10 DONE 0.3s
+
+#11 [shippingservice internal] load build definition from Dockerfile
+#11 transferring dockerfile: 1.61kB done
+#11 DONE 0.3s
+
+#12 [paymentservice internal] load build definition from Dockerfile
+#12 transferring dockerfile: 1.37kB done
+#12 DONE 0.3s
+
+#13 [shippingservice internal] load metadata for docker.io/library/golang:1.27.0-alpine@sha256:4c9fe60190a2a3350ddc51de80d0224b8a6698d12bdfc999fee45ea9d6c46dbc
+#13 ...
+
+#14 [productcatalogservice internal] load metadata for gcr.io/distroless/static:latest
+#14 DONE 0.8s
+
+#15 [paymentservice internal] load metadata for docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf
+#15 ...
+
+#16 [cartservice internal] load metadata for mcr.microsoft.com/dotnet/runtime-deps:10.0.0-noble-chiseled@sha256:b857c8cb8d929183cfe4c6dd9994abba92a2639dd2dbaf06005379f815991604
+#16 DONE 1.3s
+
+#17 [emailservice internal] load metadata for docker.io/library/python:3.14.7-alpine@sha256:05b2b8b732ecd268fee8727a369f936f022d1321b59befd13c30ede22769dcdc
+#17 DONE 1.4s
+
+#13 [productcatalogservice internal] load metadata for docker.io/library/golang:1.27.0-alpine@sha256:4c9fe60190a2a3350ddc51de80d0224b8a6698d12bdfc999fee45ea9d6c46dbc
+#13 DONE 1.4s
+
+#18 [emailservice internal] load .dockerignore
+#18 transferring context: 2B done
+#18 DONE 0.1s
+
+#19 [checkoutservice internal] load .dockerignore
+#19 transferring context: 48B done
+#19 ...
+
+#20 [recommendationservice internal] load .dockerignore
+#20 transferring context: 2B done
+#20 DONE 0.1s
+
+#21 [frontend internal] load .dockerignore
+#21 transferring context: 48B done
+#21 DONE 0.1s
+
+#22 [productcatalogservice internal] load .dockerignore
+#22 transferring context: 48B done
+#22 DONE 0.2s
+
+#23 [shippingservice internal] load .dockerignore
+#23 transferring context: 48B done
+#23 DONE 0.2s
+
+#19 [checkoutservice internal] load .dockerignore
+#19 DONE 0.2s
+
+#24 [shippingservice internal] load build context
+#24 DONE 0.0s
+
+#25 [checkoutservice internal] load build context
+#25 DONE 0.0s
+
+#26 [checkoutservice stage-1 1/5] FROM gcr.io/distroless/static:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a
+#26 resolve gcr.io/distroless/static:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a
+#26 ...
+
+#27 [emailservice internal] load build context
+#27 transferring context: 377B done
+#27 DONE 0.2s
+
+#28 [productcatalogservice internal] load build context
+#28 transferring context: 470B done
+#28 DONE 0.1s
+
+#29 [recommendationservice internal] load build context
+#29 transferring context: 1.20kB done
+#29 DONE 0.2s
+
+#30 [frontend internal] load build context
+#30 transferring context: 3.78kB done
+#30 DONE 0.2s
+
+#7 [cartservice internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.100-noble@sha256:c7445f141c04f1a6b454181bd098dcfa606c61ba0bd213d0a702489e5bd4cd71
+#7 DONE 1.8s
+
+#31 [cartservice internal] load .dockerignore
+#31 transferring context: 92B done
+#31 DONE 0.0s
+
+#32 [paymentservice internal] load metadata for docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+#32 DONE 1.8s
+
+#33 [emailservice base 1/1] FROM docker.io/library/python:3.14.7-alpine@sha256:05b2b8b732ecd268fee8727a369f936f022d1321b59befd13c30ede22769dcdc
+#33 resolve docker.io/library/python:3.14.7-alpine@sha256:05b2b8b732ecd268fee8727a369f936f022d1321b59befd13c30ede22769dcdc 0.4s done
+#33 DONE 0.4s
+
+#34 [adservice internal] load metadata for docker.io/library/eclipse-temurin:25.0.4_7-jre-alpine@sha256:3137541deb3cac6626b5d9a4a2187bc0d6a34312f858bd2c67dd01e732e6b682
+#34 DONE 1.9s
+
+#15 [paymentservice internal] load metadata for docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf
+#15 DONE 1.8s
+
+#35 [adservice internal] load metadata for docker.io/library/eclipse-temurin:25.0.4_7-jdk-noble@sha256:534968c051301957beae735e7ba1db54d99ddecf08746d3b9d4f318cc132dbc3
+#35 DONE 2.0s
+
+#36 [recommendationservice builder 3/3] RUN pip install -r requirements.txt
+#36 CACHED
+
+#37 [recommendationservice stage-2 3/4] COPY --from=builder /usr/local/lib/python3.14/ /usr/local/lib/python3.14/
+#37 CACHED
+
+#38 [recommendationservice stage-2 1/4] RUN apk update     && apk add --no-cache libstdc++     && rm -rf /var/cache/apk/*
+#38 CACHED
+
+#39 [recommendationservice builder 2/3] COPY requirements.txt .
+#39 CACHED
+
+#40 [recommendationservice stage-2 2/4] WORKDIR /recommendationservice
+#40 CACHED
+
+#41 [recommendationservice stage-2 4/4] COPY . .
+#41 CACHED
+
+#42 [emailservice builder 1/3] RUN apk update     && apk add --no-cache g++ linux-headers     && rm -rf /var/cache/apk/*
+#42 CACHED
+
+#43 [emailservice builder 3/3] RUN pip install -r requirements.txt
+#43 CACHED
+
+#44 [emailservice stage-2 3/4] COPY --from=builder /usr/local/lib/python3.14/ /usr/local/lib/python3.14/
+#44 CACHED
+
+#45 [emailservice stage-2 2/4] WORKDIR /email_server
+#45 CACHED
+
+#46 [emailservice builder 2/3] COPY requirements.txt .
+#46 CACHED
+
+#47 [emailservice stage-2 1/4] RUN apk update     && apk add --no-cache libstdc++     && rm -rf /var/cache/apk/*
+#47 CACHED
+
+#48 [emailservice stage-2 4/4] COPY . .
+#48 CACHED
+
+#49 [cartservice internal] load build context
+#49 DONE 0.0s
+
+#26 [checkoutservice stage-1 1/5] FROM gcr.io/distroless/static:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a
+#26 resolve gcr.io/distroless/static:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a 0.3s done
+#26 DONE 0.4s
+
+#50 [checkoutservice builder 1/6] FROM docker.io/library/golang:1.27.0-alpine@sha256:4c9fe60190a2a3350ddc51de80d0224b8a6698d12bdfc999fee45ea9d6c46dbc
+#50 resolve docker.io/library/golang:1.27.0-alpine@sha256:4c9fe60190a2a3350ddc51de80d0224b8a6698d12bdfc999fee45ea9d6c46dbc 0.3s done
+#50 DONE 0.4s
+
+#51 [recommendationservice] exporting to image
+#51 exporting layers
+#51 ...
+
+#52 [currencyservice internal] load .dockerignore
+#52 transferring context: 64B done
+#52 DONE 0.1s
+
+#53 [adservice internal] load .dockerignore
+#53 transferring context: 2B done
+#53 DONE 0.1s
+
+#54 [cartservice builder 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0.100-noble@sha256:c7445f141c04f1a6b454181bd098dcfa606c61ba0bd213d0a702489e5bd4cd71
+#54 resolve mcr.microsoft.com/dotnet/sdk:10.0.100-noble@sha256:c7445f141c04f1a6b454181bd098dcfa606c61ba0bd213d0a702489e5bd4cd71 0.1s done
+#54 DONE 0.2s
+
+#51 [recommendationservice] exporting to image
+#51 exporting layers done
+#51 ...
+
+#55 [paymentservice internal] load .dockerignore
+#55 transferring context: 53B done
+#55 DONE 0.2s
+
+#56 [cartservice stage-1 1/3] FROM mcr.microsoft.com/dotnet/runtime-deps:10.0.0-noble-chiseled@sha256:b857c8cb8d929183cfe4c6dd9994abba92a2639dd2dbaf06005379f815991604
+#56 resolve mcr.microsoft.com/dotnet/runtime-deps:10.0.0-noble-chiseled@sha256:b857c8cb8d929183cfe4c6dd9994abba92a2639dd2dbaf06005379f815991604 0.1s done
+#56 DONE 0.2s
+
+#24 [shippingservice internal] load build context
+#24 transferring context: 417B done
+#24 DONE 0.2s
+
+#25 [checkoutservice internal] load build context
+#25 transferring context: 414B done
+#25 DONE 0.2s
+
+#57 [productcatalogservice stage-1 3/4] COPY --from=builder /productcatalogservice ./server
+#57 CACHED
+
+#58 [productcatalogservice builder 2/6] WORKDIR /src
+#58 CACHED
+
+#59 [productcatalogservice builder 5/6] COPY . .
+#59 CACHED
+
+#60 [productcatalogservice builder 3/6] COPY go.mod go.sum ./
+#60 CACHED
+
+#61 [productcatalogservice builder 4/6] RUN go mod download
+#61 CACHED
+
+#62 [productcatalogservice builder 6/6] RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /productcatalogservice .
+#62 CACHED
+
+#63 [productcatalogservice stage-1 2/5] WORKDIR /src
+#63 CACHED
+
+#64 [productcatalogservice stage-1 4/4] COPY products.json .
+#64 CACHED
+
+#51 [recommendationservice] exporting to image
+#51 exporting manifest sha256:b312cd97814358b8a66650ad20aa6ddf3c9be2bfd33f2c53b7fd32939de69f7a 0.0s done
+#51 exporting config sha256:0cea4e8be787ac12b60b5d7e295fd852f6365422940c829dd5873b502097abb4 0.0s done
+#51 ...
+
+#65 [frontend stage-1 4/5] COPY ./templates ./templates
+#65 CACHED
+
+#66 [frontend builder 6/6] RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /go/bin/frontend .
+#66 CACHED
+
+#67 [frontend builder 3/6] COPY go.mod go.sum ./
+#67 CACHED
+
+#68 [frontend builder 4/6] RUN go mod download
+#68 CACHED
+
+#69 [frontend stage-1 3/5] COPY --from=builder /go/bin/frontend /src/server
+#69 CACHED
+
+#70 [frontend builder 5/6] COPY . .
+#70 CACHED
+
+#71 [shippingservice builder 4/6] RUN go mod download
+#71 CACHED
+
+#72 [shippingservice builder 5/6] COPY . .
+#72 CACHED
+
+#73 [shippingservice builder 6/6] RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /go/bin/shippingservice .
+#73 CACHED
+
+#74 [shippingservice builder 3/6] COPY go.mod go.sum ./
+#74 CACHED
+
+#75 [checkoutservice builder 5/6] COPY . .
+#75 CACHED
+
+#76 [checkoutservice builder 6/6] RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /checkoutservice .
+#76 CACHED
+
+#77 [checkoutservice builder 4/6] RUN go mod download
+#77 CACHED
+
+#58 [frontend builder 2/6] WORKDIR /src
+#58 CACHED
+
+#63 [frontend stage-1 2/5] WORKDIR /src
+#63 CACHED
+
+#78 [checkoutservice builder 3/6] COPY go.mod go.sum ./
+#78 CACHED
+
+#79 [adservice internal] load build context
+#79 DONE 0.0s
+
+#80 [frontend stage-1 5/5] COPY ./static ./static
+#80 CACHED
+
+#81 [shippingservice stage-1 3/3] COPY --from=builder /go/bin/shippingservice /src/shippingservice
+#81 CACHED
+
+#49 [cartservice internal] load build context
+#49 transferring context: 569B done
+#49 DONE 0.1s
+
+#82 [checkoutservice stage-1 3/3] COPY --from=builder /checkoutservice /src/checkoutservice
+#82 CACHED
+
+#51 [recommendationservice] exporting to image
+#51 exporting attestation manifest sha256:fa6b7289a30fd780cf193059d5c2b43a0d0cb938ce0bc76ac34533adefbd242c
+#51 ...
+
+#83 [cartservice builder 5/6] COPY . .
+#83 CACHED
+
+#84 [cartservice builder 3/6] COPY cartservice.csproj .
+#84 CACHED
+
+#85 [cartservice builder 6/6] RUN dotnet publish cartservice.csproj     -p:PublishSingleFile=true     -a amd64     --self-contained true     -p:PublishTrimmed=true     -p:TrimMode=full     -c release     -o /cartservice
+#85 CACHED
+
+#86 [cartservice builder 2/6] WORKDIR /app
+#86 CACHED
+
+#87 [cartservice stage-1 2/3] WORKDIR /app
+#87 CACHED
+
+#88 [cartservice builder 4/6] RUN dotnet restore cartservice.csproj     -a amd64
+#88 CACHED
+
+#89 [cartservice stage-1 3/3] COPY --from=builder /cartservice .
+#89 CACHED
+
+#90 [currencyservice internal] load build context
+#90 transferring context: 602B done
+#90 DONE 0.2s
+
+#91 [paymentservice internal] load build context
+#91 transferring context: 536B done
+#91 DONE 0.2s
+
+#92 [cartservice] exporting to image
+#92 exporting layers done
+#92 exporting manifest sha256:48838c9c3fc94560fd5102cc38c6d5e71e80fdc85c3ac9638d74a8cb0e2c460f 0.1s done
+#92 exporting config sha256:a3366614ea85c1465c9815125099c114eee3b45687fce2aa72591564f1b0f96f
+#92 exporting config sha256:a3366614ea85c1465c9815125099c114eee3b45687fce2aa72591564f1b0f96f 0.1s done
+#92 ...
+
+#93 [paymentservice builder 1/5] FROM docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf
+#93 resolve docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf 0.6s done
+#93 DONE 0.7s
+
+#92 [cartservice] exporting to image
+#92 exporting attestation manifest sha256:8d23602438c12f24ba5971164b99e699c2ea717f37a35a7d18ddfa30beef2e4b
+#92 ...
+
+#94 [adservice stage-1 1/3] FROM docker.io/library/eclipse-temurin:25.0.4_7-jre-alpine@sha256:3137541deb3cac6626b5d9a4a2187bc0d6a34312f858bd2c67dd01e732e6b682
+#94 resolve docker.io/library/eclipse-temurin:25.0.4_7-jre-alpine@sha256:3137541deb3cac6626b5d9a4a2187bc0d6a34312f858bd2c67dd01e732e6b682 0.7s done
+#94 DONE 0.8s
+
+#95 [paymentservice stage-1 1/5] FROM docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+#95 resolve docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b 0.7s done
+#95 DONE 0.8s
+
+#96 [adservice builder 1/9] FROM docker.io/library/eclipse-temurin:25.0.4_7-jdk-noble@sha256:534968c051301957beae735e7ba1db54d99ddecf08746d3b9d4f318cc132dbc3
+#96 resolve docker.io/library/eclipse-temurin:25.0.4_7-jdk-noble@sha256:534968c051301957beae735e7ba1db54d99ddecf08746d3b9d4f318cc132dbc3 0.7s done
+#96 DONE 0.8s
+
+#97 [paymentservice stage-1 4/5] COPY --from=builder /usr/src/app/node_modules ./node_modules
+#97 CACHED
+
+#98 [paymentservice builder 4/5] COPY package*.json ./
+#98 CACHED
+
+#99 [paymentservice stage-1 2/5] RUN apk add --no-cache nodejs
+#99 CACHED
+
+#100 [paymentservice builder 2/5] RUN apk add --update --no-cache     python3     make     g++
+#100 CACHED
+
+#101 [paymentservice builder 5/5] RUN npm install --only=production
+#101 CACHED
+
+#102 [paymentservice builder 3/5] WORKDIR /usr/src/app
+#102 CACHED
+
+#103 [paymentservice stage-1 3/5] WORKDIR /usr/src/app
+#103 CACHED
+
+#104 [paymentservice stage-1 5/5] COPY . .
+#104 CACHED
+
+#102 [currencyservice builder 3/5] WORKDIR /usr/src/app
+#102 CACHED
+
+#103 [currencyservice stage-1 3/5] WORKDIR /usr/src/app
+#103 CACHED
+
+#99 [currencyservice stage-1 2/5] RUN apk add --no-cache nodejs
+#99 CACHED
+
+#105 [currencyservice stage-1 4/5] COPY --from=builder /usr/src/app/node_modules ./node_modules
+#105 CACHED
+
+#100 [currencyservice builder 2/5] RUN apk add --update --no-cache     python3     make     g++
+#100 CACHED
+
+#106 [currencyservice builder 4/5] COPY package*.json ./
+#106 CACHED
+
+#107 [currencyservice builder 5/5] RUN npm install --only=production
+#107 CACHED
+
+#108 [currencyservice stage-1 5/5] COPY . .
+#108 CACHED
+
+#79 [adservice internal] load build context
+#79 transferring context: 811B done
+#79 DONE 0.0s
+
+#109 [paymentservice] exporting to image
+#109 ...
+
+#110 [adservice builder 5/9] RUN chmod +x gradlew
+#110 CACHED
+
+#111 [adservice builder 4/9] COPY gradle gradle
+#111 CACHED
+
+#112 [adservice builder 9/9] RUN ./gradlew installDist
+#112 CACHED
+
+#113 [adservice builder 2/9] WORKDIR /app
+#113 CACHED
+
+#114 [adservice builder 8/9] RUN chmod +x gradlew
+#114 CACHED
+
+#115 [adservice builder 6/9] RUN ./gradlew downloadRepos
+#115 CACHED
+
+#116 [adservice stage-1 2/3] WORKDIR /app
+#116 CACHED
+
+#117 [adservice builder 7/9] COPY . .
+#117 CACHED
+
+#118 [adservice builder 3/9] COPY [build.gradle, gradlew, ./]
+#118 CACHED
+
+#119 [adservice stage-1 3/3] COPY --from=builder /app .
+#119 CACHED
+
+#51 [recommendationservice] exporting to image
+#51 exporting attestation manifest sha256:fa6b7289a30fd780cf193059d5c2b43a0d0cb938ce0bc76ac34533adefbd242c 0.4s done
+#51 exporting manifest list sha256:61e01f1e43589fb94df97ab7987607692cc76bac8db1adbb28eced5de9639fd4 0.3s done
+#51 naming to docker.io/library/sq-system-test-recommendationservice:latest 0.1s done
+#51 unpacking to docker.io/library/sq-system-test-recommendationservice:latest 0.2s done
+#51 DONE 1.5s
+
+#109 [paymentservice] exporting to image
+#109 exporting layers done
+#109 exporting manifest sha256:f5008942a522e82e0dd0281832f5ce952f00edf075d3e55cb55f46368bf425d8
+#109 ...
+
+#120 [emailservice] exporting to image
+#120 exporting layers done
+#120 exporting manifest sha256:cd25c786cb155af2678e83cabf64131fc84da6f90e97b6b4022ce1213909fe7b 0.0s done
+#120 exporting config sha256:a5e8e51389aafb65caeeedd8bb14947759751125da7345fec517717d5a5defc1 0.0s done
+#120 exporting attestation manifest sha256:e043e6ab84bee234e160b3b7014674b0628357907786cf058589b835c3de4034 0.6s done
+#120 exporting manifest list sha256:dda116b8d0c2a8a64da5528b8f2ff05e5963ef2c48b92e48f24e92a14fccba4c 0.3s done
+#120 naming to docker.io/library/sq-system-test-emailservice:latest 0.1s done
+#120 unpacking to docker.io/library/sq-system-test-emailservice:latest 0.2s done
+#120 DONE 1.6s
+
+#109 [paymentservice] exporting to image
+#109 exporting manifest sha256:f5008942a522e82e0dd0281832f5ce952f00edf075d3e55cb55f46368bf425d8 0.1s done
+#109 exporting config sha256:09ae000f285f3b459272cabe49b8f08f1334fe112f1314e09e275b8ae6a1e3ba
+#109 exporting config sha256:09ae000f285f3b459272cabe49b8f08f1334fe112f1314e09e275b8ae6a1e3ba 0.1s done
+#109 exporting attestation manifest sha256:e866131a73e2162ad332dbcb6bbd954657d7d750dabe9dfc420d860221a75aa9
+#109 ...
+
+#121 [frontend] exporting to image
+#121 exporting layers done
+#121 exporting manifest sha256:3d6332446ab1221dd79fe32336c797b044d52ef00463abc6ca6f128e143a8fd1 0.1s done
+#121 exporting config sha256:8683b3c4fb0f499785490451162d19cc701433191bf20cb0e28478222dff08ef 0.1s done
+#121 exporting attestation manifest sha256:248a2d033e216ad531116b32465b4079460c815e28ffeb22d1862163b5612b99 0.5s done
+#121 exporting manifest list sha256:088c9dc99c537d8821479bc6b02f6fde4b05fd0e116a10aed2e5cbb5529e4375 0.2s done
+#121 naming to docker.io/library/sq-system-test-frontend:latest 0.1s done
+#121 unpacking to docker.io/library/sq-system-test-frontend:latest 0.3s done
+#121 DONE 1.8s
+
+#122 [productcatalogservice] exporting to image
+#122 exporting layers done
+#122 exporting manifest sha256:2272f22c51019140e907e6d0470d6fcdef848a840b724d9bddb065439187701c 0.1s done
+#122 exporting config sha256:572dc18ad6680b0d9eff59301aa645aa993e36b3b4d890ad1348c3bfff76e7b6 0.1s done
+#122 exporting attestation manifest sha256:52170adae6dd52a94a40b19586e2b8f8985867fe443d0be3f801b33bd610599c 0.6s done
+#122 exporting manifest list sha256:4b3d7b2566038dcd6f68a73394663c9999e120055304183e525127b1de31df15 0.2s done
+#122 naming to docker.io/library/sq-system-test-productcatalogservice:latest 0.1s done
+#122 unpacking to docker.io/library/sq-system-test-productcatalogservice:latest 0.3s done
+#122 DONE 1.9s
+
+#123 [shippingservice] exporting to image
+#123 exporting layers done
+#123 exporting manifest sha256:43026279f2b60d0e457fe955d200c059c7870fe37d966f6590e645385d0e9e0d 0.1s done
+#123 exporting config sha256:f8efe9212cd415e899c5190b460b85ab28222aaca7758ab2141bfb02ab9adcad 0.2s done
+#123 exporting attestation manifest sha256:30b148f841cddbd83eaf8a69145d7a2e41ada36787a032324cd0b2275ce9669b 0.5s done
+#123 exporting manifest list sha256:1bc457fbeb068c4388280f42a4952035259689a2777cc7ba0b545b3440cc2e77 0.3s done
+#123 naming to docker.io/library/sq-system-test-shippingservice:latest 0.1s done
+#123 unpacking to docker.io/library/sq-system-test-shippingservice:latest 0.3s done
+#123 DONE 1.8s
+
+#92 [cartservice] exporting to image
+#92 exporting attestation manifest sha256:8d23602438c12f24ba5971164b99e699c2ea717f37a35a7d18ddfa30beef2e4b 0.5s done
+#92 exporting manifest list sha256:093a308745f0883b4cf28125a5d8a7de686a09c211213b0e9f0839baa7d93df5 0.2s done
+#92 naming to docker.io/library/sq-system-test-cartservice:latest 0.2s done
+#92 unpacking to docker.io/library/sq-system-test-cartservice:latest 0.3s done
+#92 DONE 1.7s
+
+#124 [checkoutservice] exporting to image
+#124 exporting layers done
+#124 exporting manifest sha256:e2ea0fa98fe3bec45e70ae6a45b217c5b706a78a75d6c950f8cb355007b89a5f 0.1s done
+#124 exporting config sha256:df14d806c0846362c9dbd347a6f9cf70ee73b8504dea5baa799206a02ece3176 0.2s done
+#124 exporting attestation manifest sha256:191fb65dba7c75db7c553cc17aae2cecd96e7223f1842f64fde17e8b4b17a278 0.5s done
+#124 exporting manifest list sha256:9d2ceddff9a5834caf65b218f057958ec4badbf166cd8db186a1a70c543d5075 0.3s done
+#124 naming to docker.io/library/sq-system-test-checkoutservice:latest 0.1s done
+#124 unpacking to docker.io/library/sq-system-test-checkoutservice:latest 0.3s done
+#124 DONE 1.9s
+
+#125 [adservice] exporting to image
+#125 exporting layers done
+#125 exporting manifest sha256:674d33930689b3017b1012c131aa499377a1f99c1c075930df95e7d3f1ceed1e 0.1s done
+#125 exporting config sha256:5f0b45bccb1533f727bb7a50251fdcedad73805a7943edda6499d72b5e714549 0.2s done
+#125 exporting attestation manifest sha256:944af0579c791d43f0f74165819e541cc91afb3134fa561b0d7b3cfb6f9ba0df
+#125 exporting attestation manifest sha256:944af0579c791d43f0f74165819e541cc91afb3134fa561b0d7b3cfb6f9ba0df 0.8s done
+#125 exporting manifest list sha256:6476639ec263352826f24eb25a185b2b025150dd333093761e81e510e767d27a
+#125 exporting manifest list sha256:6476639ec263352826f24eb25a185b2b025150dd333093761e81e510e767d27a 0.1s done
+#125 naming to docker.io/library/sq-system-test-adservice:latest
+#125 naming to docker.io/library/sq-system-test-adservice:latest 0.0s done
+#125 unpacking to docker.io/library/sq-system-test-adservice:latest 0.0s done
+#125 DONE 1.6s
+
+#126 [currencyservice] exporting to image
+#126 exporting layers done
+#126 exporting manifest sha256:7d46a886df70127033731b58c4d74fd832038906237d10cc823277b0c8812a24 0.1s done
+#126 exporting config sha256:95ceb67a54a62366604b4db07e256d74f1806c2d494bd1b5a2eb43ff7f4da26d 0.1s done
+#126 exporting attestation manifest sha256:7f4ea506bb712d1258c8f6df91bb3bd2d8cef5709def8016e582336a152ca47d 0.6s done
+#126 exporting manifest list sha256:f61e98ed6d295ae953c0556318321ed6a24c1ae5adc095bb22c241b4515dc944 0.3s done
+#126 naming to docker.io/library/sq-system-test-currencyservice:latest 0.0s done
+#126 unpacking to docker.io/library/sq-system-test-currencyservice:latest 0.1s done
+#126 DONE 1.7s
+
+#109 [paymentservice] exporting to image
+#109 exporting attestation manifest sha256:e866131a73e2162ad332dbcb6bbd954657d7d750dabe9dfc420d860221a75aa9 0.7s done
+#109 exporting manifest list sha256:02216096c5908f8538b49a57b14c561fcb0e2fbf591c4faee3d9a391312528ed 0.3s done
+#109 naming to docker.io/library/sq-system-test-paymentservice:latest 0.0s done
+#109 unpacking to docker.io/library/sq-system-test-paymentservice:latest 0.1s done
+#109 DONE 1.7s
+
+#127 [recommendationservice] resolving provenance for metadata file
+#127 ...
+
+#128 [checkoutservice] resolving provenance for metadata file
+#128 DONE 0.4s
+
+#129 [shippingservice] resolving provenance for metadata file
+#129 DONE 0.1s
+
+#130 [currencyservice] resolving provenance for metadata file
+#130 DONE 0.4s
+
+#131 [paymentservice] resolving provenance for metadata file
+#131 DONE 0.4s
+
+#127 [recommendationservice] resolving provenance for metadata file
+#127 DONE 0.4s
+
+#132 [emailservice] resolving provenance for metadata file
+#132 DONE 0.4s
+
+#133 [productcatalogservice] resolving provenance for metadata file
+#133 DONE 0.3s
+
+#134 [adservice] resolving provenance for metadata file
+#134 DONE 0.4s
+
+#135 [cartservice] resolving provenance for metadata file
+#135 DONE 0.4s
+
+#136 [frontend] resolving provenance for metadata file
+#136 DONE 0.0s
+ Image sq-system-test-paymentservice Built 
+ Image sq-system-test-cartservice Built 
+ Image sq-system-test-productcatalogservice Built 
+ Image sq-system-test-adservice Built 
+ Image sq-system-test-recommendationservice Built 
+ Image sq-system-test-shippingservice Built 
+ Image sq-system-test-frontend Built 
+ Image sq-system-test-currencyservice Built 
+ Image sq-system-test-emailservice Built 
+ Image sq-system-test-checkoutservice Built 
+ Network sq-system-test_default Creating 
+ Network sq-system-test_default Created 
+ Volume sq-system-test_redis-data Creating 
+ Volume sq-system-test_redis-data Created 
+ Container sq-system-test-emailservice-1 Creating 
+ Container sq-system-test-redis-cart-1 Creating 
+ Container sq-system-test-adservice-1 Creating 
+ Container sq-system-test-paymentservice-1 Creating 
+ Container sq-system-test-shippingservice-1 Creating 
+ Container sq-system-test-currencyservice-1 Creating 
+ Container sq-system-test-productcatalogservice-1 Creating 
+ Container sq-system-test-currencyservice-1 Created 
+ Container sq-system-test-paymentservice-1 Created 
+ Container sq-system-test-productcatalogservice-1 Created 
+ Container sq-system-test-recommendationservice-1 Creating 
+ Container sq-system-test-emailservice-1 Created 
+ Container sq-system-test-shippingservice-1 Created 
+ Container sq-system-test-adservice-1 Created 
+ Container sq-system-test-redis-cart-1 Created 
+ Container sq-system-test-cartservice-1 Creating 
+ Container sq-system-test-recommendationservice-1 Created 
+ Container sq-system-test-cartservice-1 Created 
+ Container sq-system-test-checkoutservice-1 Creating 
+ Container sq-system-test-checkoutservice-1 Created 
+ Container sq-system-test-frontend-1 Creating 
+ Container sq-system-test-frontend-1 Created 
+ Container sq-system-test-shippingservice-1 Starting 
+ Container sq-system-test-currencyservice-1 Starting 
+ Container sq-system-test-emailservice-1 Starting 
+ Container sq-system-test-adservice-1 Starting 
+ Container sq-system-test-paymentservice-1 Starting 
+ Container sq-system-test-productcatalogservice-1 Starting 
+ Container sq-system-test-redis-cart-1 Starting 
+ Container sq-system-test-emailservice-1 Started 
+ Container sq-system-test-adservice-1 Started 
+ Container sq-system-test-productcatalogservice-1 Started 
+ Container sq-system-test-recommendationservice-1 Starting 
+ Container sq-system-test-shippingservice-1 Started 
+ Container sq-system-test-currencyservice-1 Started 
+ Container sq-system-test-redis-cart-1 Started 
+ Container sq-system-test-redis-cart-1 Waiting 
+ Container sq-system-test-paymentservice-1 Started 
+ Container sq-system-test-recommendationservice-1 Started 
+ Container sq-system-test-redis-cart-1 Healthy 
+ Container sq-system-test-cartservice-1 Starting 
+ Container sq-system-test-cartservice-1 Started 
+ Container sq-system-test-checkoutservice-1 Starting 
+ Container sq-system-test-checkoutservice-1 Started 
+ Container sq-system-test-frontend-1 Starting 
+ Container sq-system-test-frontend-1 Started 
+PEN en la tienda (base): 0
+== 2. Cambio: PEN en currencyservice (tasa y alta como ofrecida) ==
+ src/currencyservice/data/currency_conversion.json | 3 ++-
+ src/currencyservice/data/offered_currencies.json  | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+✔ TC-CURR-13 Obtener las monedas soportadas desde el archivo JSON. (0.411013ms)
+✔ TC-CURR-14 Calcular correctamente una conversión de USD a JPY. (0.198302ms)
+✔ TC-CURR-15 Calcular conversiones utilizando tasas de cambio modificadas. (0.09046ms)
+✔ TC-CURR-16 Simular un retraso en la respuesta del servicio de monedas. (100.907503ms)
+✔ TC-CURR-17 Listar solo las monedas ofrecidas, en el orden de las tasas. (0.21532ms)
+✔ TC-CURR-18 No listar una moneda ofrecida que no tiene tasa. (0.071081ms)
+✔ TC-CURR-19 Las monedas ofrecidas del archivo tienen tasa. (0.311418ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.30629
+ Image sq-system-test-currencyservice Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 636B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.37kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 64B done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 1.34kB done
+#6 DONE 0.0s
+
+#7 [builder 1/5] FROM docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf
+#7 resolve docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf 0.1s done
+#7 DONE 0.1s
+
+#8 [stage-1 1/5] FROM docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+#8 resolve docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+#8 resolve docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b 0.1s done
+#8 DONE 0.1s
+
+#9 [builder 3/5] WORKDIR /usr/src/app
+#9 CACHED
+
+#10 [builder 2/5] RUN apk add --update --no-cache     python3     make     g++
+#10 CACHED
+
+#11 [builder 5/5] RUN npm install --only=production
+#11 CACHED
+
+#12 [stage-1 2/5] RUN apk add --no-cache nodejs
+#12 CACHED
+
+#13 [builder 4/5] COPY package*.json ./
+#13 CACHED
+
+#14 [stage-1 3/5] WORKDIR /usr/src/app
+#14 CACHED
+
+#15 [stage-1 4/5] COPY --from=builder /usr/src/app/node_modules ./node_modules
+#15 CACHED
+
+#16 [stage-1 5/5] COPY . .
+#16 DONE 0.1s
+
+#17 exporting to image
+#17 exporting layers
+#17 exporting layers 0.2s done
+#17 exporting manifest sha256:a1d16b8a0b07bbec0ee6ed67bfd3fc751e29fd9e4455bcaf159245bb2d4b8428
+#17 exporting manifest sha256:a1d16b8a0b07bbec0ee6ed67bfd3fc751e29fd9e4455bcaf159245bb2d4b8428 0.0s done
+#17 exporting config sha256:74aafb19532abce6a421873a402b69d9701f5d6c1c00e824d711d1e1a31c4b13 0.0s done
+#17 exporting attestation manifest sha256:86a15d1cd65b7305c5a5ef049e33f36f0bc88684fc7496c6febde118169a00a3
+#17 exporting attestation manifest sha256:86a15d1cd65b7305c5a5ef049e33f36f0bc88684fc7496c6febde118169a00a3 0.1s done
+#17 exporting manifest list sha256:7bf309a02ed42a5965aaea9d85b6c5c20ceb0debcb004eca143f1f428c1373b8 0.0s done
+#17 naming to docker.io/library/sq-system-test-currencyservice:latest
+#17 naming to docker.io/library/sq-system-test-currencyservice:latest done
+#17 unpacking to docker.io/library/sq-system-test-currencyservice:latest 0.1s done
+#17 DONE 0.6s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image sq-system-test-currencyservice Built 
+ Container sq-system-test-currencyservice-1 Recreate 
+ Container sq-system-test-currencyservice-1 Recreated 
+ Container sq-system-test-currencyservice-1 Starting 
+ Container sq-system-test-currencyservice-1 Started 
+TIEMPO[despliegue currencyservice]: 3 s (rc=0)
+PEN en la tienda tras el cambio: 1 (esperado > 0)
+== 3. Suite de la entrega 3 ==
+SUITE: 47 pruebas, 40 pasan, 7 fallan
+  FALLA: test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-31]
+  FALLA: test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-34]
+  FALLA: test_boundary_values_inside_the_valid_class_are_accepted[TC-SYS-37]
+  FALLA: test_checkout_with_an_empty_cart_is_rejected
+  FALLA: test_expiration_month_selector_names_match_their_values
+  FALLA: test_currency_not_offered_is_rejected_and_currency_is_unchanged[TC-SYS-24]
+  FALLA: test_u4_expiration_month_twelve_is_labelled_december
+TIEMPO TOTAL del cambio (incluye suite): 36 s
+== 4. Commit y veredicto ==
+warning: in the working copy of 'quality/reports/qs5_despues/system-logs.txt', CRLF will be replaced by LF the next time Git touches it
+
+=== QS-5 modificabilidad (medición del cambio ya hecho) ===
+== Archivos modificados (sin quality/ ni documentos) ==
+src/currencyservice/data/currency_conversion.json
+src/currencyservice/data/offered_currencies.json
+
+== Resumen de líneas ==
+ 7 files changed, 5145 insertions(+), 2 deletions(-)
+
+== Componentes de src/ modificados ==
+currencyservice
+
+== Otros archivos fuera de src/ ==
+(ninguno)
+
+== Archivos de prueba modificados ==
+(ninguno)
+
+QS-5: PASS
+Después ejecute la suite de la Entrega 3:  ./system-test/run_system_tests.sh
+warning: in the working copy of 'quality/reports/qs5_despues/system-logs.txt', CRLF will be replaced by LF the next time Git touches it
+
+================ RESUMEN DEL ENSAYO ================
+grep PEN: base=0, tras el cambio=1
+npm test (currencyservice): rc=0
+suite entrega 3: rc=1
+tiempo total: 36 s
+veredicto qs5: rc=0
+líneas de src:
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+archivos cambiados:
+src/currencyservice/data/currency_conversion.json
+src/currencyservice/data/offered_currencies.json
+archivos de prueba cambiados:
+  ninguno
+Rama actual: qs5/despues
