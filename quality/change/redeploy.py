@@ -39,13 +39,13 @@ def client(opener):                                 # el entorno: alguien consul
             status = error.code
         except Exception:
             status = "no answer"
-        samples.append((start, status))
+        samples.append((start, status, time.monotonic() - start))
         time.sleep(0.2)
 
 
 def longest_interruption():
     worst, first_fail = 0.0, None
-    for t, s in samples:
+    for t, s, _ in samples:
         if s != 200 and first_fail is None:
             first_fail = t
         elif s == 200 and first_fail is not None:
@@ -80,6 +80,9 @@ def main():
 
     recreated = sorted(s for s in after if before.get(s) != after[s])
     gap = longest_interruption()
+    failed = sum(1 for _, s, _ in samples if s != 200)
+    slowest = max(d for _, _, d in samples)
+    print(f"peticiones del cliente: {len(samples)}, fallidas: {failed}, respuesta más lenta: {slowest:.2f} s")
     print(f"contenedores recreados: {len(recreated)} {recreated}")
     print(f"duración del despliegue: {duration:.1f} s (umbral {MAX_DEPLOY_S} s)")
     print(f"interrupción más larga del cliente: {gap:.1f} s (umbral {MAX_GAP_S} s)")

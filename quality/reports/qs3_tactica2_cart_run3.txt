@@ -1,0 +1,7 @@
+modo: cart
+peticiones durante el fallo: 8, respuestas: ['200']
+respuesta más lenta: 1.43 s (umbral 2.0 s)
+tiempo de recuperación: 1.5 s (umbral 15.0 s)
+interrupción observada desde la primera petición fallida o con carrito vacío: 0 s (no se observó interrupción)
+carrito conservado: sí
+QS-3: PASS
