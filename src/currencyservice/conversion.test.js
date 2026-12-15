@@ -4,7 +4,7 @@ process.env.CURRENCY_SERVICE_DISABLE_AUTOSTART = '1';
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const { createCurrencyClient } = require('./server.js');
+const { createCurrencyClient, listOfferedCurrencies } = require('./server.js');
 
 if (previousAutostart === undefined) {
   delete process.env.CURRENCY_SERVICE_DISABLE_AUTOSTART;
@@ -533,4 +533,31 @@ test('TC-CURR-16 Simular un retraso en la respuesta del servicio de monedas.', a
 
   assert.equal(callbackExecuted, true);
   assert.ok(response.currency_codes.includes('EUR'));
+});
+
+test('TC-CURR-17 Listar solo las monedas ofrecidas, en el orden de las tasas.', (t) => {
+
+  const rates = { EUR: '1.0', USD: '1.1305', JPY: '126.40', AUD: '1.6072' };
+  const offered = ['USD', 'EUR', 'JPY'];
+
+  assert.deepEqual(listOfferedCurrencies(rates, offered), ['EUR', 'USD', 'JPY']);
+});
+
+test('TC-CURR-18 No listar una moneda ofrecida que no tiene tasa.', (t) => {
+
+  const rates = { EUR: '1.0', USD: '1.1305' };
+  const offered = ['USD', 'EUR', 'COP'];
+
+  assert.deepEqual(listOfferedCurrencies(rates, offered), ['EUR', 'USD']);
+});
+
+test('TC-CURR-19 Las monedas ofrecidas del archivo tienen tasa.', (t) => {
+
+  const rates = require('./data/currency_conversion.json');
+  const offered = require('./data/offered_currencies.json');
+
+  assert.deepEqual(
+    listOfferedCurrencies(rates, offered).sort(),
+    [...offered].sort()
+  );
 });

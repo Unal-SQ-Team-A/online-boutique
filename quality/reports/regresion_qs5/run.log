@@ -1,0 +1,921 @@
+ Image sq-system-test-shippingservice Building 
+ Image sq-system-test-frontend Building 
+ Image sq-system-test-checkoutservice Building 
+ Image sq-system-test-cartservice Building 
+ Image sq-system-test-recommendationservice Building 
+ Image sq-system-test-paymentservice Building 
+ Image sq-system-test-currencyservice Building 
+ Image sq-system-test-adservice Building 
+ Image sq-system-test-productcatalogservice Building 
+ Image sq-system-test-emailservice Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 5.53kB done
+#1 DONE 0.0s
+
+#2 [frontend internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.61kB done
+#2 DONE 0.2s
+
+#3 [adservice internal] load build definition from Dockerfile
+#3 transferring dockerfile: 1.62kB done
+#3 DONE 0.1s
+
+#4 [emailservice internal] load build definition from Dockerfile
+#4 transferring dockerfile: 1.51kB done
+#4 DONE 0.1s
+
+#5 [paymentservice internal] load build definition from Dockerfile
+#5 transferring dockerfile: 1.37kB done
+#5 DONE 0.2s
+
+#6 [frontend internal] load metadata for gcr.io/distroless/static:latest
+#6 ...
+
+#7 [checkoutservice internal] load build definition from Dockerfile
+#7 transferring dockerfile: 1.58kB done
+#7 DONE 0.2s
+
+#8 [currencyservice internal] load build definition from Dockerfile
+#8 transferring dockerfile: 1.37kB done
+#8 DONE 0.3s
+
+#9 [shippingservice internal] load build definition from Dockerfile
+#9 transferring dockerfile: 1.61kB done
+#9 DONE 0.3s
+
+#10 [cartservice internal] load build definition from Dockerfile
+#10 transferring dockerfile: 1.63kB done
+#10 DONE 0.3s
+
+#6 [checkoutservice internal] load metadata for gcr.io/distroless/static:latest
+#6 ...
+
+#11 [productcatalogservice internal] load build definition from Dockerfile
+#11 transferring dockerfile: 1.59kB done
+#11 DONE 0.3s
+
+#12 [recommendationservice internal] load build definition from Dockerfile
+#12 transferring dockerfile: 1.54kB done
+#12 DONE 0.4s
+
+#13 [adservice internal] load metadata for docker.io/library/eclipse-temurin:25.0.4_7-jre-alpine@sha256:3137541deb3cac6626b5d9a4a2187bc0d6a34312f858bd2c67dd01e732e6b682
+#13 DONE 0.3s
+
+#14 [adservice internal] load metadata for docker.io/library/eclipse-temurin:25.0.4_7-jdk-noble@sha256:534968c051301957beae735e7ba1db54d99ddecf08746d3b9d4f318cc132dbc3
+#14 DONE 0.3s
+
+#6 [productcatalogservice internal] load metadata for gcr.io/distroless/static:latest
+#6 ...
+
+#15 [adservice internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.0s
+
+#16 [adservice internal] load build context
+#16 DONE 0.0s
+
+#17 [emailservice internal] load metadata for docker.io/library/python:3.14.7-alpine@sha256:05b2b8b732ecd268fee8727a369f936f022d1321b59befd13c30ede22769dcdc
+#17 DONE 0.3s
+
+#18 [emailservice internal] load .dockerignore
+#18 transferring context: 2B done
+#18 DONE 0.1s
+
+#19 [recommendationservice internal] load .dockerignore
+#19 transferring context: 2B done
+#19 DONE 0.1s
+
+#20 [productcatalogservice internal] load metadata for docker.io/library/golang:1.27.0-alpine@sha256:4c9fe60190a2a3350ddc51de80d0224b8a6698d12bdfc999fee45ea9d6c46dbc
+#20 DONE 0.4s
+
+#21 [emailservice internal] load build context
+#21 transferring context: 377B done
+#21 DONE 0.1s
+
+#22 [currencyservice internal] load metadata for docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+#22 DONE 0.4s
+
+#23 [paymentservice internal] load metadata for docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf
+#23 DONE 0.5s
+
+#24 [recommendationservice internal] load build context
+#24 transferring context: 1.20kB done
+#24 DONE 0.1s
+
+#25 [currencyservice internal] load .dockerignore
+#25 transferring context: 64B done
+#25 DONE 0.1s
+
+#26 [paymentservice internal] load .dockerignore
+#26 transferring context: 53B done
+#26 DONE 0.1s
+
+#27 [cartservice internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0.100-noble@sha256:c7445f141c04f1a6b454181bd098dcfa606c61ba0bd213d0a702489e5bd4cd71
+#27 DONE 0.5s
+
+#28 [cartservice internal] load metadata for mcr.microsoft.com/dotnet/runtime-deps:10.0.0-noble-chiseled@sha256:b857c8cb8d929183cfe4c6dd9994abba92a2639dd2dbaf06005379f815991604
+#28 DONE 0.5s
+
+#29 [cartservice internal] load .dockerignore
+#29 transferring context: 92B done
+#29 DONE 0.1s
+
+#30 [paymentservice internal] load build context
+#30 transferring context: 536B done
+#30 DONE 0.1s
+
+#31 [adservice stage-1 1/3] FROM docker.io/library/eclipse-temurin:25.0.4_7-jre-alpine@sha256:3137541deb3cac6626b5d9a4a2187bc0d6a34312f858bd2c67dd01e732e6b682
+#31 resolve docker.io/library/eclipse-temurin:25.0.4_7-jre-alpine@sha256:3137541deb3cac6626b5d9a4a2187bc0d6a34312f858bd2c67dd01e732e6b682 0.4s done
+#31 DONE 0.4s
+
+#32 [currencyservice internal] load build context
+#32 transferring context: 602B done
+#32 DONE 0.1s
+
+#33 [adservice builder 1/9] FROM docker.io/library/eclipse-temurin:25.0.4_7-jdk-noble@sha256:534968c051301957beae735e7ba1db54d99ddecf08746d3b9d4f318cc132dbc3
+#33 resolve docker.io/library/eclipse-temurin:25.0.4_7-jdk-noble@sha256:534968c051301957beae735e7ba1db54d99ddecf08746d3b9d4f318cc132dbc3 0.4s done
+#33 DONE 0.5s
+
+#34 [cartservice internal] load build context
+#34 DONE 0.0s
+
+#6 [productcatalogservice internal] load metadata for gcr.io/distroless/static:latest
+#6 DONE 0.8s
+
+#35 [checkoutservice internal] load .dockerignore
+#35 ...
+
+#36 [emailservice base 1/1] FROM docker.io/library/python:3.14.7-alpine@sha256:05b2b8b732ecd268fee8727a369f936f022d1321b59befd13c30ede22769dcdc
+#36 resolve docker.io/library/python:3.14.7-alpine@sha256:05b2b8b732ecd268fee8727a369f936f022d1321b59befd13c30ede22769dcdc 0.3s done
+#36 DONE 0.4s
+
+#16 [adservice internal] load build context
+#16 transferring context: 811B done
+#16 DONE 0.0s
+
+#37 [productcatalogservice internal] load .dockerignore
+#37 transferring context: 48B done
+#37 DONE 0.1s
+
+#35 [checkoutservice internal] load .dockerignore
+#35 transferring context: 48B done
+#35 DONE 0.2s
+
+#38 [shippingservice internal] load .dockerignore
+#38 transferring context: 48B done
+#38 DONE 0.2s
+
+#39 [currencyservice stage-1 1/5] FROM docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b
+#39 resolve docker.io/library/alpine:3.24.1@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b 0.3s done
+#39 DONE 0.4s
+
+#40 [currencyservice builder 1/5] FROM docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf
+#40 resolve docker.io/library/node:24.20.0-alpine@sha256:e67514e5d0f6c46656005e1b693b2ec9d52e80b641307de684d4a015ba7a4eaf 0.3s done
+#40 DONE 0.4s
+
+#41 [frontend internal] load .dockerignore
+#41 transferring context: 48B done
+#41 DONE 0.2s
+
+#42 [cartservice builder 1/6] FROM mcr.microsoft.com/dotnet/sdk:10.0.100-noble@sha256:c7445f141c04f1a6b454181bd098dcfa606c61ba0bd213d0a702489e5bd4cd71
+#42 resolve mcr.microsoft.com/dotnet/sdk:10.0.100-noble@sha256:c7445f141c04f1a6b454181bd098dcfa606c61ba0bd213d0a702489e5bd4cd71 0.2s done
+#42 DONE 0.3s
+
+#43 [cartservice stage-1 1/3] FROM mcr.microsoft.com/dotnet/runtime-deps:10.0.0-noble-chiseled@sha256:b857c8cb8d929183cfe4c6dd9994abba92a2639dd2dbaf06005379f815991604
+#43 resolve mcr.microsoft.com/dotnet/runtime-deps:10.0.0-noble-chiseled@sha256:b857c8cb8d929183cfe4c6dd9994abba92a2639dd2dbaf06005379f815991604
+#43 resolve mcr.microsoft.com/dotnet/runtime-deps:10.0.0-noble-chiseled@sha256:b857c8cb8d929183cfe4c6dd9994abba92a2639dd2dbaf06005379f815991604 0.2s done
+#43 DONE 0.3s
+
+#44 [emailservice stage-2 1/4] RUN apk update     && apk add --no-cache libstdc++     && rm -rf /var/cache/apk/*
+#44 CACHED
+
+#45 [emailservice builder 2/3] COPY requirements.txt .
+#45 CACHED
+
+#46 [emailservice stage-2 3/4] COPY --from=builder /usr/local/lib/python3.14/ /usr/local/lib/python3.14/
+#46 CACHED
+
+#47 [emailservice stage-2 2/4] WORKDIR /email_server
+#47 CACHED
+
+#48 [emailservice builder 3/3] RUN pip install -r requirements.txt
+#48 CACHED
+
+#49 [recommendationservice builder 3/3] RUN pip install -r requirements.txt
+#49 CACHED
+
+#50 [recommendationservice stage-2 1/4] RUN apk update     && apk add --no-cache libstdc++     && rm -rf /var/cache/apk/*
+#50 CACHED
+
+#51 [recommendationservice builder 2/3] COPY requirements.txt .
+#51 CACHED
+
+#52 [recommendationservice builder 1/3] RUN apk update     && apk add --no-cache g++ linux-headers     && rm -rf /var/cache/apk/*
+#52 CACHED
+
+#53 [recommendationservice stage-2 3/4] COPY --from=builder /usr/local/lib/python3.14/ /usr/local/lib/python3.14/
+#53 CACHED
+
+#54 [recommendationservice stage-2 2/4] WORKDIR /recommendationservice
+#54 CACHED
+
+#55 [recommendationservice stage-2 4/4] COPY . .
+#55 CACHED
+
+#56 [emailservice stage-2 4/4] COPY . .
+#56 CACHED
+
+#57 [shippingservice internal] load build context
+#57 DONE 0.0s
+
+#58 [adservice builder 7/9] COPY . .
+#58 CACHED
+
+#59 [adservice builder 8/9] RUN chmod +x gradlew
+#59 CACHED
+
+#60 [adservice builder 4/9] COPY gradle gradle
+#60 CACHED
+
+#61 [adservice builder 3/9] COPY [build.gradle, gradlew, ./]
+#61 CACHED
+
+#62 [adservice stage-1 2/3] WORKDIR /app
+#62 CACHED
+
+#63 [adservice builder 5/9] RUN chmod +x gradlew
+#63 CACHED
+
+#64 [adservice builder 6/9] RUN ./gradlew downloadRepos
+#64 CACHED
+
+#65 [adservice builder 9/9] RUN ./gradlew installDist
+#65 CACHED
+
+#66 [adservice builder 2/9] WORKDIR /app
+#66 CACHED
+
+#67 [adservice stage-1 3/3] COPY --from=builder /app .
+#67 CACHED
+
+#68 [paymentservice builder 4/5] COPY package*.json ./
+#68 CACHED
+
+#69 [paymentservice builder 5/5] RUN npm install --only=production
+#69 CACHED
+
+#70 [paymentservice stage-1 4/5] COPY --from=builder /usr/src/app/node_modules ./node_modules
+#70 CACHED
+
+#71 [paymentservice stage-1 5/5] COPY . .
+#71 CACHED
+
+#72 [checkoutservice internal] load build context
+#72 DONE 0.0s
+
+#73 [currencyservice stage-1 4/5] COPY --from=builder /usr/src/app/node_modules ./node_modules
+#73 CACHED
+
+#74 [currencyservice stage-1 3/5] WORKDIR /usr/src/app
+#74 CACHED
+
+#75 [currencyservice builder 2/5] RUN apk add --update --no-cache     python3     make     g++
+#75 CACHED
+
+#76 [currencyservice stage-1 2/5] RUN apk add --no-cache nodejs
+#76 CACHED
+
+#77 [currencyservice builder 3/5] WORKDIR /usr/src/app
+#77 CACHED
+
+#78 [currencyservice builder 4/5] COPY package*.json ./
+#78 CACHED
+
+#79 [currencyservice builder 5/5] RUN npm install --only=production
+#79 CACHED
+
+#80 [currencyservice stage-1 5/5] COPY . .
+#80 CACHED
+
+#34 [cartservice internal] load build context
+#34 transferring context: 569B done
+#34 DONE 0.0s
+
+#81 [currencyservice] exporting to image
+#81 exporting layers
+#81 ...
+
+#82 [cartservice builder 5/6] COPY . .
+#82 CACHED
+
+#83 [cartservice builder 2/6] WORKDIR /app
+#83 CACHED
+
+#84 [cartservice builder 4/6] RUN dotnet restore cartservice.csproj     -a amd64
+#84 CACHED
+
+#85 [cartservice builder 6/6] RUN dotnet publish cartservice.csproj     -p:PublishSingleFile=true     -a amd64     --self-contained true     -p:PublishTrimmed=true     -p:TrimMode=full     -c release     -o /cartservice
+#85 CACHED
+
+#86 [cartservice builder 3/6] COPY cartservice.csproj .
+#86 CACHED
+
+#87 [cartservice stage-1 2/3] WORKDIR /app
+#87 CACHED
+
+#88 [frontend internal] load build context
+#88 transferring context: 3.78kB done
+#88 DONE 0.1s
+
+#89 [productcatalogservice internal] load build context
+#89 transferring context: 470B done
+#89 DONE 0.1s
+
+#90 [cartservice stage-1 3/3] COPY --from=builder /cartservice .
+#90 CACHED
+
+#81 [currencyservice] exporting to image
+#81 exporting layers done
+#81 exporting manifest sha256:7d46a886df70127033731b58c4d74fd832038906237d10cc823277b0c8812a24
+#81 exporting manifest sha256:7d46a886df70127033731b58c4d74fd832038906237d10cc823277b0c8812a24 0.1s done
+#81 exporting config sha256:95ceb67a54a62366604b4db07e256d74f1806c2d494bd1b5a2eb43ff7f4da26d 0.1s done
+#81 ...
+
+#91 [shippingservice stage-1 1/3] FROM gcr.io/distroless/static:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a
+#91 resolve gcr.io/distroless/static:latest@sha256:4c2cd1dee442c9a99924a378c7c126fac8fef14771579ef567c3f2bdd7a5122a 0.4s done
+#91 DONE 0.4s
+
+#92 [shippingservice builder 1/6] FROM docker.io/library/golang:1.27.0-alpine@sha256:4c9fe60190a2a3350ddc51de80d0224b8a6698d12bdfc999fee45ea9d6c46dbc
+#92 resolve docker.io/library/golang:1.27.0-alpine@sha256:4c9fe60190a2a3350ddc51de80d0224b8a6698d12bdfc999fee45ea9d6c46dbc 0.5s done
+#92 DONE 0.5s
+
+#57 [shippingservice internal] load build context
+#57 transferring context: 417B done
+#57 DONE 0.2s
+
+#93 [frontend builder 3/6] COPY go.mod go.sum ./
+#93 CACHED
+
+#94 [frontend stage-1 4/5] COPY ./templates ./templates
+#94 CACHED
+
+#95 [frontend builder 6/6] RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /go/bin/frontend .
+#95 CACHED
+
+#96 [frontend stage-1 3/5] COPY --from=builder /go/bin/frontend /src/server
+#96 CACHED
+
+#97 [frontend builder 4/6] RUN go mod download
+#97 CACHED
+
+#98 [frontend builder 5/6] COPY . .
+#98 CACHED
+
+#99 [productcatalogservice builder 4/6] RUN go mod download
+#99 CACHED
+
+#100 [productcatalogservice builder 3/6] COPY go.mod go.sum ./
+#100 CACHED
+
+#101 [frontend stage-1 2/3] WORKDIR /src
+#101 CACHED
+
+#102 [productcatalogservice stage-1 3/4] COPY --from=builder /productcatalogservice ./server
+#102 CACHED
+
+#103 [productcatalogservice builder 6/6] RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /productcatalogservice .
+#103 CACHED
+
+#104 [productcatalogservice builder 5/6] COPY . .
+#104 CACHED
+
+#105 [frontend builder 2/6] WORKDIR /src
+#105 CACHED
+
+#106 [frontend stage-1 5/5] COPY ./static ./static
+#106 CACHED
+
+#107 [productcatalogservice stage-1 4/4] COPY products.json .
+#107 CACHED
+
+#72 [checkoutservice internal] load build context
+#72 transferring context: 414B done
+#72 DONE 0.3s
+
+#108 [frontend] exporting to image
+#108 exporting layers done
+#108 exporting manifest sha256:3d6332446ab1221dd79fe32336c797b044d52ef00463abc6ca6f128e143a8fd1
+#108 ...
+
+#109 [shippingservice builder 4/6] RUN go mod download
+#109 CACHED
+
+#110 [shippingservice builder 5/6] COPY . .
+#110 CACHED
+
+#111 [shippingservice builder 3/6] COPY go.mod go.sum ./
+#111 CACHED
+
+#112 [shippingservice builder 6/6] RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /go/bin/shippingservice .
+#112 CACHED
+
+#113 [shippingservice stage-1 3/3] COPY --from=builder /go/bin/shippingservice /src/shippingservice
+#113 CACHED
+
+#105 [checkoutservice builder 2/6] WORKDIR /src
+#105 CACHED
+
+#114 [checkoutservice builder 5/6] COPY . .
+#114 CACHED
+
+#101 [checkoutservice stage-1 2/3] WORKDIR /src
+#101 CACHED
+
+#115 [checkoutservice builder 3/6] COPY go.mod go.sum ./
+#115 CACHED
+
+#116 [checkoutservice builder 4/6] RUN go mod download
+#116 CACHED
+
+#117 [checkoutservice builder 6/6] RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" -gcflags="${SKAFFOLD_GO_GCFLAGS}" -o /checkoutservice .
+#117 CACHED
+
+#118 [checkoutservice stage-1 3/3] COPY --from=builder /checkoutservice /src/checkoutservice
+#118 CACHED
+
+#108 [frontend] exporting to image
+#108 exporting manifest sha256:3d6332446ab1221dd79fe32336c797b044d52ef00463abc6ca6f128e143a8fd1 0.1s done
+#108 exporting config sha256:8683b3c4fb0f499785490451162d19cc701433191bf20cb0e28478222dff08ef 0.1s done
+#108 ...
+
+#119 [recommendationservice] exporting to image
+#119 exporting layers done
+#119 exporting manifest sha256:b312cd97814358b8a66650ad20aa6ddf3c9be2bfd33f2c53b7fd32939de69f7a 0.0s done
+#119 exporting config sha256:0cea4e8be787ac12b60b5d7e295fd852f6365422940c829dd5873b502097abb4 0.1s done
+#119 exporting attestation manifest sha256:9b8d34e7204053fe33587276bae46ae96978a574f4af9c296b8ddef2a2838426 0.4s done
+#119 exporting manifest list sha256:a2723843b44d422939c7c08c12e4f56f875297ee2b92151de78371c652ccbba3 0.3s done
+#119 naming to docker.io/library/sq-system-test-recommendationservice:latest 0.1s done
+#119 unpacking to docker.io/library/sq-system-test-recommendationservice:latest 0.2s done
+#119 DONE 1.4s
+
+#108 [frontend] exporting to image
+#108 exporting attestation manifest sha256:174e9eed009dfb763388ec15c130d137130cc41c34858fdd1c22503430a4f38f
+#108 ...
+
+#120 [emailservice] exporting to image
+#120 exporting layers done
+#120 exporting manifest sha256:cd25c786cb155af2678e83cabf64131fc84da6f90e97b6b4022ce1213909fe7b 0.1s done
+#120 exporting config sha256:a5e8e51389aafb65caeeedd8bb14947759751125da7345fec517717d5a5defc1 0.1s done
+#120 exporting attestation manifest sha256:9d77d88deea1f69ee89f118c98a486f7eaf04696e1e3ebf558fc04596aef554a 0.5s done
+#120 exporting manifest list sha256:69491becbb7cdd36d7772c04059f46af56dab088b62585d8b46ced2819ca026b 0.2s done
+#120 naming to docker.io/library/sq-system-test-emailservice:latest 0.1s done
+#120 unpacking to docker.io/library/sq-system-test-emailservice:latest 0.2s done
+#120 DONE 1.5s
+
+#121 [paymentservice] exporting to image
+#121 exporting layers done
+#121 exporting manifest sha256:f5008942a522e82e0dd0281832f5ce952f00edf075d3e55cb55f46368bf425d8 0.1s done
+#121 exporting config sha256:09ae000f285f3b459272cabe49b8f08f1334fe112f1314e09e275b8ae6a1e3ba 0.1s done
+#121 exporting attestation manifest sha256:3b035861d0dde1a095a587a4e84fd5d9aa8af40df16fe300b40adca369faa437 0.5s done
+#121 exporting manifest list sha256:4def8ebff0c88df96c92971d6d4c8c0e67e86e9b391bf146bc352837873fb2c5 0.2s done
+#121 naming to docker.io/library/sq-system-test-paymentservice:latest 0.1s done
+#121 unpacking to docker.io/library/sq-system-test-paymentservice:latest 0.2s done
+#121 DONE 1.4s
+
+#122 [adservice] exporting to image
+#122 exporting layers done
+#122 exporting manifest sha256:674d33930689b3017b1012c131aa499377a1f99c1c075930df95e7d3f1ceed1e 0.1s done
+#122 exporting config sha256:5f0b45bccb1533f727bb7a50251fdcedad73805a7943edda6499d72b5e714549 0.0s done
+#122 exporting attestation manifest sha256:52c47543c615cb1c1d0ad9cbf237cb9b8f37e55392a2fafd44b1c1321d66eef1 0.5s done
+#122 exporting manifest list sha256:e566037f32e61cab347ab0822416c5fe8ce819c4dab69414d2c75b9d816352fe 0.2s done
+#122 naming to docker.io/library/sq-system-test-adservice:latest 0.1s done
+#122 unpacking to docker.io/library/sq-system-test-adservice:latest 0.2s done
+#122 DONE 1.5s
+
+#81 [currencyservice] exporting to image
+#81 exporting attestation manifest sha256:28e4bd815e2a99699756467350ef976f8f82a554d471e71a02ec81555b42e019 0.4s done
+#81 exporting manifest list sha256:db07acfdb18c17f5dd6e6d31f1891f869e8aab0ec1812f1306df5a568a1b5ade 0.2s done
+#81 naming to docker.io/library/sq-system-test-currencyservice:latest 0.1s done
+#81 unpacking to docker.io/library/sq-system-test-currencyservice:latest 0.2s done
+#81 DONE 1.5s
+
+#123 [checkoutservice] exporting to image
+#123 exporting layers done
+#123 exporting manifest sha256:e2ea0fa98fe3bec45e70ae6a45b217c5b706a78a75d6c950f8cb355007b89a5f 0.1s done
+#123 exporting config sha256:df14d806c0846362c9dbd347a6f9cf70ee73b8504dea5baa799206a02ece3176 0.1s done
+#123 exporting attestation manifest sha256:26cec8509fc2d876a619b2011f20223570b7ecd0a0c0da8ad5b96e572c31e90b
+#123 ...
+
+#124 [cartservice] exporting to image
+#124 exporting layers done
+#124 exporting manifest sha256:48838c9c3fc94560fd5102cc38c6d5e71e80fdc85c3ac9638d74a8cb0e2c460f 0.1s done
+#124 exporting config sha256:a3366614ea85c1465c9815125099c114eee3b45687fce2aa72591564f1b0f96f 0.1s done
+#124 exporting attestation manifest sha256:6e3507fac85b833a0bb4d450b9b536e6f53af5c958e4a8dbc6f00a2c7f7b0d8a 0.5s done
+#124 exporting manifest list sha256:a6e6e3ca5bcb394be13f000588ff4c131641b6cccc7f364bc9452d10fe4adc4d 0.2s done
+#124 naming to docker.io/library/sq-system-test-cartservice:latest 0.1s done
+#124 unpacking to docker.io/library/sq-system-test-cartservice:latest 0.3s done
+#124 DONE 1.7s
+
+#125 [shippingservice] exporting to image
+#125 exporting layers done
+#125 exporting manifest sha256:43026279f2b60d0e457fe955d200c059c7870fe37d966f6590e645385d0e9e0d 0.1s done
+#125 exporting config sha256:f8efe9212cd415e899c5190b460b85ab28222aaca7758ab2141bfb02ab9adcad 0.1s done
+#125 exporting attestation manifest sha256:6297e2a1ef8be9ca59ac6742c639a97ade30bd5050ad9e38734910258f5f1def 0.8s done
+#125 exporting manifest list sha256:d637bb125208fee263d519d5583e19cd4403f5e15fa2929833953c7848d65ea0
+#125 exporting manifest list sha256:d637bb125208fee263d519d5583e19cd4403f5e15fa2929833953c7848d65ea0 0.2s done
+#125 naming to docker.io/library/sq-system-test-shippingservice:latest 0.0s done
+#125 unpacking to docker.io/library/sq-system-test-shippingservice:latest
+#125 ...
+
+#108 [frontend] exporting to image
+#108 exporting attestation manifest sha256:174e9eed009dfb763388ec15c130d137130cc41c34858fdd1c22503430a4f38f 0.7s done
+#108 exporting manifest list sha256:a5373e7a45516f26a1848c8e9f9c3adab28eb75ddc7599f9ff5148cb56d7d3dc 0.3s done
+#108 naming to docker.io/library/sq-system-test-frontend:latest 0.1s done
+#108 unpacking to docker.io/library/sq-system-test-frontend:latest 0.1s done
+#108 DONE 1.7s
+
+#126 [productcatalogservice] exporting to image
+#126 exporting layers done
+#126 exporting manifest sha256:2272f22c51019140e907e6d0470d6fcdef848a840b724d9bddb065439187701c 0.1s done
+#126 exporting config sha256:572dc18ad6680b0d9eff59301aa645aa993e36b3b4d890ad1348c3bfff76e7b6 0.1s done
+#126 exporting attestation manifest sha256:6baf9ef1e25b9021d083320698ebd5536eb9b74a7b638a0d9cd3b460d70154c9 0.7s done
+#126 exporting manifest list sha256:e8a7c3fc6b2202c37c9a3f6499972346fb15b9f5f403331fab85eb7ff0319f2b 0.3s done
+#126 naming to docker.io/library/sq-system-test-productcatalogservice:latest 0.1s done
+#126 unpacking to docker.io/library/sq-system-test-productcatalogservice:latest 0.1s done
+#126 DONE 1.7s
+
+#125 [shippingservice] exporting to image
+#125 unpacking to docker.io/library/sq-system-test-shippingservice:latest 0.1s done
+#125 DONE 1.5s
+
+#123 [checkoutservice] exporting to image
+#123 exporting attestation manifest sha256:26cec8509fc2d876a619b2011f20223570b7ecd0a0c0da8ad5b96e572c31e90b 0.8s done
+#123 exporting manifest list sha256:9966a3e569a131b67993e00c604503fcf6f0b296bb2e626cbe8261f7ab576204 0.1s done
+#123 naming to docker.io/library/sq-system-test-checkoutservice:latest 0.0s done
+#123 unpacking to docker.io/library/sq-system-test-checkoutservice:latest 0.1s done
+#123 DONE 1.5s
+
+#127 [recommendationservice] resolving provenance for metadata file
+#127 ...
+
+#128 [checkoutservice] resolving provenance for metadata file
+#128 DONE 0.3s
+
+#127 [recommendationservice] resolving provenance for metadata file
+#127 DONE 1.2s
+
+#129 [paymentservice] resolving provenance for metadata file
+#129 DONE 1.1s
+
+#130 [productcatalogservice] resolving provenance for metadata file
+#130 DONE 0.1s
+
+#131 [shippingservice] resolving provenance for metadata file
+#131 DONE 0.6s
+
+#132 [currencyservice] resolving provenance for metadata file
+#132 DONE 0.8s
+
+#133 [frontend] resolving provenance for metadata file
+#133 DONE 0.4s
+
+#134 [cartservice] resolving provenance for metadata file
+#134 DONE 0.7s
+
+#135 [adservice] resolving provenance for metadata file
+#135 DONE 1.0s
+
+#136 [emailservice] resolving provenance for metadata file
+#136 DONE 0.0s
+ Image sq-system-test-cartservice Built 
+ Image sq-system-test-currencyservice Built 
+ Image sq-system-test-emailservice Built 
+ Image sq-system-test-productcatalogservice Built 
+ Image sq-system-test-checkoutservice Built 
+ Image sq-system-test-recommendationservice Built 
+ Image sq-system-test-adservice Built 
+ Image sq-system-test-shippingservice Built 
+ Image sq-system-test-paymentservice Built 
+ Image sq-system-test-frontend Built 
+ Network sq-system-test_default Creating 
+ Network sq-system-test_default Created 
+ Volume sq-system-test_redis-data Creating 
+ Volume sq-system-test_redis-data Created 
+ Container sq-system-test-emailservice-1 Creating 
+ Container sq-system-test-adservice-1 Creating 
+ Container sq-system-test-redis-cart-1 Creating 
+ Container sq-system-test-paymentservice-1 Creating 
+ Container sq-system-test-currencyservice-1 Creating 
+ Container sq-system-test-shippingservice-1 Creating 
+ Container sq-system-test-productcatalogservice-1 Creating 
+ Container sq-system-test-currencyservice-1 Created 
+ Container sq-system-test-paymentservice-1 Created 
+ Container sq-system-test-shippingservice-1 Created 
+ Container sq-system-test-adservice-1 Created 
+ Container sq-system-test-emailservice-1 Created 
+ Container sq-system-test-productcatalogservice-1 Created 
+ Container sq-system-test-recommendationservice-1 Creating 
+ Container sq-system-test-redis-cart-1 Created 
+ Container sq-system-test-cartservice-1 Creating 
+ Container sq-system-test-cartservice-1 Created 
+ Container sq-system-test-checkoutservice-1 Creating 
+ Container sq-system-test-recommendationservice-1 Created 
+ Container sq-system-test-checkoutservice-1 Created 
+ Container sq-system-test-frontend-1 Creating 
+ Container sq-system-test-frontend-1 Created 
+ Container sq-system-test-productcatalogservice-1 Starting 
+ Container sq-system-test-currencyservice-1 Starting 
+ Container sq-system-test-emailservice-1 Starting 
+ Container sq-system-test-adservice-1 Starting 
+ Container sq-system-test-paymentservice-1 Starting 
+ Container sq-system-test-shippingservice-1 Starting 
+ Container sq-system-test-redis-cart-1 Starting 
+ Container sq-system-test-emailservice-1 Started 
+ Container sq-system-test-redis-cart-1 Started 
+ Container sq-system-test-redis-cart-1 Waiting 
+ Container sq-system-test-adservice-1 Started 
+ Container sq-system-test-productcatalogservice-1 Started 
+ Container sq-system-test-recommendationservice-1 Starting 
+ Container sq-system-test-currencyservice-1 Started 
+ Container sq-system-test-paymentservice-1 Started 
+ Container sq-system-test-shippingservice-1 Started 
+ Container sq-system-test-recommendationservice-1 Started 
+ Container sq-system-test-redis-cart-1 Healthy 
+ Container sq-system-test-cartservice-1 Starting 
+ Container sq-system-test-cartservice-1 Started 
+ Container sq-system-test-checkoutservice-1 Starting 
+ Container sq-system-test-checkoutservice-1 Started 
+ Container sq-system-test-frontend-1 Starting 
+ Container sq-system-test-frontend-1 Started 
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-8.3.4, pluggy-1.7.0 -- /home/julian/Projects/sq-team-a/online-boutique/system-test/.venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/julian/Projects/sq-team-a/online-boutique/system-test
+configfile: pytest.ini
+collecting ... collected 47 items
+
+test_catalog_and_cart.py::test_home_lists_every_product_with_name_and_usd_price PASSED [  2%]
+test_catalog_and_cart.py::test_every_product_page_shows_name_description_price_and_add_button PASSED [  4%]
+test_catalog_and_cart.py::test_unknown_product_shows_an_error_and_no_product PASSED [  6%]
+test_catalog_and_cart.py::test_valid_quantities_are_added_and_shown[TC-SYS-04] PASSED [  8%]
+test_catalog_and_cart.py::test_valid_quantities_are_added_and_shown[TC-SYS-05] PASSED [ 10%]
+test_catalog_and_cart.py::test_invalid_quantities_are_rejected_and_cart_is_unchanged[TC-SYS-06] PASSED [ 12%]
+test_catalog_and_cart.py::test_invalid_quantities_are_rejected_and_cart_is_unchanged[TC-SYS-07] PASSED [ 14%]
+test_catalog_and_cart.py::test_invalid_quantities_are_rejected_and_cart_is_unchanged[TC-SYS-08] PASSED [ 17%]
+test_catalog_and_cart.py::test_adding_the_same_product_accumulates_quantity PASSED [ 19%]
+test_catalog_and_cart.py::test_accumulation_beyond_ten_units_is_accepted PASSED [ 21%]
+test_catalog_and_cart.py::test_carts_are_independent_per_session PASSED  [ 23%]
+test_catalog_and_cart.py::test_cart_line_shows_name_sku_quantity_and_subtotal PASSED [ 25%]
+test_catalog_and_cart.py::test_cart_shipping_and_total PASSED            [ 27%]
+test_catalog_and_cart.py::test_empty_cart_shows_message_and_no_checkout PASSED [ 29%]
+test_catalog_and_cart.py::test_cart_persists_across_visits_of_the_same_session PASSED [ 31%]
+test_catalog_and_cart.py::test_cart_total_in_yen_after_changing_currency_with_items PASSED [ 34%]
+test_catalog_and_cart.py::test_empty_cart_removes_every_item_and_returns_home PASSED [ 36%]
+test_catalog_and_cart.py::test_emptying_an_empty_cart_is_harmless PASSED [ 38%]
+test_checkout.py::test_valid_order_completes_with_total_and_empties_the_cart PASSED [ 40%]
+test_checkout.py::test_mastercard_is_accepted PASSED                     [ 42%]
+test_checkout.py::test_order_is_paid_in_the_selected_currency PASSED     [ 44%]
+test_checkout.py::test_confirmation_email_is_sent_exactly_once PASSED    [ 46%]
+test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-29] PASSED [ 48%]
+test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-30] PASSED [ 51%]
+test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-31] FAILED [ 53%]
+test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-32] PASSED [ 55%]
+test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-33] PASSED [ 57%]
+test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-34] FAILED [ 59%]
+test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-35] PASSED [ 61%]
+test_checkout.py::test_boundary_values_inside_the_valid_class_are_accepted[TC-SYS-36] PASSED [ 63%]
+test_checkout.py::test_boundary_values_inside_the_valid_class_are_accepted[TC-SYS-37] FAILED [ 65%]
+test_checkout.py::test_card_brand_other_than_visa_or_mastercard_is_rejected PASSED [ 68%]
+test_checkout.py::test_card_expiry_boundary[TC-SYS-39] PASSED            [ 70%]
+test_checkout.py::test_card_expiry_boundary[TC-SYS-40] PASSED            [ 72%]
+test_checkout.py::test_checkout_with_an_empty_cart_is_rejected FAILED    [ 74%]
+test_checkout.py::test_scenario_failed_payment_keeps_cart_then_retry_succeeds PASSED [ 76%]
+test_checkout.py::test_expiration_month_selector_names_match_their_values FAILED [ 78%]
+test_currency.py::test_selected_currency_applies_to_every_price_and_persists[TC-SYS-19] PASSED [ 80%]
+test_currency.py::test_selected_currency_applies_to_every_price_and_persists[TC-SYS-20] PASSED [ 82%]
+test_currency.py::test_selected_currency_applies_to_every_price_and_persists[TC-SYS-21] PASSED [ 85%]
+test_currency.py::test_currency_not_offered_is_rejected_and_currency_is_unchanged[TC-SYS-22] PASSED [ 87%]
+test_currency.py::test_currency_not_offered_is_rejected_and_currency_is_unchanged[TC-SYS-23] PASSED [ 89%]
+test_currency.py::test_currency_not_offered_is_rejected_and_currency_is_unchanged[TC-SYS-24] FAILED [ 91%]
+test_ui_scenarios.py::test_u1_a_visitor_buys_sunglasses PASSED           [ 93%]
+test_ui_scenarios.py::test_u2_currency_cart_failed_payment_and_recovery PASSED [ 95%]
+test_ui_scenarios.py::test_u3_unaccepted_card_brand_shows_an_error PASSED [ 97%]
+test_ui_scenarios.py::test_u4_expiration_month_twelve_is_labelled_december FAILED [100%]
+
+=================================== FAILURES ===================================
+_______ test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-31] _______
+
+shop = <conftest.Shop object at 0x7862f7d11010>, field = 'zip_code'
+value = '123'
+
+    @pytest.mark.fr("FR-19")
+    @pytest.mark.parametrize("field, value", INVALID_FIELDS,
+                             ids=[f"TC-SYS-{n}" for n in range(29, 29 + len(INVALID_FIELDS))])
+    def test_invalid_field_is_rejected_and_nothing_is_charged(shop, field, value):
+        units = with_items(shop)
+        response = shop.checkout(**{field: value})
+>       assert_rejected(shop, response, units, status=422)
+
+test_checkout.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+shop = <conftest.Shop object at 0x7862f7d11010>, response = <Response [200]>
+units = {'6E92ZMYYFZ': 1, 'OLJCESPC7Z': 2}, status = 422
+
+    def assert_rejected(shop, response, units, status=None):
+        """Rechazo: página de error, ningún pedido y carrito intacto (el cobro no ocurrió)."""
+>       assert error_page(response)[0] and order_page(response.text) is None
+E       assert (False)
+
+test_checkout.py:23: AssertionError
+_______ test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-34] _______
+
+shop = <conftest.Shop object at 0x7862f7d37b10>, field = 'credit_card_cvv'
+value = '12'
+
+    @pytest.mark.fr("FR-19")
+    @pytest.mark.parametrize("field, value", INVALID_FIELDS,
+                             ids=[f"TC-SYS-{n}" for n in range(29, 29 + len(INVALID_FIELDS))])
+    def test_invalid_field_is_rejected_and_nothing_is_charged(shop, field, value):
+        units = with_items(shop)
+        response = shop.checkout(**{field: value})
+>       assert_rejected(shop, response, units, status=422)
+
+test_checkout.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+shop = <conftest.Shop object at 0x7862f7d37b10>, response = <Response [200]>
+units = {'6E92ZMYYFZ': 1, 'OLJCESPC7Z': 2}, status = 422
+
+    def assert_rejected(shop, response, units, status=None):
+        """Rechazo: página de error, ningún pedido y carrito intacto (el cobro no ocurrió)."""
+>       assert error_page(response)[0] and order_page(response.text) is None
+E       assert (False)
+
+test_checkout.py:23: AssertionError
+_____ test_boundary_values_inside_the_valid_class_are_accepted[TC-SYS-37] ______
+
+shop = <conftest.Shop object at 0x7862f7d51950>, field = 'credit_card_cvv'
+value = '000'
+
+    @pytest.mark.fr("FR-19")
+    @pytest.mark.parametrize("field, value", VALID_BOUNDARIES, ids=["TC-SYS-36", "TC-SYS-37"])
+    def test_boundary_values_inside_the_valid_class_are_accepted(shop, field, value):
+        with_items(shop)
+>       assert order_page(shop.checkout(**{field: value}).text) is not None
+E       assert None is not None
+E        +  where None = order_page('\n    \n<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">\n    <meta http-equiv="X-UA-Compatible" content="ie=edge">\n    <title>\n        \n        Online Boutique\n        \n    </title>\n    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB"\n        crossorigin="anonymous">\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">\n    <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />\n    <link rel="stylesheet" type="text/css" href="/static/styles/styles.css">\n    <link rel="stylesheet" type="text/css" href="/static/styles/cart.css">\n    <link rel="stylesheet" type="text/css" href="/static/styles/order.css">\n    <link rel="styl...          </div>\n        </div>\n    </main>\n\n    \n\n<footer class="py-5">\n    <div class="footer-top">\n        <div class="container footer-social">\n            <p class="footer-text">This website is hosted for demo purposes only. It is not an actual shop. This is not a Google product.</p>\n            <p class="footer-text">© 2020-2026 Google LLC (<a href="https://github.com/GoogleCloudPlatform/microservices-demo">Source Code</a>)</p>\n            <p class="footer-text">\n                <small>\n                    session-id: 98575f8f-f52c-4844-a129-7d0e34ee545c — \n                    request-id: 777d627c-0126-4c71-b24d-c975ff9254ff\n                </small>\n                <br/>\n                <small>\n                    \n                    Deployment details are still loading.\n                    Try refreshing this page.\n                    \n                </small>\n            </p>\n        </div>\n    </div>\n</footer>\n<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"\n    integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous">\n</script>\n</body>\n\n</html>\n\n    ')
+E        +    where '\n    \n<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">\n    <meta http-equiv="X-UA-Compatible" content="ie=edge">\n    <title>\n        \n        Online Boutique\n        \n    </title>\n    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB"\n        crossorigin="anonymous">\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">\n    <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />\n    <link rel="stylesheet" type="text/css" href="/static/styles/styles.css">\n    <link rel="stylesheet" type="text/css" href="/static/styles/cart.css">\n    <link rel="stylesheet" type="text/css" href="/static/styles/order.css">\n    <link rel="styl...          </div>\n        </div>\n    </main>\n\n    \n\n<footer class="py-5">\n    <div class="footer-top">\n        <div class="container footer-social">\n            <p class="footer-text">This website is hosted for demo purposes only. It is not an actual shop. This is not a Google product.</p>\n            <p class="footer-text">© 2020-2026 Google LLC (<a href="https://github.com/GoogleCloudPlatform/microservices-demo">Source Code</a>)</p>\n            <p class="footer-text">\n                <small>\n                    session-id: 98575f8f-f52c-4844-a129-7d0e34ee545c — \n                    request-id: 777d627c-0126-4c71-b24d-c975ff9254ff\n                </small>\n                <br/>\n                <small>\n                    \n                    Deployment details are still loading.\n                    Try refreshing this page.\n                    \n                </small>\n            </p>\n        </div>\n    </div>\n</footer>\n<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"\n    integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous">\n</script>\n</body>\n\n</html>\n\n    ' = <Response [422]>.text
+E        +      where <Response [422]> = checkout(**{'credit_card_cvv': '000'})
+E        +        where checkout = <conftest.Shop object at 0x7862f7d51950>.checkout
+
+test_checkout.py:88: AssertionError
+_________________ test_checkout_with_an_empty_cart_is_rejected _________________
+
+shop = <conftest.Shop object at 0x7862f7d526c0>
+
+    @pytest.mark.fr("FR-22")
+    def test_checkout_with_an_empty_cart_is_rejected(shop):                   # TC-SYS-41
+        response = shop.checkout()
+>       assert order_page(response.text) is None and response.status_code >= 400
+E       assert ({'confirmation': '62ccd4b0-f83d-11f1-b411-3a750a53e507', 'total_paid': Decimal('0.00'), 'tracking': 'WF-44232-226132054'} is None)
+E        +  where {'confirmation': '62ccd4b0-f83d-11f1-b411-3a750a53e507', 'total_paid': Decimal('0.00'), 'tracking': 'WF-44232-226132054'} = order_page('\n\n    \n<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">\n    <meta http-equiv="X-UA-Compatible" content="ie=edge">\n    <title>\n        \n        Online Boutique\n        \n    </title>\n    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB"\n        crossorigin="anonymous">\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">\n    <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />\n    <link rel="stylesheet" type="text/css" href="/static/styles/styles.css">\n    <link rel="stylesheet" type="text/css" href="/static/styles/cart.css">\n    <link rel="stylesheet" type="text/css" href="/static/styles/order.css">\n    <link rel="st...</div>\n</section>\n\n        \n\n    </main>\n\n    \n\n<footer class="py-5">\n    <div class="footer-top">\n        <div class="container footer-social">\n            <p class="footer-text">This website is hosted for demo purposes only. It is not an actual shop. This is not a Google product.</p>\n            <p class="footer-text">© 2020-2026 Google LLC (<a href="https://github.com/GoogleCloudPlatform/microservices-demo">Source Code</a>)</p>\n            <p class="footer-text">\n                <small>\n                    session-id: da4539b5-b841-46bf-8a0c-1b04681a5d57 — \n                    request-id: 2f774827-7865-40ed-8a50-314a85e5610d\n                </small>\n                <br/>\n                <small>\n                    \n                    Deployment details are still loading.\n                    Try refreshing this page.\n                    \n                </small>\n            </p>\n        </div>\n    </div>\n</footer>\n<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"\n    integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous">\n</script>\n</body>\n\n</html>\n\n    ')
+E        +    where '\n\n    \n<!DOCTYPE html>\n<html lang="en">\n\n<head>\n    <meta charset="UTF-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">\n    <meta http-equiv="X-UA-Compatible" content="ie=edge">\n    <title>\n        \n        Online Boutique\n        \n    </title>\n    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-WskhaSGFgHYWDcbwN70/dfYBj47jz9qbsMId/iRN3ewGhXQFZCSftd1LZCfmhktB"\n        crossorigin="anonymous">\n    <link rel="preconnect" href="https://fonts.googleapis.com">\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">\n    <link href="https://fonts.googleapis.com/css2?family=Google+Symbols:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />\n    <link rel="stylesheet" type="text/css" href="/static/styles/styles.css">\n    <link rel="stylesheet" type="text/css" href="/static/styles/cart.css">\n    <link rel="stylesheet" type="text/css" href="/static/styles/order.css">\n    <link rel="st...</div>\n</section>\n\n        \n\n    </main>\n\n    \n\n<footer class="py-5">\n    <div class="footer-top">\n        <div class="container footer-social">\n            <p class="footer-text">This website is hosted for demo purposes only. It is not an actual shop. This is not a Google product.</p>\n            <p class="footer-text">© 2020-2026 Google LLC (<a href="https://github.com/GoogleCloudPlatform/microservices-demo">Source Code</a>)</p>\n            <p class="footer-text">\n                <small>\n                    session-id: da4539b5-b841-46bf-8a0c-1b04681a5d57 — \n                    request-id: 2f774827-7865-40ed-8a50-314a85e5610d\n                </small>\n                <br/>\n                <small>\n                    \n                    Deployment details are still loading.\n                    Try refreshing this page.\n                    \n                </small>\n            </p>\n        </div>\n    </div>\n</footer>\n<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"\n    integrity="sha384-smHYKdLADwkXOn1EmN1qk/HfnUcbVRZyYmZ4qpPea6sjB/pTJ0euyQp0Mk8ck+5T" crossorigin="anonymous">\n</script>\n</body>\n\n</html>\n\n    ' = <Response [200]>.text
+
+test_checkout.py:118: AssertionError
+___________ test_expiration_month_selector_names_match_their_values ____________
+
+shop = <conftest.Shop object at 0x7862f7c41720>
+
+    @pytest.mark.fr("FR-23")
+    def test_expiration_month_selector_names_match_their_values(shop):         # TC-SYS-43
+        import calendar
+        shop.add(MUG, 1)
+        from conftest import soup
+        options = {o["value"]: o.text.strip() for o in
+                   soup(shop.get("/cart").text).select("select#credit_card_expiration_month option")}
+>       assert options == {str(n): calendar.month_name[n] for n in range(1, 13)}
+E       AssertionError: assert {'1': 'Januar...January', ...} == {'1': 'Januar...ecember', ...}
+E         
+E         Omitting 11 identical items, use -vv to show
+E         Differing items:
+E         {'12': 'January'} != {'12': 'December'}
+E         
+E         Full diff:
+E           {...
+E         
+E         ...Full output truncated (14 lines hidden), use '-vv' to show
+
+test_checkout.py:145: AssertionError
+__ test_currency_not_offered_is_rejected_and_currency_is_unchanged[TC-SYS-24] __
+
+shop = <conftest.Shop object at 0x7862f7c43fc0>, code = 'AUD'
+
+    @pytest.mark.fr("FR-16")
+    @pytest.mark.parametrize("code", ["XYZ", "", "AUD"], ids=["TC-SYS-22", "TC-SYS-23", "TC-SYS-24"])
+    def test_currency_not_offered_is_rejected_and_currency_is_unchanged(shop, code):
+        response = shop.set_currency(code)
+>       assert response.status_code == 422 and error_page(response)[0]
+E       assert (302 == 422)
+E        +  where 302 = <Response [302]>.status_code
+
+test_currency.py:40: AssertionError
+_____________ test_u4_expiration_month_twelve_is_labelled_december _____________
+
+browser = <selenium.webdriver.chrome.webdriver.WebDriver (session="3a0049a6093cc32bf0a90fc00aedd3b7")>
+
+    @pytest.mark.ui
+    @pytest.mark.fr("FR-23")
+    def test_u4_expiration_month_twelve_is_labelled_december(browser):         # TC-SYS-47 (presentación, navegador)
+        cart_page = HomePage(browser).open().open_product(MUG).add_to_cart(1)
+        select = Select(cart_page.css("select#credit_card_expiration_month"))
+        option = next(o for o in select.options if o.get_attribute("value") == "12")
+>       assert option.text.strip() == "December"
+E       AssertionError: assert 'January' == 'December'
+E         
+E         - December
+E         + January
+
+test_ui_scenarios.py:72: AssertionError
+- generated xml file: /home/julian/Projects/sq-team-a/online-boutique/system-test/reports/junit.xml -
+================================= traceability =================================
+FR-01   2 tests  2 PASS
+FR-02   2 tests  2 PASS
+FR-03   1 tests  1 PASS
+FR-04   5 tests  5 PASS
+FR-05   3 tests  3 PASS
+FR-06   2 tests  2 PASS
+FR-07   5 tests  5 PASS
+FR-08   1 tests  1 PASS
+FR-09   3 tests  3 PASS
+FR-10   4 tests  4 PASS
+FR-11   1 tests  1 PASS
+FR-12   1 tests  1 PASS
+FR-13   3 tests  3 PASS
+FR-14   7 tests  7 PASS
+FR-15   5 tests  5 PASS
+FR-16   3 tests  2 PASS, 1 FAIL
+FR-17   6 tests  6 PASS
+FR-18   4 tests  4 PASS
+FR-19   9 tests  6 PASS, 3 FAIL
+FR-20   7 tests  7 PASS
+FR-21   2 tests  2 PASS
+FR-22   1 tests  1 FAIL
+FR-23   2 tests  2 FAIL
+=========================== short test summary info ============================
+FAILED test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-31]
+FAILED test_checkout.py::test_invalid_field_is_rejected_and_nothing_is_charged[TC-SYS-34]
+FAILED test_checkout.py::test_boundary_values_inside_the_valid_class_are_accepted[TC-SYS-37]
+FAILED test_checkout.py::test_checkout_with_an_empty_cart_is_rejected - asser...
+FAILED test_checkout.py::test_expiration_month_selector_names_match_their_values
+FAILED test_currency.py::test_currency_not_offered_is_rejected_and_currency_is_unchanged[TC-SYS-24]
+FAILED test_ui_scenarios.py::test_u4_expiration_month_twelve_is_labelled_december
+======================== 7 failed, 40 passed in 15.18s =========================
+ Container sq-system-test-frontend-1 Stopping 
+ Container sq-system-test-frontend-1 Stopped 
+ Container sq-system-test-frontend-1 Removing 
+ Container sq-system-test-frontend-1 Removed 
+ Container sq-system-test-adservice-1 Stopping 
+ Container sq-system-test-recommendationservice-1 Stopping 
+ Container sq-system-test-checkoutservice-1 Stopping 
+ Container sq-system-test-checkoutservice-1 Stopped 
+ Container sq-system-test-checkoutservice-1 Removing 
+ Container sq-system-test-checkoutservice-1 Removed 
+ Container sq-system-test-shippingservice-1 Stopping 
+ Container sq-system-test-emailservice-1 Stopping 
+ Container sq-system-test-paymentservice-1 Stopping 
+ Container sq-system-test-currencyservice-1 Stopping 
+ Container sq-system-test-cartservice-1 Stopping 
+ Container sq-system-test-shippingservice-1 Stopped 
+ Container sq-system-test-shippingservice-1 Removing 
+ Container sq-system-test-shippingservice-1 Removed 
+ Container sq-system-test-cartservice-1 Stopped 
+ Container sq-system-test-cartservice-1 Removing 
+ Container sq-system-test-cartservice-1 Removed 
+ Container sq-system-test-redis-cart-1 Stopping 
+ Container sq-system-test-adservice-1 Stopped 
+ Container sq-system-test-adservice-1 Removing 
+ Container sq-system-test-adservice-1 Removed 
+ Container sq-system-test-redis-cart-1 Stopped 
+ Container sq-system-test-redis-cart-1 Removing 
+ Container sq-system-test-redis-cart-1 Removed 
+ Container sq-system-test-recommendationservice-1 Stopped 
+ Container sq-system-test-recommendationservice-1 Removing 
+ Container sq-system-test-recommendationservice-1 Removed 
+ Container sq-system-test-productcatalogservice-1 Stopping 
+ Container sq-system-test-productcatalogservice-1 Stopped 
+ Container sq-system-test-productcatalogservice-1 Removing 
+ Container sq-system-test-productcatalogservice-1 Removed 
+ Container sq-system-test-paymentservice-1 Stopped 
+ Container sq-system-test-paymentservice-1 Removing 
+ Container sq-system-test-emailservice-1 Stopped 
+ Container sq-system-test-emailservice-1 Removing 
+ Container sq-system-test-paymentservice-1 Removed 
+ Container sq-system-test-currencyservice-1 Stopped 
+ Container sq-system-test-currencyservice-1 Removing 
+ Container sq-system-test-emailservice-1 Removed 
+ Container sq-system-test-currencyservice-1 Removed 
+ Network sq-system-test_default Removing 
+ Volume sq-system-test_redis-data Removing 
+ Volume sq-system-test_redis-data Removed 
+ Network sq-system-test_default Removed 

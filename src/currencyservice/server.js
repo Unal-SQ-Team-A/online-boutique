@@ -64,12 +64,21 @@ function _carry (amount) {
 }
 
 /**
+ * Currencies the shop offers: those with a rate that are also listed in
+ * data/offered_currencies.json. The order of the rates file is kept.
+ */
+function listOfferedCurrencies(rates, offered) {
+  return Object.keys(rates).filter((code) => offered.includes(code));
+}
+
+/**
  * Lists the supported currencies
  */
 function getSupportedCurrencies(call, callback) {
   logger.info('Getting supported currencies...');
   _getCurrencyData((data) => {
-    callback(null, { currency_codes: Object.keys(data) });
+    const offered = require('./data/offered_currencies.json');
+    callback(null, { currency_codes: listOfferedCurrencies(data, offered) });
   });
 }
 
@@ -226,7 +235,7 @@ function main() {
   );
 }
 
-module.exports = { createCurrencyClient, main };
+module.exports = { createCurrencyClient, listOfferedCurrencies, main };
 
 if (process.env.CURRENCY_SERVICE_DISABLE_AUTOSTART !== '1') {
   try {

@@ -46,15 +46,6 @@ const (
 )
 
 var (
-	whitelistedCurrencies = map[string]bool{
-		"USD": true,
-		"EUR": true,
-		"CAD": true,
-		"JPY": true,
-		"GBP": true,
-		"TRY": true,
-	}
-
 	baseUrl = ""
 )
 
