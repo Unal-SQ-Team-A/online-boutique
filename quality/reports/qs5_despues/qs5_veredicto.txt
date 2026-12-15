@@ -1,0 +1,20 @@
+
+=== QS-5 modificabilidad (medición del cambio ya hecho) ===
+== Archivos modificados (sin quality/ ni documentos) ==
+src/currencyservice/data/currency_conversion.json
+src/currencyservice/data/offered_currencies.json
+
+== Resumen de líneas ==
+ 7 files changed, 5145 insertions(+), 2 deletions(-)
+
+== Componentes de src/ modificados ==
+currencyservice
+
+== Otros archivos fuera de src/ ==
+(ninguno)
+
+== Archivos de prueba modificados ==
+(ninguno)
+
+QS-5: PASS
+Después ejecute la suite de la Entrega 3:  ./system-test/run_system_tests.sh
