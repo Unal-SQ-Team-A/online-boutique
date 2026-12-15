@@ -1,0 +1,18 @@
+== Archivos modificados (sin quality/ ni documentos) ==
+src/currencyservice/data/currency_conversion.json
+src/frontend/main.go
+
+== Resumen de líneas ==
+ 11 files changed, 8683 insertions(+), 1 deletion(-)
+
+== Componentes de src/ modificados ==
+currencyservice
+frontend
+
+== Otros archivos fuera de src/ ==
+(ninguno)
+
+== Archivos de prueba modificados ==
+(ninguno)
+
+QS-5: FAIL (se esperaba solo currencyservice)
