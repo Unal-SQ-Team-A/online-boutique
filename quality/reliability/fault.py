@@ -3,9 +3,14 @@
 
 Uso (desde la raíz del repo):
   python3 quality/reliability/fault.py redis           # falla A: redis-cart se detiene 10 s y vuelve (stop/start)
-  python3 quality/reliability/fault.py redis-kill      # variación: redis-cart muere (SIGKILL), 10 s, start
+  python3 quality/reliability/fault.py redis-kill      # variación: el proceso de redis-cart termina (SIGTERM desde dentro), 10 s, start
   python3 quality/reliability/fault.py redis-recreate  # variación: el contenedor de redis-cart se elimina y se crea de nuevo
-  python3 quality/reliability/fault.py cart            # falla B: cartservice muere (SIGKILL) y nada lo repone
+  python3 quality/reliability/fault.py redis-hardkill  # variación: redis-cart muere con SIGKILL (docker kill), 10 s, start (pierde datos sin persistencia)
+  python3 quality/reliability/fault.py cart            # falla B: el proceso de cartservice termina (SIGTERM desde dentro)
+
+Nota: "docker kill"/"docker stop" cuentan como parada manual y Docker no aplica la política de reinicio.
+Por eso redis-kill y cart terminan el proceso (PID 1) desde un contenedor auxiliar que comparte su espacio
+de procesos; el demonio solo ve que el proceso salió, igual que ante un fallo real.
 
 Veredicto: PASS si la respuesta más lenta < 2 s, la recuperación <= 15 s y el carrito se conserva.
 """
@@ -34,7 +39,28 @@ def compose(*args):
     subprocess.run([*COMPOSE, *args], check=True, capture_output=True)
 
 
+def crash(service):
+    """Termina el proceso principal del servicio sin pasar por docker kill/stop."""
+    cid = subprocess.run([*COMPOSE, "ps", "-q", service], check=True, capture_output=True, text=True).stdout.strip()
+    subprocess.run(["docker", "run", "--rm", f"--pid=container:{cid}", "alpine", "kill", "-TERM", "1"],
+                   check=True, capture_output=True)
+
+
+def wait_until_up(timeout=90):
+    """Espera a que la tienda responda 200 antes de medir (preparación, no se cuenta en la medición)."""
+    limit = time.monotonic() + timeout
+    while time.monotonic() < limit:
+        try:
+            if urllib.request.urlopen(BASE + "/", timeout=10).status == 200:
+                return
+        except Exception:
+            pass
+        time.sleep(1)
+    sys.exit("la tienda no responde antes de empezar; no se mide")
+
+
 def new_session():
+    wait_until_up()
     jar = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     opener.open(BASE + "/", timeout=10).read()                       # crea la sesión
@@ -67,7 +93,12 @@ def inject(mode):
         end = time.monotonic()
         compose("start", "redis-cart")
     elif mode == "redis-kill":
-        compose("kill", "-s", "KILL", "redis-cart")
+        crash("redis-cart")
+        time.sleep(FAULT_A_SECONDS)
+        end = time.monotonic()
+        compose("start", "redis-cart")                               # sin política de reinicio lo repone el script
+    elif mode == "redis-hardkill":
+        compose("kill", "-s", "KILL", "redis-cart")                  # parada manual: la política no actúa, lo repone el script
         time.sleep(FAULT_A_SECONDS)
         end = time.monotonic()
         compose("start", "redis-cart")
@@ -77,7 +108,7 @@ def inject(mode):
         end = time.monotonic()
         compose("up", "-d", "redis-cart")
     elif mode == "cart":
-        compose("kill", "-s", "KILL", "cartservice")                 # nada lo repone: debe recuperarse solo
+        crash("cartservice")                                         # nada lo repone: debe recuperarse solo
         end = time.monotonic()
     else:
         sys.exit(__doc__)
@@ -86,7 +117,7 @@ def inject(mode):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else ""
-    if mode not in ("redis", "redis-kill", "redis-recreate", "cart"):
+    if mode not in ("redis", "redis-kill", "redis-hardkill", "redis-recreate", "cart"):
         sys.exit(__doc__)
     opener = new_session()
     threading.Thread(target=client, args=(opener,), daemon=True).start()
@@ -112,6 +143,14 @@ def main():
     print(f"peticiones durante el fallo: {len(during)}, respuestas: {sorted({str(s) for _, s, _, _ in during})}")
     print(f"respuesta más lenta: {slowest:.2f} s (umbral {MAX_ANSWER_S} s)")
     print(f"tiempo de recuperación: {'nunca (60 s)' if recovery is None else f'{recovery:.1f} s'} (umbral {MAX_RECOVERY_S} s)")
+    bad = [x for x in during if x[1] != 200 or not x[3]]
+    if not bad:
+        outage = "0 s (no se observó interrupción)"
+    elif first_ok is None:
+        outage = "nunca (60 s)"
+    else:
+        outage = f"{max(t + d for t, _, d, _ in bad if t < first_ok[0]) - bad[0][0]:.1f} s"
+    print(f"interrupción observada desde la primera petición fallida o con carrito vacío: {outage}")
     print(f"carrito conservado: {'sí' if cart_kept else 'no'}")
     ok = slowest < MAX_ANSWER_S and recovery is not None and recovery <= MAX_RECOVERY_S and cart_kept
     print("QS-3: PASS" if ok else "QS-3: FAIL")

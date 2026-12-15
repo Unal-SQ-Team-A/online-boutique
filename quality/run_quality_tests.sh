@@ -50,10 +50,16 @@ qs2() {
 
 qs3() {
   note "QS-3 confiabilidad"
-  for mode in redis redis-kill redis-recreate cart; do
+  # QS3_RESTART=no|unless-stopped cambia la política de reinicio de cartservice y redis-cart sin redesplegar
+  # (línea base con "no", táctica con "unless-stopped"). QS3_TAG=base|tactica añade una etiqueta al nombre de los reportes.
+  if [ -n "${QS3_RESTART:-}" ]; then
+    docker update --restart="$QS3_RESTART" $(dc ps -q cartservice redis-cart) >/dev/null
+  fi
+  for mode in redis redis-kill redis-hardkill redis-recreate cart; do
     for r in $(seq 1 "$REPS"); do
+      dc up -d cartservice redis-cart >/dev/null    # repone lo que la corrida anterior dejó caído
       reset_state || continue
-      run_tee "$REPORTS/qs3_${mode}_run$r.txt" python3 quality/reliability/fault.py "$mode"
+      run_tee "$REPORTS/qs3_${QS3_TAG:+${QS3_TAG}_}${mode}_run$r.txt" python3 quality/reliability/fault.py "$mode"
     done
   done
   reset_state

@@ -1,0 +1,7 @@
+modo: redis-kill
+peticiones durante el fallo: 9, respuestas: ['200', '500']
+respuesta más lenta: 5.68 s (umbral 2.0 s)
+tiempo de recuperación: 0.7 s (umbral 15.0 s)
+interrupción observada desde la primera petición fallida o con carrito vacío: 5.7 s
+carrito conservado: sí
+QS-3: FAIL

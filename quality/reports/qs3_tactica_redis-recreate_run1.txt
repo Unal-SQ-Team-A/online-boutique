@@ -1,0 +1,7 @@
+modo: redis-recreate
+peticiones durante el fallo: 10, respuestas: ['200', '500']
+respuesta más lenta: 5.61 s (umbral 2.0 s)
+tiempo de recuperación: 0.8 s (umbral 15.0 s)
+interrupción observada desde la primera petición fallida o con carrito vacío: 10.8 s
+carrito conservado: no
+QS-3: FAIL
