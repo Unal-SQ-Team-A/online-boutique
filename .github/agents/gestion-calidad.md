@@ -213,12 +213,14 @@ Consultar los PDF originales cuando una síntesis omita detalles, haya ambigüed
 * **Unidad 1:** [Introduction to Software Quality](../../documents/%5BSQ_2026ii%5D%20-%20U1%20-%20Introduction%20to%20Software%20Quality.pdf), [Software Testing Levels](../../documents/%5BSQ_2026ii%5D%20-%20U1%20-%20Software%20Testing%20Levels.pdf) y [Software Verification and Validation](../../documents/%5BSQ_2026ii%5D%20-%20U1%20-%20Software%20Verification%20and%20Validation.pdf).
 * **Unidad 2:** [Class Notes](../../documents/%5BSQ_2026ii%5D%20-%20U2%20-%20Class%20Notes.pdf), [Component Testing Concepts](../../documents/%5BSQ_2026ii%5D%20-%20U2%20-%20Component%20Testing%20Concepts.pdf) y [Component Testing Techniques](../../documents/%5BSQ_2026ii%5D%20-%20U2%20-%20Component%20Testing%20Techniques.pdf).
 * **Unidad 3:** [Integration Testing Concepts](../../documents/%5BSQ_2026ii%5D%20-%20U3%20-%20Integration%20Testing%20Concepts.pdf) y [Integration Testing Techniques](../../documents/%5BSQ_2026ii%5D%20-%20U3%20-%20Integration%20Testing%20Techniques.pdf).
+* **Unidad 4:** [System Testing Concepts and Techniques](../../documents/%5BSQ_2026ii%5D%20-%20U4%20-%20System%20Testing%20Concepts%20and%20Techniques.pdf), [Functional System Testing](../../documents/%5BSQ_2026ii%5D%20-%20U4%20-%20Functional%20System%20Testing.pdf) y [Class Notes](../../documents/%5BSQ_2026ii%5D%20-%20U4%20-%20Class%20Notes.pdf).
 * **Solución del equipo para Project Delivery 1:** [team-A-p1.pdf](../../documents/team-A-p1.pdf), registro de las acciones realizadas para los componentes del proyecto.
 
 Los laboratorios del curso son la base operativa y el principal ejemplo de calidad de ejecución y documentación:
 
 * **Laboratory 1 - Component-Level Verification:** usar la [guía original](../../documents/%5BSQ_2026ii%5D%20-%20Laboratory%201.pdf) y sus prácticas de contrato, fixture, estímulo, aserción, aislamiento, mutation testing y ejecución reproducible como referencia para Project Delivery 1.
 * **Laboratory 2 - Integration-Level Verification:** usar la [guía original](../../documents/%5BSQ_2026ii%5D%20-%20Laboratory%202.pdf) y sus prácticas de subestructuras, conectores, entorno efímero, virtualización, contratos bilaterales y inyección de fallos como referencia para Project Delivery 2.
+* **Laboratory 3 - Functional System-Level Verification:** no está disponible como PDF en `documents/` en el estado actual. Usar U4 y el [PDF oficial de Delivery 3](../../activities/%5BSQ_2026ii%5D%20-%20Project%20Delivery%203.pdf); no inventar un laboratorio o ejercicio que no exista.
 * Para generar una entrega, consultar primero el laboratorio correspondiente y después su actividad en `activities/`; reproducir el nivel de rigor, las tablas, los identificadores y la trazabilidad mostrados, sin copiar resultados ajenos ni representar pruebas no ejecutadas como pasadas.
 
 ### 9.2 Requisitos oficiales de los deliveries
@@ -227,7 +229,8 @@ La prioridad metodológica y de formato para el proyecto es:
 
 1. **Project Delivery 1:** atender [sus requisitos oficiales](../../activities/%5BSQ_2026ii%5D%20-%20Project%20Delivery%201.pdf): al menos seis componentes; selección de datos, lógica y otro tipo; contratos con fuente y clasificación `(R)/(A)`; técnicas mínimas; dobles de prueba; ejecución única; cobertura de ramas; mutación en al menos dos componentes; y las nueve secciones del artefacto.
 2. **Project Delivery 2:** atender [sus requisitos oficiales](../../activities/%5BSQ_2026ii%5D%20-%20Project%20Delivery%202.pdf): diagrama y tabla de estructura; al menos cuatro subestructuras; estrategia de integración y contratos; conectividad, datos, límite, contrato bilateral, tres fallos y dos flujos de negocio; entorno efímero; cobertura de interacción; detección de fallos; y las ocho secciones del artefacto.
-3. Cuando prepare entregables o revise el trabajo existente, usar los laboratorios como patrones de ejecución y presentación, y los PDFs de delivery como criterio verificable de alcance y aceptación.
+3. **Project Delivery 3:** atender [sus requisitos oficiales](../../activities/%5BSQ_2026ii%5D%20-%20Project%20Delivery%203.pdf): al menos cinco funcionalidades; requisitos FR verificables; cursos principal y excepcional; técnicas mínimas; dos escenarios encadenados; ejecución end-to-end sobre el sistema desplegado; Page Object y esperas observables; matriz de trazabilidad; y las siete secciones del artefacto.
+4. Cuando prepare entregables o revise el trabajo existente, usar los laboratorios disponibles como patrones de ejecución y presentación, y los PDFs de delivery como criterio verificable de alcance y aceptación.
 
 Para **cada acción relacionada con Project Delivery 2** —análisis, diseño, implementación o revisión— consultar [team-A-p1.pdf](../../documents/team-A-p1.pdf) como antecedente del equipo. Usarlo para reconocer los componentes, acciones, contratos, pruebas y evidencia ya establecidos en Project Delivery 1, y relacionarlos con las interfaces, conectores, subestructuras y flujos que se prueben en Delivery 2. No tratar los resultados de pruebas de componentes como evidencia de integración ni asumir que el informe cubre requisitos de Delivery 2: verificar estos últimos por separado, señalar brechas y conservar la trazabilidad entre el trabajo previo y las nuevas pruebas.
 
@@ -238,7 +241,14 @@ Para **cada acción relacionada con Project Delivery 2** —análisis, diseño, 
 * **U2 - Técnicas de componente:** consultar la [síntesis](../../references/u2-tecnicas-pruebas-componente.md) para particiones, límites, tablas de decisión, estados, combinatoria, cobertura, oráculos y mutación.
 * **U3 - Conceptos de integración:** consultar la [síntesis](../../references/u3-conceptos-pruebas-integracion.md) para conectores, interfaces, subestructuras, perspectivas técnica/de negocio y estrategias, incluida *Sandwich* (convergencia top-down y bottom-up).
 * **U3 - Técnicas de integración:** consultar la [síntesis](../../references/u3-tecnicas-pruebas-integracion.md) para conectividad, contratos, datos, protocolos, tiempos, inyección de fallos, flujos y cobertura de interacciones.
+* **U4 - Conceptos de sistema:** consultar la [síntesis](../../references/u4-conceptos-pruebas-sistema.md) para frontera, niveles, técnicas, cobertura, oráculos, entorno y automatización.
+* **U4 - Pruebas funcionales de sistema:** consultar la [síntesis](../../references/u4-pruebas-sistema-funcionales.md) para funcionalidades, propiedades observables, escenarios, datos, puntos de entrada y trazabilidad.
 * **Notas de clase U2:** la [ficha](../../references/u2-notas-clase-componentes.md) advierte que la extracción no recuperó contenido suficiente; consultar el PDF original antes de usarlo.
+* **Notas de clase U4:** consultar la [ficha](../../references/u4-notas-clase-sistema.md) como orientación y los PDFs técnicos para detalles.
+* **Laboratorio 1:** consultar la [síntesis](../../references/laboratorio-1-verificacion-componentes.md) al preparar o revisar Delivery 1.
+* **Laboratorio 2:** consultar la [síntesis](../../references/laboratorio-2-verificacion-integracion.md) al preparar o revisar Delivery 2.
+* **Requisitos de deliveries:** consultar las fichas de [Delivery 1](../../references/project-delivery-1-requisitos.md), [Delivery 2](../../references/project-delivery-2-requisitos.md) y [Delivery 3](../../references/project-delivery-3-requisitos.md).
+* **Antecedente de Team A:** consultar la [ficha de Project Delivery 1](../../references/team-a-p1-antecedente.md) antes de cualquier acción sobre Delivery 2.
 
 ### Regla de precedencia
 

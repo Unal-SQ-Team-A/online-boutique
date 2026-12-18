@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Entrega 4: ejecuta las pruebas no funcionales. Desde la raíz del repositorio:
 #   bash quality/run_quality_tests.sh [--deploy] [--teardown] qs1|qs2|qs3|qs4|qs5|qs6|all
-# Variables: REPS (repeticiones, 3 por defecto), COMPOSE_FILE, BASE_BRANCH (QS-5).
+# Variables: REPS (repeticiones, 3 por defecto), COMPOSE_FILE, BASE_BRANCH (QS-5), PYTHON.
 set -u
 cd "$(dirname "$0")/.."
 source quality/common.sh
 
 REPS="${REPS:-3}"
+PYTHON="${PYTHON:-python3}"
 DEPLOY=0; TEARDOWN=0; TARGETS=()
 for a in "$@"; do case "$a" in --deploy) DEPLOY=1;; --teardown) TEARDOWN=1;; *) TARGETS+=("$a");; esac; done
 [ ${#TARGETS[@]} -eq 0 ] && TARGETS=(all)
@@ -21,23 +22,36 @@ run_tee() {                                           # run_tee <archivo> <coman
 }
 
 k6_run() {                                            # $1 usuarios  $2 duración  $3 nombre del reporte
-  docker run --rm --network "$NETWORK" \
-    -e BASE_URL=http://frontend:8080 -e VUS="$1" -e DURATION="$2" \
-    -v "$PWD/quality/performance:/scripts:ro" -v "$PWD/$REPORTS:/reports" \
-    grafana/k6:0.55.0 run --summary-export "/reports/$3.json" /scripts/load.js
+  local script_dir="$PWD/quality/performance" report_dir="$PWD/$REPORTS"
+  if command -v cygpath >/dev/null 2>&1; then
+    script_dir="$(cygpath -m "$script_dir")"
+    report_dir="$(cygpath -m "$report_dir")"
+    MSYS_NO_PATHCONV=1 docker run --rm --network "$NETWORK" \
+      -e BASE_URL=http://frontend:8080 -e VUS="$1" -e DURATION="$2" \
+      -v "$script_dir:/scripts:ro" -v "$report_dir:/reports" \
+      grafana/k6:0.55.0 run --summary-export "/reports/$3.json" /scripts/load.js
+  else
+    docker run --rm --network "$NETWORK" \
+      -e BASE_URL=http://frontend:8080 -e VUS="$1" -e DURATION="$2" \
+      -v "$script_dir:/scripts:ro" -v "$report_dir:/reports" \
+      grafana/k6:0.55.0 run --summary-export "/reports/$3.json" /scripts/load.js
+  fi
 }
 
 qs1() {
   note "QS-1 rendimiento (20 usuarios, 60 s)"
-  for r in $(seq 1 "$REPS"); do reset_state && run k6_run 20 60s "qs1_run$r"; done
-  python3 quality/summarize.py "$REPORTS"
+  for r in $(seq 1 "$REPS"); do
+    if ! reset_state; then echo "ERROR: no se pudo preparar QS-1, corrida $r" >&2; STATUS=1; continue; fi
+    run k6_run 20 60s "qs1_run$r"
+  done
+  "$PYTHON" quality/summarize.py "$REPORTS"
 }
 
 qs2() {
   note "QS-2 escalabilidad (escalones de carga, 30 s)"
   for v in 20 50 100 200 400; do
     for r in $(seq 1 "$REPS"); do
-      reset_state || continue
+      if ! reset_state; then echo "ERROR: no se pudo preparar QS-2, ${v} VUs, corrida $r" >&2; STATUS=1; continue; fi
       ( while true; do docker stats --no-stream --format "$(date +%s),{{.Name}},{{.CPUPerc}},{{.MemUsage}}"; sleep 1; done \
           >> "$REPORTS/qs2_vus${v}_run${r}_stats.csv" ) &
       SAMPLER=$!
@@ -45,7 +59,7 @@ qs2() {
       kill "$SAMPLER" 2>/dev/null; wait "$SAMPLER" 2>/dev/null
     done
   done
-  python3 quality/summarize.py "$REPORTS"
+  "$PYTHON" quality/summarize.py "$REPORTS"
 }
 
 qs3() {
@@ -58,11 +72,11 @@ qs3() {
   for mode in redis redis-kill redis-hardkill redis-recreate cart; do
     for r in $(seq 1 "$REPS"); do
       dc up -d cartservice redis-cart >/dev/null    # repone lo que la corrida anterior dejó caído
-      reset_state || continue
-      run_tee "$REPORTS/qs3_${QS3_TAG:+${QS3_TAG}_}${mode}_run$r.txt" python3 quality/reliability/fault.py "$mode"
+      if ! reset_state; then echo "ERROR: no se pudo preparar QS-3 ($mode), corrida $r" >&2; STATUS=1; continue; fi
+      run_tee "$REPORTS/qs3_${QS3_TAG:+${QS3_TAG}_}${mode}_run$r.txt" "$PYTHON" quality/reliability/fault.py "$mode"
     done
   done
-  reset_state
+  if ! reset_state; then echo "ERROR: no se pudo preparar QS-4" >&2; STATUS=1; return; fi
 }
 
 qs4() {
@@ -92,7 +106,10 @@ qs5() {
 
 qs6() {
   note "QS-6 desplegabilidad"
-  for r in $(seq 1 "$REPS"); do reset_state && run_tee "$REPORTS/qs6_run$r.txt" python3 quality/change/redeploy.py; done
+  for r in $(seq 1 "$REPS"); do
+    if ! reset_state; then echo "ERROR: no se pudo preparar QS-6, corrida $r" >&2; STATUS=1; continue; fi
+    run_tee "$REPORTS/qs6_run$r.txt" "$PYTHON" quality/change/redeploy.py
+  done
 }
 
 [ "$DEPLOY" -eq 1 ] && { deploy || exit 1; }
