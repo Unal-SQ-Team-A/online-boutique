@@ -48,16 +48,137 @@ El generador de carga es k6 0.55.0. Antes de cada corrida medida, `reset_state` 
 | QS-5 | Ensayos `quality/change/qs5_antes.sh` y `quality/change/qs5_despues.sh` | Pruebas unitarias de currencyservice y suite de pruebas del sistema después de cada ensayo | Logs, XML JUnit, cantidad de componentes cambiados y tiempo transcurrido |
 | QS-6 | `quality/change/redeploy.py`; cliente activo consulta `/cart`, que solicita una cotización de envío | `reset_state`; preparar sesiones independientes para el cliente y la sonda de disponibilidad | Identificadores de contenedores, tiempo hasta que una solicitud dependiente a `/cart` devuelve HTTP 200, disponibilidad muestreada e interrupción más larga |
 
-Ejecutar los escenarios medidos desde la raíz del repositorio:
+## Cómo ejecutar todas las pruebas
+
+Ejecutar los comandos desde la raíz del repositorio, en una terminal Bash con Docker Desktop/Docker Engine disponible. El frontend usa el puerto 8080 por defecto.
+
+### Despliegue inicial
+
+Para desplegar todo el sistema una sola vez:
 
 ```bash
-bash quality/run_quality_tests.sh --deploy qs2
-bash quality/run_quality_tests.sh qs6
+docker compose -f system-test/docker-compose.yml up -d --build
 ```
 
-El primer comando despliega el sistema y ejecuta los cinco niveles de QS-2 con tres repeticiones cada uno. El segundo ejecuta QS-6 tres veces por defecto. Los demás escenarios se invocan con `bash quality/run_quality_tests.sh qs1|qs3|qs4`; QS-5 requiere `BASE_BRANCH=<referencia-base>`. Usar `REPS=1` solo para una prueba rápida, no para la evidencia final.
+Para que el runner despliegue el sistema y después ejecute una prueba:
 
-En Windows, ejecutar desde Git Bash con Docker Desktop disponible. Si `python3` no está disponible en Git Bash, definir `PYTHON=python`.
+```bash
+bash quality/run_quality_tests.sh --deploy qs1
+```
+
+`--deploy` ejecuta `docker compose up -d --build` y espera a que el frontend responda. No es necesario añadirlo a cada comando si el sistema ya está desplegado.
+
+### Ejecución individual
+
+| Prueba | Comando | Ejecución |
+|---|---|---|
+| QS-1 Rendimiento | `bash quality/run_quality_tests.sh qs1` | 20 VUs por 60 s; 3 repeticiones predeterminadas. |
+| QS-2 Escalabilidad | `bash quality/run_quality_tests.sh qs2` | 20, 50, 100, 200 y 400 VUs; 30 s por nivel; 3 repeticiones por nivel. Registra k6 y `docker stats`, y calcula el knee con `quality/summarize.py`. |
+| QS-3 Confiabilidad | `bash quality/run_quality_tests.sh qs3` | Ejecuta los cinco modos (`redis`, `redis-kill`, `redis-hardkill`, `redis-recreate`, `cart`), con 3 repeticiones por modo. |
+| QS-4 Seguridad | `bash quality/run_quality_tests.sh qs4` | Ejecuta tres corridas de exploits y luego Semgrep, Trivy (imágenes/configuración) y ZAP. |
+| QS-5 Modificabilidad | `BASE_BRANCH=test/project-delivery-4 bash quality/run_quality_tests.sh qs5` | Mide el cambio ya implementado frente a la referencia indicada. Requiere `BASE_BRANCH`; no está incluido en `all`. |
+| QS-6 Desplegabilidad / disponibilidad | `bash quality/run_quality_tests.sh qs6` | 3 repeticiones predeterminadas; reconstruye y redespliega shippingservice con un cliente activo. |
+
+Para una corrida de ensayo, se puede reducir el número de repeticiones:
+
+```bash
+REPS=1 bash quality/run_quality_tests.sh qs2
+```
+
+`REPS=1` no debe usarse como evidencia final. `REPS` afecta QS-1, QS-2, QS-3 y QS-6; QS-4 tiene tres corridas de exploits fijas. Antes de **cada repetición**, el runner ejecuta `reset_state`: inicia los servicios, espera al frontend y vacía Redis con `FLUSHALL`. QS-1 y QS-2 incluyen además el calentamiento descrito arriba.
+
+### Ejecución de la suite
+
+El objetivo `all` ejecuta QS-1, QS-2, QS-3, QS-4 y QS-6, pero excluye QS-5 porque requiere una referencia y un ensayo de cambio separados:
+
+```bash
+bash quality/run_quality_tests.sh --deploy all
+```
+
+Para ejecutar una prueba y retirar después los contenedores y volúmenes del entorno de prueba:
+
+```bash
+bash quality/run_quality_tests.sh --teardown qs2
+```
+
+`--teardown` elimina los contenedores, redes y volúmenes de Compose (`docker compose down -v --remove-orphans`); usarlo solo cuando se acepte perder el estado almacenado en esos volúmenes.
+
+### Ensayos de cambio QS-5
+
+Los ensayos completos antes/después están en `quality/change/qs5_antes.sh` y `quality/change/qs5_despues.sh`. No son comandos inocuos: crean ramas y commits, modifican código y ejecutan `git checkout -- system-test/reports`; además, `git add src quality` puede incluir cambios ajenos dentro de esas carpetas. Ejecutarlos únicamente en un clon o *worktree* desechable y limpio, después de revisar/respaldar el trabajo. No ejecutarlos en paralelo con otras pruebas ni con cambios de otras personas.
+
+Secuencia prevista:
+
+1. En la rama base `test/project-delivery-4`, ejecutar `bash quality/change/qs5_antes.sh`.
+2. Aplicar y confirmar la táctica en la rama base; desplegar esa versión.
+3. Volver a la rama base limpia y ejecutar `bash quality/change/qs5_despues.sh`.
+4. Consultar los logs en `quality/reports/qs5_antes/` y `quality/reports/qs5_despues/`.
+
+Los scripts usan los puertos 8090 y crean las ramas `qs5/antes` y `qs5/despues`. Revisar sus precondiciones y el estado de Git antes de iniciarlos.
+
+### Opciones y archivos de salida
+
+- `COMPOSE_FILE`: reemplaza `system-test/docker-compose.yml`.
+- `FRONTEND_PORT`: cambia el puerto publicado del frontend; debe ser coherente con el entorno de ejecución.
+- `BASE_BRANCH`: referencia base que requiere QS-5.
+- `REPORTS`: cambia el directorio de reportes; elegir una ruta distinta permite conservar resultados anteriores.
+- `PYTHON`: intérprete usado para ejecutar los programas Python; en Git Bash de Windows suele ser `PYTHON=python`.
+
+## Programas auxiliares de ejecución
+
+Estos programas pertenecen al **harness de pruebas** de la Entrega 4: generan estímulos, preparan el entorno, miden respuestas y guardan evidencias. No son microservicios de Online Boutique ni forman parte de su ejecución normal. Al presentar el trabajo, explicar que cada programa implementa la prueba correspondiente y que los resultados se contrastan con umbrales definidos antes de la corrida.
+
+| Programa / herramienta | Prueba | Qué hace y qué explicar |
+|---|---|---|
+| `quality/run_quality_tests.sh` | QS-1 a QS-6 | Orquesta los escenarios, el número de repeticiones, el despliegue opcional y la ubicación de reportes. Ejecuta las pruebas en secuencia; `all` incluye QS-1, QS-2, QS-3, QS-4 y QS-6, pero QS-5 se realiza aparte porque necesita una referencia de Git y un ensayo de cambio. |
+| `quality/common.sh` | Preparación compartida | Define el Compose file, espera a que el frontend esté listo, inicia los servicios, vacía Redis antes de cada corrida y prepara la carpeta de reportes. |
+| `quality/performance/load.js` + k6 | QS-1 y QS-2 | El archivo JavaScript describe la mezcla de solicitudes, usuarios virtuales, pausas, calentamiento y umbrales. k6 genera tráfico hacia el frontend y produce un resumen JSON; k6 es una herramienta externa, no un módulo de la aplicación. |
+| `quality/summarize.py` | QS-1 y QS-2 | Lee los JSON de k6 y resume p95, tasa de errores y throughput por nivel de carga. Para QS-2 estima el knee según la caída operacional definida en este documento. No genera carga. |
+| `quality/reliability/fault.py` | QS-3 | Prepara un cliente con carrito, inyecta fallos sobre Redis o cartservice y registra respuestas, recuperación y conservación del carrito. Es un inyector de fallos de prueba. |
+| `quality/security/exploits.sh` | QS-4 | Envía solicitudes preparadas para comprobar debilidades de sesión, entrada reflejada, redirecciones, validación y exposición de puertos. Sus resultados son hallazgos que deben triagearse, no una prueba de ausencia de vulnerabilidades. |
+| Semgrep, Trivy y ZAP | QS-4 | Herramientas externas invocadas por el runner: Semgrep analiza código, Trivy examina imágenes/configuración y ZAP ejecuta un análisis web pasivo. Sus alertas requieren revisión humana. |
+| `quality/change/measure_change.sh` | QS-5 | Compara los archivos cambiados con `BASE_BRANCH` y determina qué componente fuente fue afectado. Es un medidor estructural sencillo; no mide por sí mismo toda la calidad del cambio. |
+| `quality/change/qs5_antes.sh` y `quality/change/qs5_despues.sh` | QS-5 | Automatizan los ensayos de cambio antes y después de la táctica: modifican datos, ejecutan pruebas, registran tiempos/resultados y calculan el veredicto de modificabilidad. Crean ramas/commits y pueden operar sobre archivos del repositorio; ejecutarlos solo en un clon o *worktree* desechable y limpio. |
+| `quality/change/redeploy.py` | QS-6 | Mantiene un cliente que consulta `/cart`, añade temporalmente un comentario al código de shippingservice, reconstruye/recrea el servicio, mide disponibilidad y restituye el archivo original. Es una prueba de despliegue, no un servicio productivo. |
+
+En la sustentación, presentar el flujo general así: **el runner prepara el entorno → el programa auxiliar genera carga/fallos/cambios → la herramienta mide la respuesta → se comparan las métricas con el umbral → los artefactos quedan en `quality/reports/`**. La aplicación observada sigue siendo el sistema desplegado desde `system-test/docker-compose.yml`.
+
+### Ubicación de los resultados
+
+Todos los artefactos de ejecución se guardan en [`quality/reports/`](./reports/). No se crea ni actualiza un dashboard de Grafana: k6 genera los archivos de resumen JSON localmente.
+
+| Prueba | Archivos de resultados |
+|---|---|
+| QS-1 | `quality/reports/qs1_run*.json` |
+| QS-2 | `quality/reports/qs2_vus*_run*.json` y `quality/reports/qs2_vus*_run*_stats.csv` |
+| QS-3 | `quality/reports/qs3_*_run*.txt` |
+| QS-4 | `quality/reports/qs4_exploits_run*.txt`, `quality/reports/semgrep.json`, `quality/reports/trivy_*.txt` y `quality/reports/zap.html` |
+| QS-5 | `quality/reports/qs5_measure.txt` y las carpetas `quality/reports/qs5_antes/` y `quality/reports/qs5_despues/` |
+| QS-6 | `quality/reports/qs6_run*.txt` |
+
+El resumen de QS-1 y QS-2 se imprime en la terminal con `python quality/summarize.py quality/reports`; no reemplaza los archivos detallados por corrida.
+
+### Windows
+
+En Windows, usar **Git Bash** con Docker Desktop activo y accesible. No ejecutar `PYTHON=python` directamente en PowerShell: esa asignación es sintaxis de Bash. Desde PowerShell, iniciar Git Bash con su ruta completa:
+
+```powershell
+& 'C:\Program Files\Git\bin\bash.exe' -c 'PYTHON=python bash quality/run_quality_tests.sh --deploy all'
+```
+
+Para una sola prueba, sustituir `all` por el identificador, por ejemplo `qs2`:
+
+```powershell
+& 'C:\Program Files\Git\bin\bash.exe' -c 'PYTHON=python bash quality/run_quality_tests.sh qs2'
+```
+
+Si ya estás dentro de **Git Bash**, ejecutar directamente:
+
+```bash
+PYTHON=python bash quality/run_quality_tests.sh --deploy all
+```
+
+Usar Git Bash (`C:\Program Files\Git\bin\bash.exe`), no el Bash de WSL 1 que no tenga integración con Docker Desktop. `PYTHON=python` configura el intérprete usado por el runner; QS-4 y los scripts QS-5 también invocan `python3` directamente, así que ese comando debe estar disponible en el `PATH` para ejecutarlos. QS-5 usa los scripts específicos documentados arriba.
 
 ## Resultados y evidencias
 
