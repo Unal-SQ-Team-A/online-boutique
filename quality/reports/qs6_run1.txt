@@ -1,0 +1,6 @@
+peticiones del cliente durante el despliegue: 777, fallidas: 18, respuesta más lenta: 1.66 s
+disponibilidad observada en /cart: 97.68% (umbral >= 99%)
+contenedores recreados: 1 ['shippingservice']
+duración hasta que /cart vuelve a responder 200: 357.9 s (umbral <= 180.0 s; recuperación no)
+interrupción más larga del cliente: 6.9 s (umbral < 5.0 s)
+QS-6: FAIL

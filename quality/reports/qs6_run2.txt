@@ -1,6 +1,6 @@
-peticiones del cliente: 93, fallidas: 0, respuesta mÃ¡s lenta: 1.03 s
+peticiones del cliente durante el despliegue: 888, fallidas: 24, respuesta más lenta: 1.60 s
+disponibilidad observada en /cart: 97.30% (umbral >= 99%)
 contenedores recreados: 1 ['shippingservice']
-duraciÃ³n del despliegue: 12.8 s (umbral 180.0 s)
-interrupciÃ³n mÃ¡s larga del cliente: 0.0 s (umbral 5.0 s)
-QS-6: PASS
-Nota: la imagen desplegada contiene el comentario; para volver a la fuente original: docker compose up -d --build shippingservice
+duración hasta que /cart vuelve a responder 200: 458.6 s (umbral <= 180.0 s; recuperación no)
+interrupción más larga del cliente: 11.6 s (umbral < 5.0 s)
+QS-6: FAIL

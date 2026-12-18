@@ -91,15 +91,17 @@ El ensayo previo a la táctica cambió currencyservice y frontend; el ensayo pos
 
 ### QS-6 Disponibilidad durante el redespliegue
 
-El runner de QS-6 mide las respuestas exitosas del carrito mientras se reconstruye shippingservice y continúa hasta que una solicitud dependiente a `/cart` devuelve HTTP 200 después del despliegue. También informa disponibilidad e interrupción más larga, y restaura/reconstruye el código original después de cada ensayo para que el despliegue quede consistente con el repositorio.
+El runner de QS-6 mide las respuestas exitosas del carrito mientras se reconstruye shippingservice, informa disponibilidad e interrupción más larga y restaura/reconstruye el código original después de cada ensayo.
 
-| Corrida | Contenedores recreados | Tiempo hasta respuesta válida | Disponibilidad de `/cart` | Interrupción más larga | Veredicto |
-|---:|---|---:|---:|---:|---|
-| 1 | Sin resultado válido | — | — | — | Corrida detenida |
-| 2 | Sin resultado válido | — | — | — | No ejecutada |
-| 3 | Sin resultado válido | — | — | — | No ejecutada |
+Las tres corridas de esta versión del ensayo terminaron. Compose recreó un contenedor en cada corrida, pero el despliegue excedió el umbral de 180 s y la disponibilidad/continuidad observada en `/cart` no cumplió los umbrales.
 
-La corrida se detuvo para no interferir con el despliegue manual del usuario. No usar reportes anteriores de QS-6 como evidencia de esta nueva medición de disponibilidad; repetir las tres corridas cuando el despliegue manual haya terminado.
+| Corrida | Contenedores recreados | Duración reportada (s) | Disponibilidad `/cart` | Interrupción más larga | Solicitudes fallidas | Veredicto |
+|---:|---|---:|---:|---:|---:|---|
+| 1 | 1 (`shippingservice`) | 357,9 | 97,68% | 6,9 s | 18/777 | FAIL |
+| 2 | 1 (`shippingservice`) | 458,6 | 97,30% | 11,6 s | 24/888 | FAIL |
+| 3 | 1 (`shippingservice`) | 398,7 | 97,92% | 7,6 s | 18/866 | FAIL |
+
+**Conclusión:** QS-6 **no pasó**: las tres corridas excedieron 180 s, la disponibilidad fue menor que 99% y la interrupción superó 5 s. La reconstrucción de imágenes puede completarse correctamente, pero eso no significa que la prueba de disponibilidad haya pasado. Como la orden de Compose ya excedía 180 s, el chequeo de disponibilidad posterior no tuvo tiempo restante para confirmar la recuperación dentro del umbral; el cliente sí registró respuestas exitosas y fallidas durante el intervalo. Evidencia: `quality/reports/qs6_run1.txt`, `quality/reports/qs6_run2.txt` y `quality/reports/qs6_run3.txt`.
 
 ## Tácticas y reverificación
 
@@ -108,6 +110,7 @@ La corrida se detuvo para no interferir con el despliegue manual del usuario. No
 | QS-3 Confiabilidad: línea base 15/15 FAIL en variaciones de fallo | La interrupción o el reinicio de Redis/cartservice puede perder el carrito o exceder los límites de respuesta/recuperación | Políticas de reinicio; AOF de Redis con almacenamiento persistente nombrado; espera de Redis limitada a 1 s en cartservice | Regresión final: 15/15 PASS. Interpretar los casos de Redis restaurados manualmente como recuperación con intervención, según la limitación descrita | Cambios de configuración Compose y almacenamiento persistente; posibles costos de reinicio/recuperación y escritura a disco. No se midió el costo a escala de producción |
 | QS-5 Modificabilidad: agregar COP antes de la táctica modificó currencyservice y frontend | La política de monedas ofrecidas estaba acoplada al código del frontend | Localizar los datos de monedas admitidas en currencyservice; agregar PEN modificando archivos de datos del servicio | Después de la táctica solo cambia el componente fuente currencyservice; pasan 16/16 pruebas unitarias del servicio | El tiempo del ensayo y los resultados de la suite del sistema constan en los logs; permanecen 7 fallos iguales de la suite antes y después |
 | QS-2 Escalabilidad: no se cumple el umbral p95 desde 20 VUs y el knee se detecta en 50 VUs | No se alcanza el objetivo de latencia y la eficiencia del throughput cae al aumentar la carga | No se aplicó táctica; extender la prueba solo si se requiere afirmar capacidad por encima de 400 VUs | Se probó hasta 400 VUs; el knee observado es 50 VUs conforme al criterio operacional definido | Se requiere probar recursos/configuraciones alternativas en un entorno representativo para evaluar la mejora |
+| QS-6 Desplegabilidad: 3/3 corridas FAIL | La reconstrucción/recreación tarda demasiado y produce interrupciones observables en las consultas al carrito | No se aplicó una táctica; evaluar construir la imagen antes de la ventana de despliegue, despliegue gradual y readiness/rollback | Las tres corridas recrearon únicamente shippingservice, pero excedieron los límites de duración, disponibilidad e interrupción | El despliegue observado tarda 357,9–458,6 s; disponibilidad 97,30–97,92%; interrupciones 6,9–11,6 s. Se requiere optimizar y volver a medir antes de afirmar disponibilidad |
 
 ## Hallazgos y limitaciones
 
@@ -118,6 +121,7 @@ La corrida se detuvo para no interferir con el despliegue manual del usuario. No
 - QS-4 tiene hallazgos repetibles; antes de declarar PASS se requiere un registro completo de triage de herramientas y exploits.
 - La suite del sistema en ambos ensayos de QS-5 tiene 7 fallos de 47, con los mismos casos antes y después del cambio. Deben reportarse como fallos/limitaciones existentes, no ocultarse por el resultado de modificabilidad.
 - La disponibilidad de QS-6 se muestrea cada 200 ms por medio de `/cart`; interrupciones muy breves entre solicitudes pueden no observarse.
+- QS-6 completó tres corridas, pero las tres fallaron los umbrales definidos. El mensaje de construcción exitosa de imágenes solo confirma que Compose construyó las imágenes; no cambia el veredicto no funcional.
 
 ## Amenazas a la fiabilidad, corrección de las pruebas y aseguramiento
 
@@ -129,7 +133,7 @@ Las pruebas identifican o dejan expuestas estas amenazas:
 2. **Fallos de proceso o de dependencia que afectan solicitudes del usuario.** Los reinicios automáticos recuperan procesos, pero no garantizan que la aplicación esté lista ni que sus dependencias ya respondan. El reinicio manual del inyector en algunos modos de QS-3 puede ocultar la falta de recuperación autónoma.
 3. **Saturación y degradación bajo carga.** En la corrida local de QS-2 el p95 supera 300 ms desde 20 VUs; el knee operacional se detecta en 50 VUs y se midió hasta 400. La prueba evidencia un riesgo en este entorno, no su causa raíz ni el límite de producción.
 4. **Fallo del host o del entorno común.** Todos los microservicios y el generador de carga comparten Docker Desktop y el mismo equipo. Un fallo o contención del host puede afectar simultáneamente al sistema y al instrumento.
-5. **Interrupción durante un despliegue.** QS-6 pretende medir el efecto de redesplegar shippingservice, pero las tres corridas de disponibilidad no se completaron; aún no existe evidencia actual de ese riesgo.
+5. **Interrupción durante un despliegue.** En QS-6, las tres corridas registraron 6,9–11,6 s de interrupción, disponibilidad de 97,30–97,92% y tiempos reportados de 357,9–458,6 s; los tres resultados incumplen sus umbrales.
 
 Medidas recomendadas:
 
@@ -139,7 +143,7 @@ Medidas recomendadas:
 | Dependencias lentas o caídas | Conservar timeouts acotados; evaluar reintentos con backoff y circuit breaker para operaciones seguras/idempotentes; añadir readiness/health checks | Repetir QS-3 midiendo errores, tiempo de recuperación y consistencia, no solo el estado del contenedor |
 | Saturación bajo carga | Investigar CPU/memoria y trazas por servicio; ajustar recursos o escalar componentes; fijar objetivos de rendimiento con responsables del producto | Repetir QS-2 en un host representativo, conservar métricas por servicio y confirmar que el p95 queda bajo el SLO aprobado |
 | Fallo común del host | Probar despliegue multi-nodo o infraestructura redundante cuando el objetivo sea disponibilidad de producción | Pruebas de fallo de nodo/zona en un entorno autorizado y aislado |
-| Interrupción en despliegues | Usar rolling/canary deployment, readiness gates y rollback automático | Completar QS-6 tres veces; verificar disponibilidad y recuperación de `/cart` y dejar el servicio en la versión original |
+| Interrupción en despliegues | Usar rolling/canary deployment, readiness gates y rollback automático; separar la construcción de imagen de la ventana de cambio cuando sea posible | Optimizar la duración del despliegue, verificar disponibilidad y recuperación de `/cart` en tres nuevas corridas y dejar el servicio en la versión original |
 
 ### ¿Las pruebas están correctas?
 
@@ -149,7 +153,7 @@ Medidas recomendadas:
 - **QS-3:** mide respuesta, recuperación y conservación del carrito; sin embargo, `redis-hardkill` y `redis-recreate` reciben restauración manual desde el inyector. No deben presentarse como demostración de reinicio autónomo. Los resultados sirven para el comportamiento observado con ese modelo de fallo.
 - **QS-4:** hay resultados repetibles, pero falta triage completo por hallazgo. Por ello, no se puede afirmar “cero vulnerabilidades” ni PASS global.
 - **QS-5:** currencyservice pasa sus pruebas unitarias (16/16), mientras que la suite del sistema tiene 7 fallos de 47 antes y después. La comparación sugiere que no aparecieron fallos adicionales en esos ensayos, pero no que toda la funcionalidad esté aprobada.
-- **QS-6:** la nueva medición se detuvo antes de completar las tres repeticiones para no competir con el despliegue manual. No hay un veredicto válido de disponibilidad para esta versión de la prueba.
+- **QS-6:** las tres repeticiones finalizaron, pero fallaron los límites de duración, disponibilidad e interrupción. El chequeo posterior de readiness no tuvo tiempo disponible tras una orden de Compose superior a 180 s; el muestreo del cliente sí registró respuestas exitosas y fallidas.
 
 ### ¿Tenemos la calidad asegurada? ¿Cumplimos con las tres preguntas?
 
@@ -158,7 +162,7 @@ Medidas recomendadas:
 | Pregunta | Evaluación actual |
 |---|---|
 | ¿Identificamos amenazas a la fiabilidad? | **Parcialmente.** Se prueban fallos de Redis/cartservice y se documentan límites de carga; quedan por cubrir fallos del host, dependencias externas y recuperación autónoma en todos los modos. |
-| ¿Las pruebas están correctas? | **Parcialmente.** QS-1/QS-2 y parte de QS-3 tienen controles y evidencia repetible; QS-3 tiene modos de restauración manual, QS-4 necesita triage, QS-5 conserva fallos existentes y QS-6 no se completó. |
+| ¿Las pruebas están correctas? | **Parcialmente.** QS-1/QS-2 y parte de QS-3 tienen controles y evidencia repetible; QS-3 tiene modos de restauración manual, QS-4 necesita triage, QS-5 conserva fallos existentes y QS-6 terminó con tres veredictos FAIL. |
 | ¿La calidad está asegurada? | **No todavía.** Los resultados muestran riesgos y fallos medidos, no un aseguramiento completo del producto ni de producción. |
 
-Para responder afirmativamente se requiere, como mínimo, completar QS-6 sin interferir con otros despliegues, documentar el triage de QS-4, diagnosticar los siete fallos conocidos de la suite del sistema y volver a ejecutar la carga tras acordar un objetivo de latencia y un entorno representativo.
+Para responder afirmativamente se requiere, como mínimo, aplicar una mejora al proceso de despliegue y volver a ejecutar QS-6 sin interferir con otros despliegues, documentar el triage de QS-4, diagnosticar los siete fallos conocidos de la suite del sistema y volver a ejecutar la carga tras acordar un objetivo de latencia y un entorno representativo.
